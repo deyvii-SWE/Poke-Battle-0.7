@@ -68,7 +68,38 @@ class Interface:
         print()
         input("...")
 
-     # Flexible page interface (i want to keep it flexible to use it at the pokemon selection and item inventory selection)
+    # to display hp and  sp
+    def display_bars(self, bars):
+        def calc_filled_empty(max_value, actual_value, bar_width):
+            filled = round(actual_value / max_value * bar_width)
+            empty = bar_width - filled
+
+            return filled, empty
+
+        bar_width = 22
+
+        top = []
+        titles = []
+        values = []
+        bottom = []
+        for name, max_value, actual_value in bars:
+            filled, empty = calc_filled_empty(max_value, actual_value, bar_width)
+
+            top.append(" +" + "-"*(bar_width+2) + "+")
+            titles.append(f" | {f'{name}':^{bar_width}} |")
+            values.append(" | " + "/" * filled + " " * empty + " |")
+            bottom.append(" +" + "-"*(bar_width+2) + "+")
+
+        print("+" + "-"*(self.interface_size+12) + "+")
+        print(f"+ {'Charizard':^{self.interface_size+10}} +")
+        print("+" + "-"*(self.interface_size+12) + "+")
+        print("   ".join(top))
+        print("   ".join(titles))
+        print("   ".join(values))
+        print("   ".join(bottom))
+        print("+" + "-"*(self.interface_size+12) + "+")
+
+    # Flexible page interface (i want to keep it flexible to use it at the pokemon selection and item inventory selection)
     def display_page_interface(self, actual_page = 0, max_page = 0, page = ""):
         # calc the page counter
         def get_page_counter(actual_page, max_page):
