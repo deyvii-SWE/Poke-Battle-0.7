@@ -1,0 +1,134 @@
+class Interface:
+    def __init__(self):
+        self.interface_size = 44
+
+    # display functions
+    def display_head_interface(self):
+        print("+" + "-"*self.interface_size + "+")
+        print(f"| {'Poke Battle':^{self.interface_size-2}} |")
+        print("+" + "-"*self.interface_size + "+")
+
+    # i made it more flexible
+    def display_option_menu(self, options):
+        self.display_head_interface()
+        print("| " + " "*(self.interface_size-2) + " |")
+
+        for option in options:
+            print(f"| {f'{option}':<{self.interface_size-2}} |")
+        
+        print("| " + " "*(self.interface_size-2) + " |")
+        print("+" + "-"*self.interface_size + "+")
+
+    def display_message(self, text):
+        # divide text function
+        def divide_text_in_lines(text):
+            # creating variables
+            text = text.split(" ")
+            text_divided = []
+            line = []
+            temp = 0
+
+            # read every word in the text
+            for word in text:
+                # the temporary variable plus the word lenght, for the spaces, if the line are not empty sum it plus 1
+                temp += len(word) + (1 if line else 0)
+
+                # if the temp is less then interface size - 2
+                if temp <= self.interface_size-2:
+                    # add the word to the line
+                    line.append(word)
+                else:
+                    # else append a copy of line in the text_divided
+                    text_divided.append(line.copy())
+                    # 0 into the temporary variable, clear the line and append the word, and sum the temp
+                    temp = 0
+                    line = []
+                    line.append(word)
+                    temp += len(word)
+
+            # after all this, if the line is not empty add to the text_divided
+            if line:
+                text_divided.append(line)
+
+            # return the list
+            return text_divided
+
+        text_divided = divide_text_in_lines(text)
+        self.display_head_interface()
+        print("| " + " "*(self.interface_size-2) + " |")
+
+        for line in text_divided:
+            phrase = ""
+            for word in line:
+                phrase += word + " "
+            print(f"| {phrase:^{self.interface_size-2}} |")
+
+        print("| " + " "*(self.interface_size-2) + " |")
+        print("+" + "-"*self.interface_size + "+")
+        print()
+        input("...")
+
+     # Flexible page interface (i want to keep it flexible to use it at the pokemon selection and item inventory selection)
+    def display_page_interface(self, actual_page = 0, max_page = 0, page = ""):
+        # calc the page counter
+        def get_page_counter(actual_page, max_page):
+            def verify_positions(page_counter, max_page):
+                # default values
+                first_position = 0
+                second_position = 0
+                third_position = 0
+
+                # if the page counter be more then 2 get the prev number of actual_page
+                if len(page_counter) > 2:
+                    first_position = f"{actual_page - 1} <- (prev)"
+                else:
+                    first_position = " "
+
+                second_position = actual_page
+
+                # if the page counter be more or equals to the max_page get the next number of actual_page
+                if int(actual_page + 1) <= max_page:
+                    third_position = f"(next) -> {actual_page + 1}"
+                else:
+                    third_position = " "
+
+                return [first_position, second_position, third_position]
+
+            page_counter = []
+
+            # if actual page be different of 0 it gonna get a number less and a number more then the actual page to creates the counter
+            if actual_page != 0:
+                page_counter.extend(range(actual_page - 1, actual_page + 2))
+            else:
+                # but if the max page is 1 just creates 2 numbers in the page coutner (0, 1)
+                if max_page > 1:
+                    page_counter.extend(range(0, 2))
+                else:
+                    # and finally if is just a page, just get this page
+                    page_counter.append(actual_page)
+
+            # verify position to get the correct values for the interface
+            page_counter = verify_positions(page_counter, max_page)
+            return page_counter
+
+        # gets the page counter
+        page_counter = get_page_counter(actual_page, max_page)
+        self.display_head_interface()
+        print("| " + " "*(self.interface_size-2) + " |")
+
+        # if page is empty will print a empty message
+        if page != "":
+            # runs throught the itens in page list
+            for item in page:
+                print(f"| {f'{item[0]}. Name: {item[1]['name']}':<{self.interface_size-2}} |")
+        else:
+            print(f"| {'EMPTY...':^{self.interface_size-2}} |")
+
+        
+        print("| " + " "*(self.interface_size-2) + " |")
+        print("+" + "-"*self.interface_size + "+")
+        print(f"| {f'{page_counter[0]}':<{((self.interface_size/3)-1)}}{f'{page_counter[1]}':^{(self.interface_size/3)}}{f'{page_counter[2]}':>{(self.interface_size/3)}} |")
+        
+        print(f"| {'(X) EXIT | (S) SELECT':^{self.interface_size-2}} |")
+
+        print("+" + "-"*self.interface_size + "+")
