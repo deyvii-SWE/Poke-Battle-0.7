@@ -68,7 +68,7 @@ class Interface:
         print()
         input("...")
 
-    # to display hp and  sp
+    # to display hp and sp
     def display_bars(self, bars):
         def calc_filled_empty(max_value, actual_value, bar_width):
             filled = round(actual_value / max_value * bar_width)
