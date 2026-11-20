@@ -5,8 +5,11 @@ import os
 import json
 
 class Storage:
+    # generation data
     def generate_pokemon_data(self, data):
         # data_example = {
+        #         'hp': hp_value,
+        #         'sp': sp_value,
         #         'name': 'pokemon_name',
         #         'type': 'type',
         #         'sex': 'sex',
@@ -48,21 +51,34 @@ class Storage:
                 json.dump(data, file, indent=4, ensure_ascii=False)
 
     # player will work as a save
-    def generate_player_data(self, data):
-        # data_example = {
-        #   'name': 'player_name',
-        #   'level': level,
-        #   'exp': exp (float),
-        #   'save_id': 'save',
-        #   'pokemons_capturades': [],
-        #   'items': [],
-        #   'runs': runs counters
-        # }
+    def generate_player_data(self, player):
+        data = {
+          'name': player.name,
+          'level': player.level,
+          'exp': player.exp,
+          'pokemons': player.pokemons,
+          'runs': player.runs
+        }
 
-        path = Path(f"src/data/items/{data['name']}.json")
+        path = Path(f"src/data/player/{data['name']}.json")
         if not path.exists():
             with open(path, "w", encoding="utf-8") as file:
                 json.dump(data, file, indent=4, ensure_ascii=False)
+
+    # get data
+    def get_pokemon_data(self, pokemon_name):
+        path = Path(f"src/data/pokemons/{pokemon_name}.json")
+
+        if path.exists():
+            with open(path, "r", encoding="utf-8") as file:
+                return json.load(file)
+
+    # verification functions
+    def verify_pokemon(self, pokemon_name):
+        path = Path(f"src/data/pokemons/{pokemon_name}.json")
+        if path.exists():
+            return True
+        return False
 
     # verify and create all folders
     def verify_folders(self):
