@@ -59,19 +59,10 @@ class Storage:
         #   'runs': runs counters
         # }
 
-        data_example = {
-          'name': 'Pluto',
-          'level': 10,
-          'exp': 250.54,
-          'pokemons_capturades': ['Gengar', 'Haunter'],
-          'items': [],
-          'runs': 3
-        }
-
-        path = Path(f"src/data/items/{data_example['name']}.json")
+        path = Path(f"src/data/items/{data['name']}.json")
         if not path.exists():
             with open(path, "w", encoding="utf-8") as file:
-                json.dump(data_example, file, indent=4, ensure_ascii=False)
+                json.dump(data, file, indent=4, ensure_ascii=False)
 
     # verify and create all folders
     def verify_folders(self):
