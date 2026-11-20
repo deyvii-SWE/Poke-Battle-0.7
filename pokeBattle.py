@@ -7,3 +7,4 @@ from src.Storage import Storage
 interface = Interface()
 storage = Storage()
 storage.verify_folders()
+storage.generate_player_data(data=False)

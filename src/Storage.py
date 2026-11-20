@@ -1,12 +1,95 @@
 
 from pathlib import Path
+
 import os
+import json
 
 class Storage:
+    def generate_pokemon_data(self, data):
+        # data_example = {
+        #         'name': 'pokemon_name',
+        #         'type': 'type',
+        #         'sex': 'sex',
+        #         'evolution': 'pokemon_evo_name',
+        #         'moves': {}
+        # }
+
+        path = Path(f"src/data/pokemons/{data['name']}.json")
+
+        if not path.exists():
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump(data, file, indent=4, ensure_ascii=False)
+
+    def generate_move_data(self, data):
+        # data_example = {
+        #   'category': 'category',
+        #   'name': 'move_name',
+        #   'type': 'type',
+        #   'damage': 'dmg',
+        #   'effect': 'effect (confuse for example)',
+        #   'sp': 7 (sp needed to land the move)
+        # }
+
+        path = Path(f"src/data/pokemons/moves/{data['category']}/{data['name']}.json")
+
+        if not path.exists():
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump(data, file, indent=4, ensure_ascii=False)
+
+    def generate_item_data(self, data):
+        # data_example = {
+        #   'name': 'item_name',
+        #   'functions': 'give it a function of what the item does',
+        # }
+        path = Path(f"src/data/items/{data['name']}.json")
+
+        if not path.exists():
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump(data, file, indent=4, ensure_ascii=False)
+
+    # player will work as a save
+    def generate_player_data(self, data):
+        # data_example = {
+        #   'name': 'player_name',
+        #   'level': level,
+        #   'exp': exp (float),
+        #   'save_id': 'save',
+        #   'pokemons_capturades': [],
+        #   'items': [],
+        #   'runs': runs counters
+        # }
+
+        data_example = {
+          'name': 'Pluto',
+          'level': 10,
+          'exp': 250.54,
+          'pokemons_capturades': ['Gengar', 'Haunter'],
+          'items': [],
+          'runs': 3
+        }
+
+        path = Path(f"src/data/items/{data_example['name']}.json")
+        if not path.exists():
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump(data_example, file, indent=4, ensure_ascii=False)
+
+    # verify and create all folders
     def verify_folders(self):
         if not Path("src/data").exists():
             os.mkdir("src/data")
             os.mkdir("src/data/pokemons")
+            os.mkdir("src/data/pokemons/moves")
+            os.mkdir("src/data/pokemons/moves/attacks")
+            os.mkdir("src/data/pokemons/moves/defenses")
+            os.mkdir("src/data/pokemons/moves/healings")
+            os.mkdir("src/data/pokemons/moves/powers")
+            os.mkdir("src/data/pokemons/moves/powers/neutro")
+            os.mkdir("src/data/pokemons/moves/powers/nature")
+            os.mkdir("src/data/pokemons/moves/powers/fire")
+            os.mkdir("src/data/pokemons/moves/powers/water")
+            os.mkdir("src/data/pokemons/moves/powers/earth")
+            os.mkdir("src/data/pokemons/moves/powers/fairy")
+            os.mkdir("src/data/pokemons/moves/powers/dark")
             os.mkdir("src/data/items")
             os.mkdir("src/data/player")
             os.mkdir("src/data/save")
