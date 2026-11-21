@@ -17,7 +17,7 @@ class Player:
         self.level = data['level']
         self.exp = data['exp']
         self.pokemons = data['pokemons']
-        self.items = data['items']
+        # self.items = data['items']
         self.runs = data['runs']
 
     # setters

@@ -10,6 +10,7 @@ class Storage:
         # data_example = {
         #         'hp': hp_value,
         #         'sp': sp_value,
+        #         'stats': True, True (alive), False (defeated)
         #         'name': 'pokemon_name',
         #         'type': 'type',
         #         'sex': 'sex',
@@ -73,6 +74,13 @@ class Storage:
             with open(path, "r", encoding="utf-8") as file:
                 return json.load(file)
 
+    def get_player_data(self, player_name):
+        path = Path(f"src/data/player/{player_name}.json")
+
+        if path.exists():
+            with open(path, "r", encoding="utf-8") as file:
+                return json.load(file)
+
     # verification functions
     def verify_pokemon(self, pokemon_name):
         path = Path(f"src/data/pokemons/{pokemon_name}.json")
@@ -99,7 +107,6 @@ class Storage:
             os.mkdir("src/data/pokemons/moves/powers/dark")
             os.mkdir("src/data/items")
             os.mkdir("src/data/player")
-            os.mkdir("src/data/save")
 
         if not Path("src/settings").exists():
             os.mkdir("src/settings")
