@@ -2,7 +2,7 @@
 class Pokemon:
     def __init__(self, hp=0, sp=0, name='Unamed', type_='Natural', sex='Undefined', evolution=None, moves=[]):
         self.max_hp = hp
-        self.actula_hp = self.max_hp
+        self.actual_hp = self.max_hp
         self.max_sp = sp
         self.actual_sp = self.max_sp
         self.stats = True
@@ -26,8 +26,8 @@ class Pokemon:
 
     def load_infos(self, data):
         self.max_hp = data['hp']
-        self.actula_hp = self.max_hp
-        self.max_sp = data['hp']
+        self.actual_hp = self.max_hp
+        self.max_sp = data['sp']
         self.actual_sp = self.max_sp
         self.name = data['name']
         self.type = data['type']

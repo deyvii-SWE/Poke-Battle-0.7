@@ -68,8 +68,18 @@ class Interface:
         print()
         input("...")
 
+    def display_battle_interface(self, enemie_bars, enemie_name, player_poke_bars, player_poke_name):
+        self.display_bars(enemie_bars, enemie_name)
+        print()
+        print(f"{"- VS -":^{self.interface_size+14}}")
+        print()
+        self.display_bars(player_poke_bars, player_poke_name)
+        print(f"| {"1. Moves | 2. Items | 3. Run":^{self.interface_size+10}} |")
+        print("+" + "-"*(self.interface_size+12) + "+")
+        print()
+
     # to display hp and sp
-    def display_bars(self, bars):
+    def display_bars(self, bars, pokemon_name):
         def calc_filled_empty(max_value, actual_value, bar_width):
             filled = round(actual_value / max_value * bar_width)
             empty = bar_width - filled
@@ -86,12 +96,12 @@ class Interface:
             filled, empty = calc_filled_empty(max_value, actual_value, bar_width)
 
             top.append(" +" + "-"*(bar_width+2) + "+")
-            titles.append(f" | {f'{name}':^{bar_width}} |")
+            titles.append(f" | {f'{name} | {max_value}/{actual_value}':^{bar_width}} |")
             values.append(" | " + "/" * filled + " " * empty + " |")
             bottom.append(" +" + "-"*(bar_width+2) + "+")
 
         print("+" + "-"*(self.interface_size+12) + "+")
-        print(f"+ {'Charizard':^{self.interface_size+10}} +")
+        print(f"+ {f'{pokemon_name}':^{self.interface_size+10}} +")
         print("+" + "-"*(self.interface_size+12) + "+")
         print("   ".join(top))
         print("   ".join(titles))
