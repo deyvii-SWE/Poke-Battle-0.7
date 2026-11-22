@@ -83,8 +83,14 @@ class Storage:
 
     # a flexible function to get everything in the folder
     def get_datas_in_folder(self, folder_name):
-        dirs = os.listdir(f"src/{"pokemons/" if folder_name == "moves" else ""}{folder_name}")
-        print(dirs)
+        base_path = Path("src/data")
+
+        if folder_name == "moves":
+            path = base_path / "pokemons" / "moves"
+        else:
+            path = base_path / folder_name
+
+        return list(path.iterdir())
 
     # verification functions
     def verify_pokemon(self, pokemon_name):
@@ -93,16 +99,15 @@ class Storage:
             return True
         return False
 
-    # verify and create all folders
-    def verify_folders(self):
-        if not Path("src/data").exists():
-            os.mkdir("src/data")
-            os.mkdir("src/data/pokemons")
-            os.mkdir("src/data/pokemons/moves")
-            os.mkdir("src/data/pokemons/moves/attacks")
-            os.mkdir("src/data/pokemons/moves/defenses")
-            os.mkdir("src/data/pokemons/moves/healings")
-            os.mkdir("src/data/pokemons/moves/powers")
-            os.mkdir("src/data/items")
-            os.mkdir("src/data/player")
+    # create all folders
+    def create_folders(self):
+        Path("src/data").mkdir(parents=True, exist_ok=True)
+        Path("src/data/pokemons").mkdir(parents=True, exist_ok=True)
+        Path("src/data/pokemons/moves").mkdir(parents=True, exist_ok=True)
+        Path("src/data/pokemons/moves/attacks").mkdir(parents=True, exist_ok=True)
+        Path("src/data/pokemons/moves/defenses").mkdir(parents=True, exist_ok=True)
+        Path("src/data/pokemons/moves/healings").mkdir(parents=True, exist_ok=True)
+        Path("src/data/pokemons/moves/powers").mkdir(parents=True, exist_ok=True)
+        Path("src/data/items").mkdir(parents=True, exist_ok=True)
+        Path("src/data/player").mkdir(parents=True, exist_ok=True)
 

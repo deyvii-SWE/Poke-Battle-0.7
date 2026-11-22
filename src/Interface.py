@@ -68,7 +68,7 @@ class Interface:
         for line in text_divided:
             phrase = ""
             for word in line:
-                phrase += word + " "
+                phrase = " ".join(line)
             print(f"| {phrase:^{self.interface_size-2}} |")
 
         print("| " + " "*(self.interface_size-2) + " |")

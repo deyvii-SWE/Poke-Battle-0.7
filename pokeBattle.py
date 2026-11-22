@@ -11,7 +11,10 @@ from src.enums.Messages import Messages
 def get_option(max_option = 2, text = "Option"):
     option = int(input(f" +- {text}: "))
 
-    if option > max_option and max_option > 0:
+    if option < 1:
+        raise ValueError
+
+    if option is not None and option > max_option:
         raise ValueError
     return option
 
@@ -49,13 +52,13 @@ def settings(): # to edit or create all things
                 try:
                     actual_option = get_option(len(options), "Choose the option")
 
-                    if actual_option <= len(options) or actual_option > 0:
+                    if actual_option <= len(options) and actual_option > 0:
                         option.append(options[actual_option-1])
                     else:
                         raise ValueError
                 except ValueError:
                     option = []
-                    interface.display_message(Messages.INVALID.name)
+                    interface.display_message(Messages.INVALID.value)
                     break
 
             if len(option) == 0:
@@ -70,7 +73,7 @@ def settings(): # to edit or create all things
         try:
             option = get_option(5)
         except ValueError:
-            interface.display_message(Messages.INVALID.name)
+            interface.display_message(Messages.INVALID.value)
             continue
 
         if option == 5:
@@ -85,7 +88,7 @@ def settings(): # to edit or create all things
             if sub_option == 4:
                 continue
         except ValueError:
-            interface.display_message(Messages.INVALID.name)
+            interface.display_message(Messages.INVALID.value)
             continue
 
         type_list = ['nature', 'dark', 'fairy', 'rock', 'fire', 'water', 'psychic', 'fighter', 'normal']
@@ -98,7 +101,7 @@ def settings(): # to edit or create all things
                 pass
             case 3: # Moves
                 name, options = some(sub_option, "moves", [['attacks', 'defenses', 'healings', 'powers'], type_list])
-                if option != None:
+                if options is not None:
                     damage = get_option(0, "Damage")
                     sp = get_option(0, "Sp")
 
@@ -115,7 +118,7 @@ def settings(): # to edit or create all things
             case 4: # Items
                 pass
             case _: # Else
-                interface.display_message(Messages.INVALID.name)
+                interface.display_message(Messages.INVALID.value)
                 continue
 # just space
 def space():
@@ -126,7 +129,7 @@ storage = Storage()
 player = Player()
 pokemon = Pokemon()
 
-storage.verify_folders()
+storage.create_folders()
 
 while True:
     space()
@@ -136,7 +139,7 @@ while True:
     try:
         option = get_option(4)
     except ValueError:
-        interface.display_message(Messages.INVALID.name)
+        interface.display_message(Messages.INVALID.value)
         input("...")
         continue
 
@@ -151,5 +154,5 @@ while True:
         case 3: # settings
             settings()
         case _: # else
-            interface.display_message(Messages.INVALID.name)
+            interface.display_message(Messages.INVALID.value)
     
