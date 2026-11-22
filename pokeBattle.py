@@ -6,70 +6,60 @@ from src.Pokemon import Pokemon
 # In the distance three towers shines. They are calling you, from the deep darkness, from the highest in the heaven and from far away in the horizons
 # ["1. Let me be consumed by the darkness", "2. I want to walk through the heavens", "3. Behind the sun are hidden my secrets"]
 
-def create_player(pokemon_name):
-    if storage.verify_pokemon(pokemon_name):
-        pokemon_data = storage.get_pokemon_data(pokemon_name)
-        player.add_pokemon(pokemon_data)
-        player.load_pokemon(pokemon_data)
-        storage.generate_player_data(player)
+# get option function
+def get_option(max_option = 2, text = "Option"):
+    option = int(input(f" +- {text}: "))
+
+    if option > max_option:
+        raise ValueError
+    return option
+
+# options
+def play_game():
+    pass
+
+def versus():
+    # in the versus mode we gonna have a temp player class that will recieve
+    # three pokemons (the player can choose), the enemie will be a PC and
+    # will get 3 random pokemons, and like that the game will works
+    pass
+
+def settings():
+    pass
+
+# just space
+def space():
+    print("\n"*40)
 
 interface = Interface()
 storage = Storage()
-player = Player("Jubiu")
+player = Player()
 pokemon = Pokemon()
+
 storage.verify_folders()
 
-shadow_fang = {
-    'category': 'attacks',
-    'name': 'shadow_fang',
-    'type': 'dark',
-    'damage': 12,
-    'effect': None,
-    'sp': 8
-}
+while True:
+    space()
+    interface.display_option_menu(['1. Play', '2. Versus', '3. Settings', '4. Exit'])
+    print()
 
-dinamic_push = {
-    'category': 'attacks',
-    'name': 'dinamic_push',
-    'type': 'fighter',
-    'damage': 32,
-    'effect': None,
-    'sp': 50
-}
+    try:
+        option = get_option(4)
+    except ValueError:
+        interface.display_message("Invalid option...")
+        input("...")
+        continue
 
-storage.generate_move_data(shadow_fang)
-storage.generate_move_data(dinamic_push)
+    if option == 4:
+        break
+
+    match option: 
+        case 1: # play
+            play_game()
+        case 2: # versus
+            versus()
+        case 3: # settings
+            settings()
+        case _: # else
+            interface.display_message("Invalid option...")
     
-gengar_data = {
-    'hp': 50,
-    'sp': 75,
-    'stats': True,
-    'name': 'gengar',
-    'type': 'dark',
-    'sex': 'male',
-    'evolution': None,
-    'moves': [
-        shadow_fang
-    ]
-}
-
-machamp_data = {
-    'hp': 65,
-    'sp': 100,
-    'stats': True,
-    'name': 'machamp',
-    'type': 'fighter',
-    'sex': 'male',
-    'evolution': None,
-    'moves': [
-        dinamic_push
-    ]
-}
-
-pokemon.load_infos(gengar_data)
-storage.generate_pokemon_data(gengar_data)
-storage.generate_pokemon_data(machamp_data)
-
-create_player("gengar")
-
-# starting the battle test and battle logics creationg
