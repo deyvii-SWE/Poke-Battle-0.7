@@ -9,15 +9,23 @@ class Interface:
         print("+" + "-"*self.interface_size + "+")
 
     # i made it more flexible
-    def display_option_menu(self, options):
+    def display_option_menu(self, options, title = ""):
         self.display_head_interface()
+
+        # in case that we have an title
+        if title != "":
+            print(f"| {f'{title}':^{self.interface_size-2}} |")
+            print("+" + "-"*self.interface_size + "+")
+
         print("| " + " "*(self.interface_size-2) + " |")
 
+        # show all options
         for option in options:
             print(f"| {f'{option}':<{self.interface_size-2}} |")
         
         print("| " + " "*(self.interface_size-2) + " |")
         print("+" + "-"*self.interface_size + "+")
+        print()
 
     def display_message(self, text):
         # divide text function
@@ -110,7 +118,7 @@ class Interface:
         print("+" + "-"*(self.interface_size+12) + "+")
 
     # Flexible page interface (i want to keep it flexible to use it at the pokemon selection and item inventory selection)
-    def display_page_interface(self, actual_page = 0, max_page = 0, page = ""):
+    def display_page_interface(self, actual_page = 0, max_page = 0, page = "", view_only = False):
         # calc the page counter
         def get_page_counter(actual_page, max_page):
             def verify_positions(page_counter, max_page):
@@ -170,6 +178,6 @@ class Interface:
         print("+" + "-"*self.interface_size + "+")
         print(f"| {f'{page_counter[0]}':<{((self.interface_size/3)-1)}}{f'{page_counter[1]}':^{(self.interface_size/3)}}{f'{page_counter[2]}':>{(self.interface_size/3)}} |")
         
-        print(f"| {'(X) EXIT | (S) SELECT':^{self.interface_size-2}} |")
+        print(f"| {f'(X) EXIT {"| (S) SELECT" if not view_only else ""}':^{self.interface_size-2}} |")
 
         print("+" + "-"*self.interface_size + "+")
