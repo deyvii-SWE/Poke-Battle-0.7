@@ -81,6 +81,11 @@ class Storage:
             with open(path, "r", encoding="utf-8") as file:
                 return json.load(file)
 
+    # a flexible function to get everything in the folder
+    def get_datas_in_folder(self, folder_name):
+        dirs = os.listdir(f"src/{"pokemons/" if folder_name == "moves" else ""}{folder_name}")
+        print(dirs)
+
     # verification functions
     def verify_pokemon(self, pokemon_name):
         path = Path(f"src/data/pokemons/{pokemon_name}.json")
@@ -98,16 +103,6 @@ class Storage:
             os.mkdir("src/data/pokemons/moves/defenses")
             os.mkdir("src/data/pokemons/moves/healings")
             os.mkdir("src/data/pokemons/moves/powers")
-            os.mkdir("src/data/pokemons/moves/powers/neutro")
-            os.mkdir("src/data/pokemons/moves/powers/nature")
-            os.mkdir("src/data/pokemons/moves/powers/fire")
-            os.mkdir("src/data/pokemons/moves/powers/water")
-            os.mkdir("src/data/pokemons/moves/powers/earth")
-            os.mkdir("src/data/pokemons/moves/powers/fairy")
-            os.mkdir("src/data/pokemons/moves/powers/dark")
             os.mkdir("src/data/items")
             os.mkdir("src/data/player")
-
-        if not Path("src/settings").exists():
-            os.mkdir("src/settings")
 
