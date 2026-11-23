@@ -85,8 +85,8 @@ class Storage:
     def get_datas_in_folder(self, folder_name):
         base_path = Path("src/data")
 
-        if folder_name == "moves":
-            path = base_path / "pokemons" / "moves"
+        if "moves" in folder_name:
+            path = base_path / "pokemons" / folder_name
         else:
             path = base_path / folder_name
 
