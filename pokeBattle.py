@@ -9,14 +9,17 @@ from src.enums.Messages import Messages
 
 # get option function
 def get_option(max_option = 2, text = "Option"):
-    option = int(input(f" +- {text}: "))
+    try:
+        option = int(input(f" +- {text}: "))
 
-    if option < 1:
-        raise ValueError
+        if option < 0:
+            raise ValueError
 
-    if option is not None and option > max_option:
-        raise ValueError
-    return option
+        if option is not None and option > max_option and max_option != 0:
+            raise ValueError
+        return option
+    except:
+        interface.display_message(Messages.INVALID.value)
 
 # options
 def play_game():
@@ -80,7 +83,7 @@ def settings(): # to edit or create all things
             break
 
         space()
-        interface.display_option_menu(['1. View', '2. Edit', '3. Create', '4. Exit'])
+        interface.display_option_menu(['1. View', '2. Edit', '3. Create', '4. Exit'], "Settings")
 
         try:
             sub_option = get_option(4)
@@ -98,7 +101,84 @@ def settings(): # to edit or create all things
             case 1: # Players
                 pass
             case 2: # Pokemons
-                pass
+                name, options = some(sub_option, "pokemons", [type_list])
+                if options is not None:
+                    hp = get_option(0, "Max HP")
+                    sp = get_option(0, "Max SP")
+
+                    interface.display_option_menu(['1. Male', '2. Female'], "Sex")
+                    sex = "male" if get_option(2, "Option") == 1 else "female"
+
+                    interface.display_option_menu(['1. Yes', '2. No'], "Add evolution?")
+
+                    # add evolution logic
+                    if get_option(2, "Option") == 1:
+                        pass
+
+                    moves = []
+                    actual_page = 0
+                    while True:
+                        categorys = ['attacks', 'defenses', 'healings', 'powers']
+                        interface.display_option_menu(['1. Attacks', '2. Defenses', '3. Healings', '4. Powers', '5. Continue', '6. Cancel'], 'Add moves')
+                        category_idx = get_option(6)
+
+                        if category_idx == 5:
+                            break
+
+                        if category_idx == 6:
+                            return
+
+                        category = categorys[category_idx-1]
+
+                        # add moves
+                        move_datas = storage.get_datas_in_folder(f"moves/{category}")
+                        move_datas = list(str(data).split("\\")[-1] for data in move_datas)
+                        move_pages = list(move_datas[i:i+10] for i in range(0, len(move_datas), 10))
+
+                        if len(move_datas) > 0:
+                            while True:
+                                space()
+                                interface.display_page_interface(actual_page, len(move_pages)-1, move_pages[actual_page])
+                                page_option = str(input(" +- Option: ")).strip().lower()
+
+                                match page_option:
+                                    case "next": # next page
+                                        if actual_page < len(move_pages)-1:
+                                            actual_page += 1
+                                        else:
+                                            interface.display_message(Messages.INVALID_PAGE.value)
+                                    case "prev": # previous page
+                                        if actual_page > 0:
+                                            actual_page -= 1
+                                        else:
+                                            interface.display_message(Messages.INVALID_PAGE.value)
+                                    case "s": # select
+                                        # gets the index, the max option its the lenght of the actual page
+                                        index = get_option(len(move_pages[actual_page]), "Attack number")
+                                        # gets the move by the actual page and the index of the move in the actual page
+                                        move_selected = storage.get_move_data(move_pages[actual_page][index])
+                                        # append to the list
+                                        moves.append(move_selected)
+                                        break
+                                    case "x": # exit
+                                        break
+                                    case _: # else
+                                        pass
+                        else:
+                            interface.display_message(Messages.EMPTY_FOLDER.value)
+
+                    pokemon_data = {
+                             'hp': hp,
+                             'sp': sp,
+                             'stats': True,
+                             'name': name,
+                             'type': options[0],
+                             'sex': sex,
+                             'evolution': None,
+                             'moves': moves
+                    }
+
+                    storage.generate_pokemon_data(pokemon_data)
             case 3: # Moves
                 name, options = some(sub_option, "moves", [['attacks', 'defenses', 'healings', 'powers'], type_list])
                 if options is not None:
