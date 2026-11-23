@@ -92,6 +92,19 @@ class Storage:
 
         return list(path.iterdir())
 
+    def get_move_data(self, move_name):
+        base_path = Path("src/data/pokemons/moves")
+        folders_in = list(base_path.iterdir())
+
+        # search inside all attacks, defenses, healings and powers moves dirs
+        for folder in folders_in:
+            for files in list(Path(folder).iterdir()):
+                if move_name in str(files):
+                    with open(folder / move_name, "r", encoding="utf-8") as file:
+                        data = json.load(file)
+
+        return data
+
     # verification functions
     def verify_pokemon(self, pokemon_name):
         path = Path(f"src/data/pokemons/{pokemon_name}.json")
