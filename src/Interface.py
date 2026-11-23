@@ -169,14 +169,14 @@ class Interface:
         if page != "":
             # runs throught the itens in page list
             for item in page:
-                print(f"| {f'{item[0]}. Name: {item[1]['name']}':<{self.interface_size-2}} |")
+                print(f"| {f'{page.index(item)}. Name: {item}':<{self.interface_size-2}} |")
         else:
             print(f"| {'EMPTY...':^{self.interface_size-2}} |")
 
         
         print("| " + " "*(self.interface_size-2) + " |")
         print("+" + "-"*self.interface_size + "+")
-        print(f"| {f'{page_counter[0]}':<{((self.interface_size/3)-1)}}{f'{page_counter[1]}':^{(self.interface_size/3)}}{f'{page_counter[2]}':>{(self.interface_size/3)}} |")
+        print(f"| {f'{page_counter[0]}':<{((self.interface_size/3))}}{f'{page_counter[1]}':^{(self.interface_size/3)}}{f'{page_counter[2]}':>{(self.interface_size/3)}} |")
         
         print(f"| {f'(X) EXIT {"| (S) SELECT" if not view_only else ""}':^{self.interface_size-2}} |")
 
