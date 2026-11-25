@@ -81,6 +81,16 @@ class Storage:
             with open(path, "r", encoding="utf-8") as file:
                 return json.load(file)
 
+    # edit data
+    def edit_pokemon_data(self, pokemon_data):
+        path = Path(f"src\\data\\pokemons\\{pokemon_data['name']}.json")
+
+        if path.exists():
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump(file, indent=4, ensure_ascii=True)
+        else:
+            self.generate_pokemon_data(pokemon_data)
+
     # a flexible function to get everything in the folder
     def get_datas_in_folder(self, folder_name):
         base_path = Path("src/data")
