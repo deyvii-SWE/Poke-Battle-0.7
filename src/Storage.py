@@ -68,7 +68,7 @@ class Storage:
 
     # get data
     def get_pokemon_data(self, pokemon_name):
-        path = Path(f"src/data/pokemons/{pokemon_name}.json")
+        path = Path(f"src/data/pokemons/{pokemon_name}")
 
         if path.exists():
             with open(path, "r", encoding="utf-8") as file:
@@ -87,7 +87,7 @@ class Storage:
 
         if path.exists():
             with open(path, "w", encoding="utf-8") as file:
-                json.dump(file, indent=4, ensure_ascii=True)
+                json.dump(pokemon_data, file, indent=4, ensure_ascii=False)
         else:
             self.generate_pokemon_data(pokemon_data)
 
