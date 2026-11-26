@@ -65,7 +65,6 @@ def settings(): # to edit or create all things
 
                 actual_option = get_option(len(options), "Choose the option", allow_none_type)
 
-                print(actual_option)
                 if actual_option is not None:
                     actual_option = int(actual_option)
                     if actual_option <= len(options) and actual_option > 0:
@@ -282,7 +281,7 @@ def settings(): # to edit or create all things
                                 pokemon_data = storage.get_pokemon_data(pokemon_pages[actual_page][index])
 
                                 space()
-                                interface.display_message(f"To keep with the old data values, keep the field empty!")
+                                interface.display_message(f"To keep with the old data values, keep the field empty! If you want to delete the pokemon, type DELETE in the name field and skip the type selection!")
 
                                 try:
                                     name, options = capture_infos(sub_option, "pokemons", [type_list], True)
@@ -293,29 +292,25 @@ def settings(): # to edit or create all things
                                 except ValueError:
                                     interface.display_message(Messages.INVALID.value)
                                     continue
+
+                                if str(name).upper() == "DELETE":
+                                    storage.delete_pokemon_data(pokemon_data['name'])
+                                    interface.display_message(Messages.FILE_DELETED.value)
+                                    break
                                 
                                 old_pokemon_name = ""
 
-                                print("dasd")
-                                print(name)
-                                print("dasd")
                                 if name is not None:
                                     if pokemon_data['name'] != name:
                                         old_pokemon_name = pokemon_data['name']
                                         pokemon_data['name'] = name
 
-                                print("dasd")
-                                print(options)
-                                print("dasd")
                                 if options is not None:
                                     if pokemon_data['type'] != options[0]:
                                         pokemon_data['type'] = options[0]
 
                                 hp = get_option(0, "Max HP", True)
                                 sp = get_option(0, "Max SP", True)
-
-                                print(hp)
-                                print(sp)
 
                                 if hp is not None:
                                     pokemon_data['hp'] = hp
@@ -364,7 +359,7 @@ def settings(): # to edit or create all things
                                         pokemon_data['moves'] = moves
                                         categorys = ['attacks', 'defenses', 'healings', 'powers']
                                         interface.display_option_menu(['1. Attacks', '2. Defenses', '3. Healings', '4. Powers', '5. Continue', '6. Cancel'], 'Add moves')
-                                        category_idx = get_option(6)
+                                        category_idx = int(get_option(6))
 
                                         if category_idx == 5:
                                             break
@@ -372,7 +367,7 @@ def settings(): # to edit or create all things
                                         if category_idx == 6:
                                             return
 
-                                        category = categorys[category_idx-1]
+                                        category = categorys[int(category_idx)-1]
 
                                         # add moves
                                         move_datas = storage.get_datas_in_folder(f"moves/{category}")
@@ -398,7 +393,7 @@ def settings(): # to edit or create all things
                                                             interface.display_message(Messages.INVALID_PAGE.value)
                                                     case "s": # select
                                                         # gets the index, the max option its the lenght of the actual page
-                                                        index = get_option(len(move_pages[actual_page]), "Attack number")
+                                                        index = int(get_option(len(move_pages[actual_page]), "Attack number"))
                                                         # gets the move by the actual page and the index of the move in the actual page
                                                         move_selected = storage.get_move_data(move_pages[actual_page][index])
                                                         # append to the list
@@ -411,8 +406,7 @@ def settings(): # to edit or create all things
                                         else:
                                             interface.display_message(Messages.EMPTY_FOLDER.value)
 
-                                print(pokemon_data)
-                                storage.edit_pokemon_data(pokemon_data)
+                                storage.edit_pokemon_data(pokemon_data, old_pokemon_name if old_pokemon_name != "" else None)
                                 break
                             case "x": # exit
                                 break
