@@ -81,20 +81,6 @@ class Storage:
             with open(path, "r", encoding="utf-8") as file:
                 return json.load(file)
 
-    # edit data
-    def edit_pokemon_data(self, pokemon_data, old_name = None):
-        if old_name is None:
-            path = Path(f"src\\data\\pokemons\\{pokemon_data['name']}.json")
-        else:
-            path = Path(f"src\\data\\pokemons\\{old_name}.json")
-            path = path.rename(f"src\\data\\pokemons\\{pokemon_data['name']}.json")
-
-        if path.exists():
-            with open(path, "w", encoding="utf-8") as file:
-                json.dump(pokemon_data, file, indent=4, ensure_ascii=False)
-        else:
-            self.generate_pokemon_data(pokemon_data)
-
     # a flexible function to get everything in the folder
     def get_datas_in_folder(self, folder_name):
         base_path = Path("src/data")
@@ -119,6 +105,27 @@ class Storage:
 
         return data
 
+    # deletes
+    def delete_pokemon_data(self, pokemon_name):
+        path = Path(f"src/data/pokemons/{pokemon_name}.json")
+        
+        if path.exists():
+            os.remove(path)
+
+    # edit data
+    def edit_pokemon_data(self, pokemon_data, old_name = None):
+        if old_name is None:
+            path = Path(f"src\\data\\pokemons\\{pokemon_data['name']}.json")
+        else:
+            path = Path(f"src\\data\\pokemons\\{old_name}.json")
+            path = path.rename(f"src\\data\\pokemons\\{pokemon_data['name']}.json")
+
+        if path.exists():
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump(pokemon_data, file, indent=4, ensure_ascii=False)
+        else:
+            self.generate_pokemon_data(pokemon_data)
+    
     # verification functions
     def verify_pokemon(self, pokemon_name):
         path = Path(f"src/data/pokemons/{pokemon_name}.json")
