@@ -112,6 +112,14 @@ class Storage:
         if path.exists():
             os.remove(path)
 
+    def delete_move_data(self, category, move_name):
+            print(move_name)
+            path = Path(f"src/data/pokemons/moves/{category}/{move_name}.json")
+            
+            if path.exists():
+                print("Exists")
+                os.remove(path)
+
     # edit data
     def edit_pokemon_data(self, pokemon_data, old_name = None):
         if old_name is None:
@@ -125,7 +133,19 @@ class Storage:
                 json.dump(pokemon_data, file, indent=4, ensure_ascii=False)
         else:
             self.generate_pokemon_data(pokemon_data)
-    
+
+    def edit_move_data(self, category, move_data, old_name = None):
+        if old_name is None:
+            path = Path(f"src\\data\\pokemons\\moves\\{category}\\{move_data['name']}.json")
+        else:
+            path = Path(f"src\\data\\pokemons\\moves\\{category}\\{old_name}.json")
+            path = path.rename(f"src\\data\\pokemons\\moves\\{category}\\{move_data['name']}.json")
+
+        if path.exists():
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump(move_data, file, indent=4, ensure_ascii=False)
+        else:
+            self.generate_pokemon_data(move_data)
     # verification functions
     def verify_pokemon(self, pokemon_name):
         path = Path(f"src/data/pokemons/{pokemon_name}.json")
