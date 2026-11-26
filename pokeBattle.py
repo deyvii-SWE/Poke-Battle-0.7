@@ -190,11 +190,11 @@ def settings(): # to edit or create all things
                             category = categorys[category_idx-1]
 
                             # add moves
-                            move_datas = storage.get_datas_in_folder(f"moves/{category}")
-                            move_datas = list(str(data).split("\\")[-1] for data in move_datas)
-                            move_pages = list(move_datas[i:i+10] for i in range(0, len(move_datas), 10))
+                            moves_datas = storage.get_datas_in_folder(f"moves/{category}")
+                            moves_datas = list(str(data).split("\\")[-1] for data in moves_datas)
+                            move_pages = list(moves_datas[i:i+10] for i in range(0, len(moves_datas), 10))
 
-                            if len(move_datas) > 0:
+                            if len(moves_datas) > 0:
                                 while True:
                                     space()
                                     interface.display_page_interface(actual_page, len(move_pages)-1, move_pages[actual_page])
@@ -262,7 +262,7 @@ def settings(): # to edit or create all things
                         
                         match page_option:
                             case "next": # next page
-                                if actual_page < len(move_pages)-1:
+                                if actual_page < len(pokemon_pages)-1:
                                     actual_page += 1
                                 else:
                                     interface.display_message(Messages.INVALID_PAGE.value)
@@ -374,11 +374,11 @@ def settings(): # to edit or create all things
                                         category = categorys[int(category_idx)-1]
 
                                         # add moves
-                                        move_datas = storage.get_datas_in_folder(f"moves/{category}")
-                                        move_datas = list(str(data).split("\\")[-1] for data in move_datas)
-                                        move_pages = list(move_datas[i:i+10] for i in range(0, len(move_datas), 10))
+                                        moves_datas = storage.get_datas_in_folder(f"moves/{category}")
+                                        moves_datas = list(str(data).split("\\")[-1] for data in moves_datas)
+                                        move_pages = list(moves_datas[i:i+10] for i in range(0, len(moves_datas), 10))
 
-                                        if len(move_datas) > 0:
+                                        if len(moves_datas) > 0:
                                             while True:
                                                 space()
                                                 interface.display_page_interface(actual_page, len(move_pages)-1, move_pages[actual_page])
@@ -483,7 +483,101 @@ def settings(): # to edit or create all things
                         interface.display_message(Messages.INVALID.value)
                         continue
                 elif sub_option == 2: # edit
-                    pass
+                    categorys = ['attacks', 'defenses', 'healings', 'powers']
+                    interface.display_option_menu(['1. attacks', '2. defenses', '3. healings', '4. powers'])
+
+                    try:
+                        option = int(get_option(len(categorys)))
+
+                        if option <= 0:
+                            raise ValueError
+
+                        option -= 1
+                    except ValueError:
+                        interface.display_message(Messages.INVALID.value)
+                        continue
+
+                    category = categorys[option]
+                    moves_datas = storage.get_datas_in_folder(f"moves/{category}")
+
+                    for data in moves_datas:
+                        moves_datas[moves_datas.index(data)] = str(data).split("\\")[-1]
+
+                    actual_page = 0
+                    move_pages = list(moves_datas[i:i+10] for i in range(0, len(moves_datas), 10))
+                    while True:
+                        space()
+                        interface.display_page_interface(actual_page, len(move_pages)-1, move_pages[actual_page])
+                        page_option = str(input(" +- Option: ")).strip().lower()
+                        
+                        match page_option:
+                            case "next": # next page
+                                if actual_page < len(move_pages)-1:
+                                    actual_page += 1
+                                else:
+                                    interface.display_message(Messages.INVALID_PAGE.value)
+                            case "prev": # previous page
+                                if actual_page > 0:
+                                    actual_page -= 1
+                                else:
+                                    interface.display_message(Messages.INVALID_PAGE.value)
+                            case "s": # select
+                                try:
+                                    index = int(get_option(len(move_pages[actual_page]), "move number"))
+
+                                    if index > len(move_pages[actual_page]) - 1:
+                                        raise ValueError
+                                    
+                                except ValueError:
+                                    interface.display_message(Messages.INVALID.value)
+                                    continue
+
+                                move_data = storage.get_move_data(move_pages[actual_page][index])
+
+                                space()
+                                interface.display_message(f"To keep with the old data values, keep the field empty! If you want to delete the move, type DELETE in the name field and skip the type selection!")
+
+                                try:
+                                    name, options = capture_infos(sub_option, f"moves/{category}", [type_list], True)
+
+                                    if name == "":
+                                        name = None
+
+                                except ValueError:
+                                    interface.display_message(Messages.INVALID.value)
+                                    continue
+
+                                if str(name).upper() == "DELETE":
+                                    storage.delete_move_data(category, move_data['name'])
+                                    interface.display_message(Messages.FILE_DELETED.value)
+                                    break
+                                
+                                old_move_name = ""
+
+                                if name is not None:
+                                    if move_data['name'] != name:
+                                        old_move_name = move_data['name']
+                                        move_data['name'] = name
+
+                                if options is not None:
+                                    if move_data['type'] != options[0]:
+                                        move_data['type'] = options[0]
+
+                                try:
+                                    dmg = get_option(0, "Damage", True)
+                                    sp = get_option(0, "SP", True)
+                                except ValueError:
+                                    interface.display_message(Messages.INVALID.value)
+                                    continue
+
+                                if dmg is not None:
+                                    move_data['damage'] = dmg
+
+                                if sp is not None:
+                                    move_data['sp'] = sp
+
+                                storage.edit_move_data(category, move_data, old_move_name if old_move_name != "" else None)
+                                break
                 elif sub_option == 1: # View
                     categorys = ['attacks', 'defenses', 'healings', 'powers']
                     interface.display_option_menu(['1. attacks', '2. defenses', '3. healings', '4. powers'])
