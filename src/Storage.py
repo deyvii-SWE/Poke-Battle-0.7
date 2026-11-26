@@ -82,8 +82,12 @@ class Storage:
                 return json.load(file)
 
     # edit data
-    def edit_pokemon_data(self, pokemon_data):
-        path = Path(f"src\\data\\pokemons\\{pokemon_data['name']}.json")
+    def edit_pokemon_data(self, pokemon_data, old_name = None):
+        if old_name is None:
+            path = Path(f"src\\data\\pokemons\\{pokemon_data['name']}.json")
+        else:
+            path = Path(f"src\\data\\pokemons\\{old_name}.json")
+            path.rename(f"src\\data\\pokemons\\{pokemon_data['name']}.json")
 
         if path.exists():
             with open(path, "w", encoding="utf-8") as file:
