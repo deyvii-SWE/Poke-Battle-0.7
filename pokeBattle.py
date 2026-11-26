@@ -1,8 +1,12 @@
+
 from src.Interface import Interface
 from src.Storage import Storage
 from src.Player import Player
 from src.Pokemon import Pokemon
 from src.enums.Messages import Messages
+
+
+from pathlib import Path
 
 # In the distance three towers shines. They are calling you, from the deep darkness, from the highest in the heaven and from far away in the horizons
 # ["1. Let me be consumed by the darkness", "2. I want to walk through the heavens", "3. Behind the sun are hidden my secrets"]
@@ -412,7 +416,6 @@ def settings(): # to edit or create all things
                                 break
                             case _: # else
                                 interface.display_message(Messages.INVALID.value)
-
                 elif sub_option == 1: # view
                     pokemon_datas = storage.get_datas_in_folder("pokemons")
 
@@ -482,7 +485,50 @@ def settings(): # to edit or create all things
                 elif sub_option == 2: # edit
                     pass
                 elif sub_option == 1: # View
-                    pass
+                    categorys = ['attacks', 'defenses', 'healings', 'powers']
+                    interface.display_option_menu(['1. attacks', '2. defenses', '3. healings', '4. powers'])
+
+                    try:
+                        option = int(get_option(len(categorys)))
+
+                        if option <= 0:
+                            raise ValueError
+
+                        option -= 1
+                    except ValueError:
+                        interface.display_message(Messages.INVALID.value)
+                        continue
+
+                    category = categorys[option]
+                    moves_datas = storage.get_datas_in_folder(f"moves/{category}")
+
+                    for data in moves_datas:
+                        moves_datas[moves_datas.index(data)] = str(data).split("\\")[-1]
+
+                    print(moves_datas)
+
+                    actual_page = 0
+                    move_pages = list(moves_datas[i:i+10] for i in range(0, len(moves_datas), 10))
+                    while True:
+                        space()
+                        interface.display_page_interface(actual_page, len(move_pages)-1, move_pages[actual_page] if len(move_pages) > 0 else "", True)
+                        page_option = str(input(" +- Option: ")).strip().lower()
+                        
+                        match page_option:
+                            case "next": # next page
+                                if actual_page < len(move_pages)-1:
+                                    actual_page += 1
+                                else:
+                                    interface.display_message(Messages.INVALID_PAGE.value)
+                            case "prev": # previous page
+                                if actual_page > 0:
+                                    actual_page -= 1
+                                else:
+                                    interface.display_message(Messages.INVALID_PAGE.value)
+                            case "x": # exit
+                                break
+                            case _: # else
+                                interface.display_message(Messages.INVAL.value)
                 else:
                     interface.display_message(Messages.INVALID.value)
                     continue
