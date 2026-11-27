@@ -253,7 +253,6 @@ class Storage:
                 with open(path, "w", encoding="utf-8") as file:
                     json.dump(move, file, indent=4, ensure_ascii=False)
 
-
     # generation data
     def generate_pokemon_data(self, data):
         # data_example = {
@@ -301,13 +300,13 @@ class Storage:
                 json.dump(data, file, indent=4, ensure_ascii=False)
 
     # player will work as a save
-    def generate_player_data(self, player):
+    def generate_player_data(self, data):
         data = {
-          'name': player.name,
-          'level': player.level,
-          'exp': player.exp,
-          'pokemons': player.pokemons,
-          'runs': player.runs
+          'name': data['name'],
+          'level': data['level'],
+          'exp': data['exp'],
+          'pokemons': data['pokemons'],
+          'runs': data['runs']
         }
 
         path = Path(f"src/data/player/{data['name']}.json")
@@ -317,7 +316,7 @@ class Storage:
 
     # get data
     def get_pokemon_data(self, pokemon_name):
-        path = Path(f"src/data/pokemons/{pokemon_name}")
+        path = Path(f"src/data/pokemons/{pokemon_name}.json")
 
         if path.exists():
             with open(path, "r", encoding="utf-8") as file:
