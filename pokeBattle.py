@@ -136,6 +136,21 @@ def settings(): # to edit or create all things
                     except ValueError:
                         interface.display_message(Messages.INVALID.value)
                         continue
+
+                    if options is not None:
+                        player_pokemon = options[0]
+                        player_pokemon = storage.get_pokemon_data(player_pokemon)
+
+                    player_data = {
+                        'name': name,
+                        'level': 0,
+                        'exp': 0,
+                        'pokemons': [player_pokemon],
+                        'runs': 0
+                    }
+
+                    storage.generate_player_data(player_data)
+
             case 2: # Pokemons
                 if sub_option == 3: # create
                     try:
@@ -445,7 +460,7 @@ def settings(): # to edit or create all things
                         
                         match page_option:
                             case "next": # next page
-                                if actual_page < len(move_pages)-1:
+                                if actual_page < len(pokemon_pages)-1:
                                     actual_page += 1
                                 else:
                                     interface.display_message(Messages.INVALID_PAGE.value)
