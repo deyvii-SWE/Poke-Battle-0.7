@@ -121,12 +121,21 @@ def settings(): # to edit or create all things
             interface.display_message(Messages.INVALID.value)
             continue
 
-        type_list = ['nature', 'dark', 'fairy', 'rock', 'fire', 'water', 'psychic', 'fighter', 'normal']
+        type_list = ['nature', 'dark', 'fairy', 'rock', 'fire', 'water', 'psychic', 'fighter', 'eletric', 'normal']
+        first_pokemon = ['Charmander', 'Bumbasaur', 'Squirtle', 'Pikachu']
 
         space()
         match option:
             case 1: # Players
-                pass
+                if sub_option == 3: # create
+                    try:
+                        name, options = capture_infos(sub_option, "player", [first_pokemon])
+                        if name is None:
+                            raise ValueError
+                        
+                    except ValueError:
+                        interface.display_message(Messages.INVALID.value)
+                        continue
             case 2: # Pokemons
                 if sub_option == 3: # create
                     try:
@@ -641,6 +650,8 @@ player = Player()
 pokemon = Pokemon()
 
 storage.create_folders()
+storage.massive_move_generation()
+storage.massive_pokemon_generation()
 
 while True:
     space()
