@@ -60,20 +60,27 @@ def settings(): # to edit or create all things
             # select option logic works with multy options list
             option = []
             for options in options_list:
+                # formated list
                 options_formatted = []
 
+                # formats item by item into this format "0. ItemName"
                 for item in options:
                     options_formatted.append(f"{len(options_formatted)+1}. {str(item).capitalize()}")
 
+                # display the options
                 interface.display_option_menu(options_formatted, str(settings_category).capitalize())
 
-                actual_option = get_option(len(options), "Choose the option", allow_none_type)
+                try:
+                    # gets the actual option
+                    actual_option = get_option(len(options), "Choose the option", allow_none_type)
+                except ValueError:
+                    interface.display_message(Messages.INVALID.value)
+                    continue
 
                 if actual_option is not None:
                     actual_option = int(actual_option)
                     if actual_option <= len(options) and actual_option > 0:
                         option.append(options[actual_option-1])
-
                     else:
                         raise ValueError
                     
@@ -93,6 +100,7 @@ def settings(): # to edit or create all things
         interface.display_option_menu(['1. Players', '2. Pokemons', '3. Moves', '4. Items', '5. Exit'], "Settings")
 
         try:
+            # main option to see where we gonna do
             option = int(get_option(5))
 
             if option == 0:
@@ -109,19 +117,22 @@ def settings(): # to edit or create all things
         interface.display_option_menu(['1. View', '2. Edit', '3. Create', '4. Exit'], "Settings")
 
         try:
+            # sub option to decide what we gonna do
             sub_option = int(get_option(4))
 
-            if sub_option == 4:
+            if sub_option == 4: # exit
                 continue
 
-            if sub_option == 0:
+            if sub_option <= 0: # invalid option
                 raise ValueError
             
         except ValueError:
             interface.display_message(Messages.INVALID.value)
             continue
 
+        # sets the type list
         type_list = ['nature', 'dark', 'fairy', 'rock', 'fire', 'water', 'psychic', 'fighter', 'eletric', 'normal']
+        # sets the first pokemon list
         first_pokemon = ['Charmander', 'Bumbasaur', 'Squirtle', 'Pikachu']
 
         space()
@@ -129,33 +140,37 @@ def settings(): # to edit or create all things
             case 1: # Players
                 if sub_option == 3: # create
                     try:
+                        # gets the name and the first pokemon
                         name, options = capture_infos(sub_option, "player", [first_pokemon])
                         if name is None:
                             raise ValueError
-                        
                     except ValueError:
                         interface.display_message(Messages.INVALID.value)
-                        continue
+                        continue # go back to the start of the loop
 
                     if options is not None:
                         player_pokemon = options[0]
                         player_pokemon = storage.get_pokemon_data(player_pokemon)
 
+                    # sets the player data
                     player_data = {
                         'name': name,
                         'level': 0,
                         'exp': 0,
-                        'pokemons': [player_pokemon],
+                        'pokemons': [player_pokemon], # here we sets the pokemon data
                         'runs': 0
                     }
 
+                    # save the player data
                     storage.generate_player_data(player_data)
 
             case 2: # Pokemons
                 if sub_option == 3: # create
                     try:
+                        # getting name an option (allowing None type)
                         name, options = capture_infos(sub_option, "pokemons", [type_list])
 
+                        # turning to None
                         if name is None:
                             raise ValueError
                         
@@ -165,6 +180,7 @@ def settings(): # to edit or create all things
 
                     if options is not None:
                         try:
+                            # damage and sp
                             hp = int(get_option(0, "Max HP"))
                             sp = int(get_option(0, "Max SP"))
                         except ValueError:
@@ -196,24 +212,25 @@ def settings(): # to edit or create all things
                             interface.display_option_menu(['1. Attacks', '2. Defenses', '3. Healings', '4. Powers', '5. Continue', '6. Cancel'], 'Add moves')
 
                             try:
+                                # get the category
                                 category_idx = int(get_option(6))
 
                                 if category_idx == 0:
                                     raise ValueError
-                                
                             except ValueError:
                                 interface.display_message(Messages.INVALID.value)
                                 continue
 
-                            if category_idx == 5:
+                            if category_idx == 5: # continue
                                 break
 
-                            if category_idx == 6:
+                            if category_idx == 6: # cancel
                                 return
 
-                            category = categorys[category_idx-1]
+                            # get the name of te category
+                            category = categorys[int(category_idx)-1]
 
-                            # add moves
+                            # get all moves and divide them in pages
                             moves_datas = storage.get_datas_in_folder(f"moves/{category}")
                             moves_datas = list(str(data).split("\\")[-1] for data in moves_datas)
                             move_pages = list(moves_datas[i:i+10] for i in range(0, len(moves_datas), 10))
@@ -254,6 +271,7 @@ def settings(): # to edit or create all things
                             else:
                                 interface.display_message(Messages.EMPTY_FOLDER.value)
 
+                        # set data
                         pokemon_data = {
                                  'hp': hp,
                                  'sp': sp,
@@ -265,21 +283,26 @@ def settings(): # to edit or create all things
                                  'moves': moves
                         }
 
+                        # save pokemon data
                         storage.generate_pokemon_data(pokemon_data)
                 elif sub_option == 2: # edit
+                    # get all datas
                     pokemon_datas = storage.get_datas_in_folder("pokemons")
 
+                    # removes the moves folder
                     for data in pokemon_datas:
                         if ".json" not in str(data):
                             pokemon_datas.remove(data)
 
+                    # getting the name from the pokemons
                     for data in pokemon_datas:
                         idx = pokemon_datas.index(data)
                         pokemon_datas[idx] = str(data).split("\\")[-1]
 
+                    # sets actual page and divide the pages
                     actual_page = 0
                     pokemon_pages = list(pokemon_datas[i:i+10] for i in range(0, len(pokemon_datas), 10))
-                    while True:
+                    while True: # loop for the page interface
                         space()
                         interface.display_page_interface(actual_page, len(pokemon_pages)-1, pokemon_pages[actual_page])
                         page_option = str(input(" +- Option: ")).strip().lower()
@@ -297,8 +320,10 @@ def settings(): # to edit or create all things
                                     interface.display_message(Messages.INVALID_PAGE.value)
                             case "s": # select
                                 try:
+                                    # gets the index
                                     index = int(get_option(len(pokemon_pages[actual_page]), "pokemon number"))
 
+                                    # see if the index is valid
                                     if index > len(pokemon_pages[actual_page]) - 1:
                                         raise ValueError
                                     
@@ -306,14 +331,18 @@ def settings(): # to edit or create all things
                                     interface.display_message(Messages.INVALID.value)
                                     continue
 
+                                # gets the pokemon_data by the index from the actual_page
                                 pokemon_data = storage.get_pokemon_data(pokemon_pages[actual_page][index])
 
                                 space()
+                                # warning
                                 interface.display_message(f"To keep with the old data values, keep the field empty! If you want to delete the pokemon, type DELETE in the name field and skip the type selection!")
 
                                 try:
+                                    # get name and options (True for allow None type)
                                     name, options = capture_infos(sub_option, "pokemons", [type_list], True)
 
+                                    # transform into None
                                     if name == "":
                                         name = None
 
@@ -321,6 +350,7 @@ def settings(): # to edit or create all things
                                     interface.display_message(Messages.INVALID.value)
                                     continue
 
+                                # DELETE logic, we need to change it later
                                 if str(name).upper() == "DELETE":
                                     storage.delete_pokemon_data(pokemon_data['name'])
                                     interface.display_message(Messages.FILE_DELETED.value)
@@ -328,6 +358,7 @@ def settings(): # to edit or create all things
                                 
                                 old_pokemon_name = ""
 
+                                # saves the old name in case of changes
                                 if name is not None:
                                     if pokemon_data['name'] != name:
                                         old_pokemon_name = pokemon_data['name']
@@ -337,8 +368,12 @@ def settings(): # to edit or create all things
                                     if pokemon_data['type'] != options[0]:
                                         pokemon_data['type'] = options[0]
 
-                                hp = get_option(0, "Max HP", True)
-                                sp = get_option(0, "Max SP", True)
+                                try:
+                                    hp = get_option(0, "Max HP", True)
+                                    sp = get_option(0, "Max SP", True)
+                                except ValueError:
+                                    interface.display_message(Messages.INVALID.value)
+                                    continue # go back to the start of the loop
 
                                 if hp is not None:
                                     pokemon_data['hp'] = hp
@@ -379,6 +414,7 @@ def settings(): # to edit or create all things
                                     continue
 
                                 if option == 1: # change moves
+                                    # if wants to change the moves, all the old moves gonna be ereased
                                     interface.display_message("All the moves has been deleted, you will need to choose all them again if needed!!")
 
                                     moves = []
@@ -387,23 +423,34 @@ def settings(): # to edit or create all things
                                         pokemon_data['moves'] = moves
                                         categorys = ['attacks', 'defenses', 'healings', 'powers']
                                         interface.display_option_menu(['1. Attacks', '2. Defenses', '3. Healings', '4. Powers', '5. Continue', '6. Cancel'], 'Add moves')
-                                        category_idx = int(get_option(6))
 
-                                        if category_idx == 5:
+                                        try:
+                                            # get the category
+                                            category_idx = int(get_option(6))
+
+                                            if category_idx == 0:
+                                                raise ValueError
+                                        except ValueError:
+                                            interface.display_message(Messages.INVALID.value)
+                                            continue
+
+                                        if category_idx == 5: # continue
                                             break
 
-                                        if category_idx == 6:
+                                        if category_idx == 6: # cancel
                                             return
 
+                                        # get the name of te category
                                         category = categorys[int(category_idx)-1]
 
-                                        # add moves
+                                        # get all moves and divide them in pages
                                         moves_datas = storage.get_datas_in_folder(f"moves/{category}")
                                         moves_datas = list(str(data).split("\\")[-1] for data in moves_datas)
                                         move_pages = list(moves_datas[i:i+10] for i in range(0, len(moves_datas), 10))
 
+                                        # if not empty
                                         if len(moves_datas) > 0:
-                                            while True:
+                                            while True: # loop for the page interface (moves)
                                                 space()
                                                 interface.display_page_interface(actual_page, len(move_pages)-1, move_pages[actual_page])
                                                 page_option = str(input(" +- Option: ")).strip().lower()
@@ -434,6 +481,7 @@ def settings(): # to edit or create all things
                                         else:
                                             interface.display_message(Messages.EMPTY_FOLDER.value)
 
+                                # edit the pokemon data
                                 storage.edit_pokemon_data(pokemon_data, old_pokemon_name if old_pokemon_name != "" else None)
                                 break
                             case "x": # exit
@@ -441,19 +489,23 @@ def settings(): # to edit or create all things
                             case _: # else
                                 interface.display_message(Messages.INVALID.value)
                 elif sub_option == 1: # view
+                    # get all datas
                     pokemon_datas = storage.get_datas_in_folder("pokemons")
 
+                    # removes the moves folder
                     for data in pokemon_datas:
                         if ".json" not in str(data):
                             pokemon_datas.remove(data)
 
+                    # getting the name from the pokemons
                     for data in pokemon_datas:
                         idx = pokemon_datas.index(data)
                         pokemon_datas[idx] = str(data).split("\\")[-1]
 
+                    # sets actual page and divide the pages
                     actual_page = 0
                     pokemon_pages = list(pokemon_datas[i:i+10] for i in range(0, len(pokemon_datas), 10))
-                    while True:
+                    while True: # loop for the page interface (True for visible only)
                         space()
                         interface.display_page_interface(actual_page, len(pokemon_pages)-1, pokemon_pages[actual_page], True)
                         page_option = str(input(" +- Option: ")).strip().lower()
@@ -476,36 +528,42 @@ def settings(): # to edit or create all things
             case 3: # Moves
                 if sub_option == 3: # Create
                     try:
+                        # capture name and options (the option[0] is the category and the option[1] its the type)
                         name, options = capture_infos(sub_option, "moves", [['attacks', 'defenses', 'healings', 'powers'], type_list])
 
+                        # in case that the name is None
                         if name is None:
                             raise ValueError
 
                     except ValueError:
                         interface.display_message(Messages.INVALID.value)
-                        continue
+                        continue # go back to the start of the loop
 
+                    # if the options is not None
                     if options is not None:
                         try:
+                            # we gonna get the damage and the sp of the attack
                             damage = get_option(0, "Damage")
                             sp = get_option(0, "Sp")
                         except ValueError:
                             interface.display_message(Messages.INVALID.value)
-                            continue
+                            continue # go back to the start of the loop
 
+                        # set the data values
                         move_data = {
                             'category': options[0],
                             'name': name,
                             'type': options[1],
                             'damage': damage,
-                            'effect': None,
+                            'effect': None, # for now the effects not gonna work
                             'sp': sp
                         }
 
+                        # save the data
                         storage.generate_move_data(move_data)
-                    else:
+                    else: # if the options be None
                         interface.display_message(Messages.INVALID.value)
-                        continue
+                        continue # go back to the start of the loop
                 elif sub_option == 2: # edit
                     categorys = ['attacks', 'defenses', 'healings', 'powers']
                     interface.display_option_menu(['1. attacks', '2. defenses', '3. healings', '4. powers'])
@@ -522,14 +580,17 @@ def settings(): # to edit or create all things
                         continue
 
                     category = categorys[option]
+                    # get all move datas
                     moves_datas = storage.get_datas_in_folder(f"moves/{category}")
 
+                    # filter them and get just the name
                     for data in moves_datas:
                         moves_datas[moves_datas.index(data)] = str(data).split("\\")[-1]
 
+                    # set the actual page and get separetes the move page by 10 items
                     actual_page = 0
                     move_pages = list(moves_datas[i:i+10] for i in range(0, len(moves_datas), 10))
-                    while True:
+                    while True: # loop for the page interface
                         space()
                         interface.display_page_interface(actual_page, len(move_pages)-1, move_pages[actual_page])
                         page_option = str(input(" +- Option: ")).strip().lower()
@@ -547,8 +608,10 @@ def settings(): # to edit or create all things
                                     interface.display_message(Messages.INVALID_PAGE.value)
                             case "s": # select
                                 try:
+                                    # get the index
                                     index = int(get_option(len(move_pages[actual_page]), "move number"))
 
+                                    # verify if the index is valid
                                     if index > len(move_pages[actual_page]) - 1:
                                         raise ValueError
                                     
@@ -556,14 +619,17 @@ def settings(): # to edit or create all things
                                     interface.display_message(Messages.INVALID.value)
                                     continue
 
+                                # gets the move data by the index and actual page
                                 move_data = storage.get_move_data(move_pages[actual_page][index])
 
                                 space()
                                 interface.display_message(f"To keep with the old data values, keep the field empty! If you want to delete the move, type DELETE in the name field and skip the type selection!")
 
                                 try:
+                                    # getting name an option (allowing None type)
                                     name, options = capture_infos(sub_option, f"moves/{category}", [type_list], True)
 
+                                    # turning to None
                                     if name == "":
                                         name = None
 
@@ -571,6 +637,7 @@ def settings(): # to edit or create all things
                                     interface.display_message(Messages.INVALID.value)
                                     continue
 
+                                # DELETE logic (we need to change it later)
                                 if str(name).upper() == "DELETE":
                                     storage.delete_move_data(category, move_data['name'])
                                     interface.display_message(Messages.FILE_DELETED.value)
@@ -578,15 +645,18 @@ def settings(): # to edit or create all things
                                 
                                 old_move_name = ""
 
+                                # we need to save the old name in case of changes
                                 if name is not None:
                                     if move_data['name'] != name:
                                         old_move_name = move_data['name']
                                         move_data['name'] = name
 
+                                # if we get new options
                                 if options is not None:
                                     if move_data['type'] != options[0]:
                                         move_data['type'] = options[0]
 
+                                # damage and sp
                                 try:
                                     dmg = get_option(0, "Damage", True)
                                     sp = get_option(0, "SP", True)
@@ -594,12 +664,15 @@ def settings(): # to edit or create all things
                                     interface.display_message(Messages.INVALID.value)
                                     continue
 
+                                # set damage
                                 if dmg is not None:
                                     move_data['damage'] = dmg
 
+                                # set sp
                                 if sp is not None:
                                     move_data['sp'] = sp
 
+                                # edit the move data
                                 storage.edit_move_data(category, move_data, old_move_name if old_move_name != "" else None)
                                 break
                 elif sub_option == 1: # View
@@ -618,16 +691,17 @@ def settings(): # to edit or create all things
                         continue
 
                     category = categorys[option]
+                    # get all move datas
                     moves_datas = storage.get_datas_in_folder(f"moves/{category}")
 
+                    # filter them and get just the name
                     for data in moves_datas:
                         moves_datas[moves_datas.index(data)] = str(data).split("\\")[-1]
 
-                    print(moves_datas)
-
+                    # set the actual page and get separetes the move page by 10 items
                     actual_page = 0
                     move_pages = list(moves_datas[i:i+10] for i in range(0, len(moves_datas), 10))
-                    while True:
+                    while True: # loop for the page interface (True for visible only)
                         space()
                         interface.display_page_interface(actual_page, len(move_pages)-1, move_pages[actual_page] if len(move_pages) > 0 else "", True)
                         page_option = str(input(" +- Option: ")).strip().lower()
