@@ -304,7 +304,7 @@ def settings(): # to edit or create all things
                     pokemon_pages = list(pokemon_datas[i:i+10] for i in range(0, len(pokemon_datas), 10))
                     while True: # loop for the page interface
                         space()
-                        interface.display_page_interface(actual_page, len(pokemon_pages)-1, pokemon_pages[actual_page])
+                        interface.display_page_interface(actual_page, len(pokemon_pages)-1, pokemon_pages[actual_page], delete_enabled=True)
                         page_option = str(input(" +- Option: ")).strip().lower()
                         
                         match page_option:
@@ -349,12 +349,6 @@ def settings(): # to edit or create all things
                                 except ValueError:
                                     interface.display_message(Messages.INVALID.value)
                                     continue
-
-                                # DELETE logic, we need to change it later
-                                if str(name).upper() == "DELETE":
-                                    storage.delete_pokemon_data(pokemon_data['name'])
-                                    interface.display_message(Messages.FILE_DELETED.value)
-                                    break
                                 
                                 old_pokemon_name = ""
 
@@ -484,6 +478,26 @@ def settings(): # to edit or create all things
                                 # edit the pokemon data
                                 storage.edit_pokemon_data(pokemon_data, old_pokemon_name if old_pokemon_name != "" else None)
                                 break
+                            case "d": # delete
+                                try:
+                                    # gets the index
+                                    index = int(get_option(len(pokemon_pages[actual_page]), "pokemon number"))
+
+                                    # see if the index is valid
+                                    if index > len(pokemon_pages[actual_page]) - 1:
+                                        raise ValueError
+                                    
+                                except ValueError:
+                                    interface.display_message(Messages.INVALID.value)
+                                    continue
+
+                                # get the full pokemon data and delete
+                                pokemon_data = storage.get_pokemon_data(pokemon_pages[actual_page][index])
+                                storage.delete_pokemon_data(pokemon_data['name'])
+
+                                space()
+                                interface.display_message(Messages.FILE_DELETED.value)
+                                break
                             case "x": # exit
                                 break
                             case _: # else
@@ -592,7 +606,7 @@ def settings(): # to edit or create all things
                     move_pages = list(moves_datas[i:i+10] for i in range(0, len(moves_datas), 10))
                     while True: # loop for the page interface
                         space()
-                        interface.display_page_interface(actual_page, len(move_pages)-1, move_pages[actual_page])
+                        interface.display_page_interface(actual_page, len(move_pages)-1, move_pages[actual_page], delete_enabled=True)
                         page_option = str(input(" +- Option: ")).strip().lower()
                         
                         match page_option:
@@ -600,7 +614,7 @@ def settings(): # to edit or create all things
                                 if actual_page < len(move_pages)-1:
                                     actual_page += 1
                                 else:
-                                    interface.display_message(Messages.INVALID_PAGE.value)
+                                    interface.display_message(Messages.INVALID_PAGE.value)      
                             case "prev": # previous page
                                 if actual_page > 0:
                                     actual_page -= 1
@@ -623,7 +637,7 @@ def settings(): # to edit or create all things
                                 move_data = storage.get_move_data(move_pages[actual_page][index])
 
                                 space()
-                                interface.display_message(f"To keep with the old data values, keep the field empty! If you want to delete the move, type DELETE in the name field and skip the type selection!")
+                                interface.display_message(f"To keep with the old data values, keep the field empty!")
 
                                 try:
                                     # getting name an option (allowing None type)
@@ -636,12 +650,6 @@ def settings(): # to edit or create all things
                                 except ValueError:
                                     interface.display_message(Messages.INVALID.value)
                                     continue
-
-                                # DELETE logic (we need to change it later)
-                                if str(name).upper() == "DELETE":
-                                    storage.delete_move_data(category, move_data['name'])
-                                    interface.display_message(Messages.FILE_DELETED.value)
-                                    break
                                 
                                 old_move_name = ""
 
@@ -674,6 +682,26 @@ def settings(): # to edit or create all things
 
                                 # edit the move data
                                 storage.edit_move_data(category, move_data, old_move_name if old_move_name != "" else None)
+                                break
+                            case "d": # delete
+                                try:
+                                    # get the index
+                                    index = int(get_option(len(move_pages[actual_page]), "move number"))
+
+                                    # verify if the index is valid
+                                    if index > len(move_pages[actual_page]) - 1:
+                                        raise ValueError
+                                    
+                                except ValueError:
+                                    interface.display_message(Messages.INVALID.value)
+                                    continue 
+
+                                # get the full data and delete
+                                move_data = storage.get_move_data(move_pages[actual_page][index])
+                                storage.delete_move_data(move_data['category'], move_data['name'])
+
+                                space()
+                                interface.display_message(Messages.FILE_DELETED.value)
                                 break
                 elif sub_option == 1: # View
                     categorys = ['attacks', 'defenses', 'healings', 'powers']
