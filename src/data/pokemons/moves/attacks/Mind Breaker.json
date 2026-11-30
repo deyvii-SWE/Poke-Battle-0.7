@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Mind Breaker",
-    "type": "psychic",
-    "damage": 20,
-    "effect": "confuse",
-    "sp": -5
-}

@@ -1,8 +1,0 @@
-{
-    "category": "healings",
-    "name": "Fairy Dust",
-    "type": "fairy",
-    "damage": 0,
-    "effect": "heal_25",
-    "sp": 7
-}

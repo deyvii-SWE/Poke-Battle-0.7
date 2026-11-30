@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Ember Kick",
-    "type": "fire",
-    "damage": 20,
-    "effect": null,
-    "sp": -5
-}

@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Inferno Strike",
-    "type": "fire",
-    "damage": 30,
-    "effect": "burn",
-    "sp": -7
-}

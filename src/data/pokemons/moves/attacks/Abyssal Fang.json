@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Abyssal Fang",
-    "type": "dark",
-    "damage": 31,
-    "effect": "confuse",
-    "sp": -7
-}

@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Final Impact",
-    "type": "normal",
-    "damage": 34,
-    "effect": "stun",
-    "sp": -8
-}

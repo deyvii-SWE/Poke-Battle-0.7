@@ -1,8 +1,0 @@
-{
-    "category": "defenses",
-    "name": "Tidal Barrier",
-    "type": "water",
-    "damage": 0,
-    "effect": "reduce_damage",
-    "sp": 7
-}

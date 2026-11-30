@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Water Jet",
-    "type": "water",
-    "damage": 14,
-    "effect": null,
-    "sp": -4
-}

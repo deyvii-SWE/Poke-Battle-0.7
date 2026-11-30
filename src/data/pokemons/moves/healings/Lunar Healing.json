@@ -1,8 +1,0 @@
-{
-    "category": "healings",
-    "name": "Lunar Healing",
-    "type": "fairy",
-    "damage": 0,
-    "effect": "heal_40",
-    "sp": 11
-}

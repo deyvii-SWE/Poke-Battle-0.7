@@ -1,8 +1,0 @@
-{
-    "category": "healings",
-    "name": "Forest Blessing",
-    "type": "nature",
-    "damage": 0,
-    "effect": "heal_35",
-    "sp": 10
-}

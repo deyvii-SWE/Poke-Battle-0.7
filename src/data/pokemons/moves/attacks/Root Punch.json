@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Root Punch",
-    "type": "nature",
-    "damage": 21,
-    "effect": "stun",
-    "sp": -5
-}

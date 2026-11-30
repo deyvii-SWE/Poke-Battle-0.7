@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Flame Claw",
-    "type": "fire",
-    "damage": 17,
-    "effect": "burn",
-    "sp": -4
-}

@@ -1,8 +1,0 @@
-{
-    "category": "defenses",
-    "name": "Iron Stance",
-    "type": "fighter",
-    "damage": 0,
-    "effect": "reduce_damage",
-    "sp": 5
-}

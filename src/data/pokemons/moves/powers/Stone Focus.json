@@ -1,8 +1,0 @@
-{
-    "category": "powers",
-    "name": "Stone Focus",
-    "type": "rock",
-    "damage": 0,
-    "effect": "increase_defense",
-    "sp": 7
-}

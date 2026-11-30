@@ -1,8 +1,0 @@
-{
-    "category": "defenses",
-    "name": "Granite Fortress",
-    "type": "rock",
-    "damage": 0,
-    "effect": "shield",
-    "sp": 9
-}

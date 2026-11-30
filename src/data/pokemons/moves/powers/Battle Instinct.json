@@ -1,8 +1,0 @@
-{
-    "category": "powers",
-    "name": "Battle Instinct",
-    "type": "fighter",
-    "damage": 0,
-    "effect": "increase_attack",
-    "sp": 7
-}

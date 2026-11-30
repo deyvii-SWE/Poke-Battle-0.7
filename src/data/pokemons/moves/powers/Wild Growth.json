@@ -1,8 +1,0 @@
-{
-    "category": "powers",
-    "name": "Wild Growth",
-    "type": "nature",
-    "damage": 0,
-    "effect": "increase_defense",
-    "sp": 8
-}

@@ -1,8 +1,0 @@
-{
-    "category": "defenses",
-    "name": "Iron Defense",
-    "type": "normal",
-    "damage": 0,
-    "effect": "reduce_damage",
-    "sp": 7
-}

@@ -1,8 +1,0 @@
-{
-    "category": "powers",
-    "name": "Psychic Focus",
-    "type": "psychic",
-    "damage": 0,
-    "effect": "increase_attack",
-    "sp": 8
-}

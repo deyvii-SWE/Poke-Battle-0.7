@@ -1,8 +1,0 @@
-{
-    "category": "defenses",
-    "name": "Natural Reflex",
-    "type": "normal",
-    "damage": 0,
-    "effect": "evasion",
-    "sp": 5
-}

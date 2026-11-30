@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Deep Current",
-    "type": "water",
-    "damage": 28,
-    "effect": "slow",
-    "sp": -7
-}

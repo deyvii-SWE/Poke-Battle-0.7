@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Fairy Touch",
-    "type": "fairy",
-    "damage": 13,
-    "effect": "confuse",
-    "sp": -3
-}

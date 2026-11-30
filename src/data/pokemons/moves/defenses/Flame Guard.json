@@ -1,8 +1,0 @@
-{
-    "category": "defenses",
-    "name": "Flame Guard",
-    "type": "fire",
-    "damage": 0,
-    "effect": "shield",
-    "sp": 6
-}

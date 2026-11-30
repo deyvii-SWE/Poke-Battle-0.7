@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Volcanic Claw",
-    "type": "fire",
-    "damage": 35,
-    "effect": "burn",
-    "sp": -8
-}

@@ -1,8 +1,0 @@
-{
-    "category": "attacks",
-    "name": "Titan Fist",
-    "type": "fighter",
-    "damage": 32,
-    "effect": "stun",
-    "sp": -8
-}
