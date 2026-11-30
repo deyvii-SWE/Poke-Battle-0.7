@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Boulder Crash",
+    "type": "rock",
+    "damage": 25,
+    "effect": "stun",
+    "sp": -6
+}

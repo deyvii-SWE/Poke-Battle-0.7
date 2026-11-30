@@ -1,0 +1,8 @@
+{
+    "category": "powers",
+    "name": "Nightmare Aura",
+    "type": "dark",
+    "damage": 0,
+    "effect": "reduce_enemy_attack",
+    "sp": 8
+}

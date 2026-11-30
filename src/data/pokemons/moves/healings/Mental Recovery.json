@@ -1,0 +1,8 @@
+{
+    "category": "healings",
+    "name": "Mental Recovery",
+    "type": "psychic",
+    "damage": 0,
+    "effect": "heal_20",
+    "sp": 6
+}

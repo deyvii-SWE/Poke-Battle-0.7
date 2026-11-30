@@ -1,0 +1,8 @@
+{
+    "category": "healings",
+    "name": "Ocean Grace",
+    "type": "water",
+    "damage": 0,
+    "effect": "heal_40",
+    "sp": 11
+}

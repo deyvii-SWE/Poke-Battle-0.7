@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Combat Rush",
+    "type": "fighter",
+    "damage": 22,
+    "effect": null,
+    "sp": -5
+}

@@ -1,0 +1,15 @@
+{
+    "hp": 110,
+    "sp": 25,
+    "stats": true,
+    "name": "Eevee",
+    "type": "normal",
+    "sex": "male",
+    "evolution": null,
+    "moves": [
+        "Heavy Impact",
+        "Final Impact",
+        "Iron Defense",
+        "Nature Pulse"
+    ]
+}

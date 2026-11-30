@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Meteor Punch",
+    "type": "rock",
+    "damage": 36,
+    "effect": "stun",
+    "sp": -9
+}

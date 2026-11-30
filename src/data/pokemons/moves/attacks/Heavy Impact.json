@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Heavy Impact",
+    "type": "normal",
+    "damage": 24,
+    "effect": null,
+    "sp": -6
+}

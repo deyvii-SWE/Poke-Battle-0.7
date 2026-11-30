@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Moonlight Kiss",
+    "type": "fairy",
+    "damage": 29,
+    "effect": "confuse",
+    "sp": -7
+}

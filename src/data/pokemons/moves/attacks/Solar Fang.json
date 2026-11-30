@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Solar Fang",
+    "type": "nature",
+    "damage": 29,
+    "effect": "burn",
+    "sp": -7
+}

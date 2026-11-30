@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Tidal Punch",
+    "type": "water",
+    "damage": 19,
+    "effect": null,
+    "sp": -5
+}

@@ -174,6 +174,7 @@ class Interface:
             print(f"| {'EMPTY...':^{self.interface_size-2}} |")
 
         phrase = '(X) EXIT'
+        
         if not view_only:
             phrase += ' | (S) SELECT'
 
@@ -184,6 +185,6 @@ class Interface:
         print("+" + "-"*self.interface_size + "+")
         print(f"| {f'{page_counter[0]}':<{((self.interface_size/3))}}{f'{page_counter[1]}':^{(self.interface_size/3)}}{f'{page_counter[2]}':>{(self.interface_size/3)}} |")
         
-        print(f"| {phrase}':^{self.interface_size-2} |")
+        print(f"| {phrase:^{self.interface_size-2}} |")
 
         print("+" + "-"*self.interface_size + "+")

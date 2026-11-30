@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Blazing Rush",
+    "type": "fire",
+    "damage": 24,
+    "effect": null,
+    "sp": -6
+}

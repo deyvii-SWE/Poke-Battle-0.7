@@ -1,0 +1,8 @@
+{
+    "category": "defenses",
+    "name": "Thorn Armor",
+    "type": "nature",
+    "damage": 0,
+    "effect": "reflect",
+    "sp": 8
+}

@@ -1,0 +1,8 @@
+{
+    "category": "defenses",
+    "name": "Water Shield",
+    "type": "water",
+    "damage": 0,
+    "effect": "shield",
+    "sp": 5
+}

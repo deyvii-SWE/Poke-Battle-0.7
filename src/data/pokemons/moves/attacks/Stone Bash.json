@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Stone Bash",
+    "type": "rock",
+    "damage": 16,
+    "effect": null,
+    "sp": -4
+}

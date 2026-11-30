@@ -1,0 +1,8 @@
+{
+    "category": "defenses",
+    "name": "Mind Veil",
+    "type": "psychic",
+    "damage": 0,
+    "effect": "block_status",
+    "sp": 6
+}

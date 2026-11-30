@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Thorn Strike",
+    "type": "nature",
+    "damage": 19,
+    "effect": null,
+    "sp": -5
+}

@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Mind Jab",
+    "type": "psychic",
+    "damage": 15,
+    "effect": "confuse",
+    "sp": -4
+}

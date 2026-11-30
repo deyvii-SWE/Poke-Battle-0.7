@@ -1,0 +1,15 @@
+{
+    "hp": 155,
+    "sp": 25,
+    "stats": true,
+    "name": "Graveler",
+    "type": "rock",
+    "sex": "female",
+    "evolution": "Golem",
+    "moves": [
+        "Boulder Crash",
+        "Mountain Breaker",
+        "Granite Fortress",
+        "Iron Defense"
+    ]
+}

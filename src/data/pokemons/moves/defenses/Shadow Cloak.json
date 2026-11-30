@@ -1,0 +1,8 @@
+{
+    "category": "defenses",
+    "name": "Shadow Cloak",
+    "type": "dark",
+    "damage": 0,
+    "effect": "evasion",
+    "sp": 7
+}

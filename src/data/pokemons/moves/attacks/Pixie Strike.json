@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Pixie Strike",
+    "type": "fairy",
+    "damage": 22,
+    "effect": null,
+    "sp": -5
+}

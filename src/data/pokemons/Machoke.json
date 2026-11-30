@@ -1,0 +1,15 @@
+{
+    "hp": 145,
+    "sp": 25,
+    "stats": true,
+    "name": "Machoke",
+    "type": "fighter",
+    "sex": "female",
+    "evolution": "Machamp",
+    "moves": [
+        "Crushing Blow",
+        "Titan Fist",
+        "Warrior Guard",
+        "Iron Defense"
+    ]
+}

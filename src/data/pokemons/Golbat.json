@@ -1,0 +1,15 @@
+{
+    "hp": 125,
+    "sp": 35,
+    "stats": true,
+    "name": "Golbat",
+    "type": "dark",
+    "sex": "female",
+    "evolution": "Crobat",
+    "moves": [
+        "Night Slash",
+        "Abyssal Fang",
+        "Dark Sanctuary",
+        "Nightmare Aura"
+    ]
+}

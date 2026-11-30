@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Whirlpool Strike",
+    "type": "water",
+    "damage": 32,
+    "effect": null,
+    "sp": -7
+}

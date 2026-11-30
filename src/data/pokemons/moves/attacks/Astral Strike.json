@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Astral Strike",
+    "type": "psychic",
+    "damage": 31,
+    "effect": null,
+    "sp": -7
+}

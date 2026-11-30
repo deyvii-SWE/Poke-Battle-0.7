@@ -1,0 +1,8 @@
+{
+    "category": "healings",
+    "name": "Soul Restoration",
+    "type": "psychic",
+    "damage": 0,
+    "effect": "heal_35",
+    "sp": 10
+}

@@ -1,0 +1,8 @@
+{
+    "category": "powers",
+    "name": "Tidal Focus",
+    "type": "water",
+    "damage": 0,
+    "effect": "increase_defense",
+    "sp": 7
+}

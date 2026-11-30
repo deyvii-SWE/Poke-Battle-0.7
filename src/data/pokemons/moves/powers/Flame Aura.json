@@ -1,0 +1,8 @@
+{
+    "category": "powers",
+    "name": "Flame Aura",
+    "type": "fire",
+    "damage": 0,
+    "effect": "increase_speed",
+    "sp": 8
+}

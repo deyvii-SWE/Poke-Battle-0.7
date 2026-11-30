@@ -1,0 +1,8 @@
+{
+    "category": "defenses",
+    "name": "Dark Sanctuary",
+    "type": "dark",
+    "damage": 0,
+    "effect": "block_status",
+    "sp": 8
+}

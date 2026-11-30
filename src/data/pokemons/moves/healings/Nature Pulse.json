@@ -1,0 +1,8 @@
+{
+    "category": "healings",
+    "name": "Nature Pulse",
+    "type": "nature",
+    "damage": 0,
+    "effect": "heal_20",
+    "sp": 6
+}

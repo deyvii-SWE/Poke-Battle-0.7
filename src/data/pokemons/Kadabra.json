@@ -1,0 +1,15 @@
+{
+    "hp": 105,
+    "sp": 40,
+    "stats": true,
+    "name": "Kadabra",
+    "type": "psychic",
+    "sex": "female",
+    "evolution": "Alakazam",
+    "moves": [
+        "Mind Breaker",
+        "Astral Strike",
+        "Psychic Wall",
+        "Psychic Focus"
+    ]
+}

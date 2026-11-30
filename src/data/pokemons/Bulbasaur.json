@@ -1,0 +1,15 @@
+{
+    "hp": 95,
+    "sp": 20,
+    "stats": true,
+    "name": "Bulbasaur",
+    "type": "nature",
+    "sex": "male",
+    "evolution": "Ivysaur",
+    "moves": [
+        "Vine Whip",
+        "Thorn Strike",
+        "Leaf Barrier",
+        "Nature Pulse"
+    ]
+}

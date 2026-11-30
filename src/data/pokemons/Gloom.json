@@ -1,0 +1,15 @@
+{
+    "hp": 115,
+    "sp": 30,
+    "stats": true,
+    "name": "Gloom",
+    "type": "nature",
+    "sex": "female",
+    "evolution": "Vileplume",
+    "moves": [
+        "Solar Fang",
+        "Thorn Strike",
+        "Leaf Barrier",
+        "Photosynthesis"
+    ]
+}

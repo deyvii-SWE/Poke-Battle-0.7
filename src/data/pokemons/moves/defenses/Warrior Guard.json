@@ -1,0 +1,8 @@
+{
+    "category": "defenses",
+    "name": "Warrior Guard",
+    "type": "fighter",
+    "damage": 0,
+    "effect": "shield",
+    "sp": 8
+}

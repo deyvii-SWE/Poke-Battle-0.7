@@ -1,0 +1,8 @@
+{
+    "category": "defenses",
+    "name": "Infernal Armor",
+    "type": "fire",
+    "damage": 0,
+    "effect": "reflect",
+    "sp": 9
+}

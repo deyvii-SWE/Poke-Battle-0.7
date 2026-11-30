@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Mountain Breaker",
+    "type": "rock",
+    "damage": 33,
+    "effect": "stun",
+    "sp": -8
+}

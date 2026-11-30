@@ -1,0 +1,8 @@
+{
+    "category": "defenses",
+    "name": "Stone Skin",
+    "type": "rock",
+    "damage": 0,
+    "effect": "reduce_damage",
+    "sp": 5
+}

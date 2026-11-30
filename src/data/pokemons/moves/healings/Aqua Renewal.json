@@ -1,0 +1,8 @@
+{
+    "category": "healings",
+    "name": "Aqua Renewal",
+    "type": "water",
+    "damage": 0,
+    "effect": "heal_25",
+    "sp": 7
+}

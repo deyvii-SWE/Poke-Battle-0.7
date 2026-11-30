@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Thunder Punch",
+    "type": "electric",
+    "damage": 22,
+    "effect": "paralyze",
+    "sp": -5
+}

@@ -1,0 +1,8 @@
+{
+    "category": "defenses",
+    "name": "Psychic Wall",
+    "type": "psychic",
+    "damage": 0,
+    "effect": "shield",
+    "sp": 9
+}

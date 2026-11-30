@@ -1,0 +1,15 @@
+{
+    "hp": 95,
+    "sp": 30,
+    "stats": true,
+    "name": "Clefairy",
+    "type": "fairy",
+    "sex": "female",
+    "evolution": "Clefable",
+    "moves": [
+        "Fairy Touch",
+        "Enchanted Strike",
+        "Fairy Veil",
+        "Fairy Dust"
+    ]
+}

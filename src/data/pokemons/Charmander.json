@@ -1,0 +1,15 @@
+{
+    "hp": 90,
+    "sp": 20,
+    "stats": true,
+    "name": "Charmander",
+    "type": "fire",
+    "sex": "male",
+    "evolution": "Charmeleon",
+    "moves": [
+        "Flame Claw",
+        "Ember Kick",
+        "Flame Guard",
+        "Warm Embrace"
+    ]
+}

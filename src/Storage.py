@@ -323,7 +323,7 @@ class Storage:
                 return json.load(file)
 
     def get_player_data(self, player_name):
-        path = Path(f"src/data/player/{player_name}.json")
+        path = Path(f"src/data/player/{player_name}")
 
         if path.exists():
             with open(path, "r", encoding="utf-8") as file:
@@ -350,8 +350,7 @@ class Storage:
                 if move_name in str(files):
                     with open(folder / move_name, "r", encoding="utf-8") as file:
                         data = json.load(file)
-
-        return data
+                        return data
 
     # deletes
     def delete_pokemon_data(self, pokemon_name):
@@ -361,12 +360,16 @@ class Storage:
             os.remove(path)
 
     def delete_move_data(self, category, move_name):
-            print(move_name)
             path = Path(f"src/data/pokemons/moves/{category}/{move_name}.json")
             
             if path.exists():
-                print("Exists")
                 os.remove(path)
+
+    def delete_player_data(self, player_name):
+        path = Path(f"src/data/player/{player_name}.json")
+
+        if path.exists():
+            os.remove(path)
 
     # edit data
     def edit_pokemon_data(self, pokemon_data, old_name = None):

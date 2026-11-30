@@ -1,0 +1,8 @@
+{
+    "category": "healings",
+    "name": "Dark Recovery",
+    "type": "dark",
+    "damage": 0,
+    "effect": "heal_30",
+    "sp": 9
+}

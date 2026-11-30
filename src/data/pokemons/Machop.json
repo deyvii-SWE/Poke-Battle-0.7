@@ -1,0 +1,15 @@
+{
+    "hp": 110,
+    "sp": 20,
+    "stats": true,
+    "name": "Machop",
+    "type": "fighter",
+    "sex": "male",
+    "evolution": "Machoke",
+    "moves": [
+        "Iron Fist",
+        "Combat Rush",
+        "Iron Stance",
+        "Battle Instinct"
+    ]
+}

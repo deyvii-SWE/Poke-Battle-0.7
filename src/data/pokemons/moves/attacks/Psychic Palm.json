@@ -1,0 +1,8 @@
+{
+    "category": "attacks",
+    "name": "Psychic Palm",
+    "type": "psychic",
+    "damage": 23,
+    "effect": null,
+    "sp": -6
+}

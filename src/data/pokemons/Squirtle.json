@@ -1,0 +1,15 @@
+{
+    "hp": 105,
+    "sp": 25,
+    "stats": true,
+    "name": "Squirtle",
+    "type": "water",
+    "sex": "male",
+    "evolution": "Wartortle",
+    "moves": [
+        "Water Jet",
+        "Tidal Punch",
+        "Water Shield",
+        "Aqua Renewal"
+    ]
+}

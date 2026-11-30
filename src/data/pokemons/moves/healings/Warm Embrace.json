@@ -1,0 +1,8 @@
+{
+    "category": "healings",
+    "name": "Warm Embrace",
+    "type": "fire",
+    "damage": 0,
+    "effect": "heal_20",
+    "sp": 6
+}
