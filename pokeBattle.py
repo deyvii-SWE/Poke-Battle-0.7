@@ -114,11 +114,15 @@ def settings(): # to edit or create all things
             break
 
         space()
-        interface.display_option_menu(['1. View', '2. Edit', '3. Create', '4. Exit'], "Settings")
+
+        if option == 1:
+            interface.display_option_menu(['1. View', '2. Create', '3. Exit'], "Settings")
+        else:
+            interface.display_option_menu(['1. View', '2. Edit', '3. Create', '4. Exit'], "Settings")
 
         try:
             # sub option to decide what we gonna do
-            sub_option = int(get_option(4))
+            sub_option = int(get_option(3 if option == 1 else 4))
 
             if sub_option == 4: # exit
                 continue
@@ -138,7 +142,7 @@ def settings(): # to edit or create all things
         space()
         match option:
             case 1: # Players
-                if sub_option == 3: # create
+                if sub_option == 2: # create
                     try:
                         # gets the name and the first pokemon
                         name, options = capture_infos(sub_option, "player", [first_pokemon])
@@ -163,7 +167,57 @@ def settings(): # to edit or create all things
 
                     # save the player data
                     storage.generate_player_data(player_data)
+                elif sub_option == 1: # view (add delete here, we dont want to edit the player manually)
+                    # get all player datas
+                    player_datas = storage.get_datas_in_folder(f"player")
 
+                    # filter them and get just the name
+                    for data in player_datas:
+                        player_datas[player_datas.index(data)] = str(data).split("\\")[-1]
+
+                    # set the actual page and get separetes the move page by 10 items
+                    actual_page = 0
+                    player_pages= list(player_datas[i:i+10] for i in range(0, len(player_datas), 10))
+                    while True: # loop for the page interface (True for visible only)
+                        space()
+                        interface.display_page_interface(actual_page, len(player_pages)-1, player_pages[actual_page] if len(player_pages) > 0 else "", True, True)
+                        page_option = str(input(" +- Option: ")).strip().lower()
+                        
+                        match page_option:
+                            case "next": # next page
+                                if actual_page < len(player_pages)-1:
+                                    actual_page += 1
+                                else:
+                                    interface.display_message(Messages.INVALID_PAGE.value)
+                            case "prev": # previous page
+                                if actual_page > 0:
+                                    actual_page -= 1
+                                else:
+                                    interface.display_message(Messages.INVALID_PAGE.value)
+                            case "d":
+                                try:
+                                    # get the index
+                                    index = int(get_option(len(player_pages[actual_page]), "player number"))
+
+                                    # verify if the index is valid
+                                    if index > len(player_pages[actual_page]) - 1:
+                                        raise ValueError
+                                    
+                                except ValueError:
+                                    interface.display_message(Messages.INVALID.value)
+                                    continue 
+
+                                # get the full data and delete
+                                player_data = storage.get_player_data(player_pages[actual_page][index])
+                                storage.delete_player_data(player_data['name'])
+
+                                space()
+                                interface.display_message(Messages.FILE_DELETED.value)
+                                break
+                            case "x": # exit
+                                break
+                            case _: # else
+                                interface.display_message(Messages.INVAL.value)
             case 2: # Pokemons
                 if sub_option == 3: # create
                     try:
