@@ -7,6 +7,7 @@ from src.enums.ExceptionsMessage import Messages
 
 
 from pathlib import Path
+from random import choice
 
 # In the distance three towers shines. They are calling you, from the deep darkness, from the highest in the heaven and from far away in the horizons
 # ["1. Let me be consumed by the darkness", "2. I want to walk through the heavens", "3. Behind the sun are hidden my secrets"]
@@ -35,8 +36,50 @@ def play_game():
     pass
 
 def versus():
+    def get_random_pokemon_datas():
+        # get all pokemons
+        pokemon_datas = storage.get_datas_in_folder("pokemons")
+
+        # removes the moves folder
+        for data in pokemon_datas:
+            if ".json" not in str(data):
+                pokemon_datas.remove(data)
+
+        # filter to get the names only
+        for data in pokemon_datas:
+            pokemon_datas[pokemon_datas.index(data)] = str(data).split("\\")[-1]
+
+        # main list
+        pokemons = []
+        # temporary
+        temp_list = []
+        for i in range(3):
+            # gets a random pokemon
+            temp_choice = choice(pokemon_datas)
+
+            # verify if the pokemon is repeated
+            if temp_choice not in temp_list:
+                # add to both lists
+                temp_list.append(temp_choice)
+
+        pokemons = []
+        for pokemon in temp_list:
+            try:
+                pokemon_data = storage.get_pokemon_data(pokemon)
+            except FileNotFoundError:
+                interface.display_message(Messages.FILE_NOT_FOUND.value)
+                break
+
+            pokemons.append(pokemon_data)
+
+        if len(pokemons) < 3:
+            raise FileNotFoundError
+
+        return pokemons
+
+
     while True:
-        if not player.isloaded():
+        if not player.isloaded(): # load profile
             space()
             interface.display_message("This mode requires a player profile. If you haven't created one yet, we recommend playing the Main Mode first to collect more Pokémon. You can still enter Versus Mode with just one Pokémon, but be warned: the battles will be much more challenging!")
 
@@ -110,6 +153,15 @@ def versus():
 
         space()
         interface.display_message("Welcome to Versus Mode! Use your main player to battle against the bot. Your consecutive victories will be recorded, so give it your best shot!")
+
+        try:
+            bot_pokemons = get_random_pokemon_datas()
+        except:
+            interface.display_message(Messages.EXCEPTION.value)
+            break
+
+        while True: # battle starts
+            pass
 
 def settings(): # to edit or create all things
     def capture_infos(sub_option, settings_category, options_list, allow_none_type = False):
