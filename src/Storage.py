@@ -317,7 +317,7 @@ class Storage:
 
     # get data
     def get_pokemon_data(self, pokemon_name):
-        path = Path(f"src/data/pokemons/{pokemon_name}.json")
+        path = Path(f"src/data/pokemons/{pokemon_name}")
 
         if path.exists():
             with open(path, "r", encoding="utf-8") as file:
