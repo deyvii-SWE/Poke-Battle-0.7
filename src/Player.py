@@ -4,13 +4,8 @@ class Player:
         self.level = 0
         self.exp = 0
         self.pokemons = []
-        self.loaded_pokemons = []
         self.items = []
         self.runs = 0
-
-    # loads
-    def load_pokemon(self, pokemon):
-        self.loaded_pokemons.append(pokemon)
 
     def load_player(self, data):
         self.name = data['name']
@@ -19,13 +14,15 @@ class Player:
         self.pokemons = data['pokemons']
         # self.items = data['items']
         self.runs = data['runs']
+        self.arcade = data['arcade']
 
-    # setters
-    def set_items_and_pokemons(self, items, pokemon_data):
-        self.pokemons.append(pokemon_data)
-        self.items.append(items)
+    def isloaded(self):
+        return self.name != ""
 
     # add & increase functions
+    def increase_arcade(self):
+        self.arcade += 1
+
     def increase_runs(self):
         self.runs += 1
 
