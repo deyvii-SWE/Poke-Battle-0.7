@@ -7,3 +7,4 @@ class Messages(Enum):
     INVALID_PAGE = "The page dont exist or is empty..."
     FILE_DELETED = "The file has been deleted..."
     FILE_NOT_FOUND = "File was not found..."
+    MORE_POKEMONS_THEN_EXCPECTED = "Some error ocurred, and the pokemon choosed is invalid... (Sorry, but the battle needs to stop)"
