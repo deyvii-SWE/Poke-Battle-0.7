@@ -306,7 +306,8 @@ class Storage:
           'level': data['level'],
           'exp': data['exp'],
           'pokemons': data['pokemons'],
-          'runs': data['runs']
+          'runs': data['runs'],
+          'arcade': data['arcade'] # amount of consecutive wins in versus mode
         }
 
         path = Path(f"src/data/player/{data['name']}.json")
