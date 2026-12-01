@@ -82,7 +82,7 @@ class Interface:
         print(f"{"- VS -":^{self.interface_size+14}}")
         print()
         self.display_bars(player_poke_bars, player_poke_name)
-        print(f"| {"1. Moves | 2. Items | 3. Run":^{self.interface_size+10}} |")
+        print(f"| {"1. Moves | 2. Items | 3. More | 4. Run":^{self.interface_size+10}} |")
         print("+" + "-"*(self.interface_size+12) + "+")
         print()
 
