@@ -49,6 +49,8 @@ def versus():
         for data in pokemon_datas:
             pokemon_datas[pokemon_datas.index(data)] = str(data).split("\\")[-1]
 
+        print(pokemon_datas)
+
         # main list
         pokemons = []
         # temporary
@@ -62,10 +64,16 @@ def versus():
                 # add to both lists
                 temp_list.append(temp_choice)
 
+        print(temp_list)
+
         pokemons = []
         for pokemon in temp_list:
             try:
+                print(pokemon)
                 pokemon_data = storage.get_pokemon_data(pokemon)
+
+                if pokemon_data is None:
+                    raise FileNotFoundError
             except FileNotFoundError:
                 interface.display_message(Messages.FILE_NOT_FOUND.value)
                 break
@@ -160,7 +168,33 @@ def versus():
             interface.display_message(Messages.EXCEPTION.value)
             break
 
+        bot_pokemon = Pokemon()
+        player_pokemon = Pokemon()
+        actual_bot_pokemon = 0
+        actual_player_pokemon = 0
         while True: # battle starts
+            if actual_bot_pokemon > len(bot_pokemons) or actual_player_pokemon > len(player.pokemons):
+                interface.display_message(Messages.MORE_POKEMONS_THEN_EXCPECTED.value)
+                break
+
+            print(bot_pokemons)
+            print(bot_pokemons[actual_bot_pokemon])
+            bot_pokemon.load_infos(bot_pokemons[actual_bot_pokemon])
+            player_pokemon.load_infos(player.pokemons[actual_player_pokemon])
+
+            bot_pokemon_bars = [
+                ("Health", bot_pokemon.max_hp, bot_pokemon.actual_hp),
+                ("SP", bot_pokemon.max_sp, bot_pokemon.actual_sp)
+            ]
+
+            player_pokemon_bars = [
+                ("Health", player_pokemon.max_hp, player_pokemon.actual_hp),
+                ("SP", player_pokemon.max_sp, player_pokemon.actual_sp),
+            ]
+
+            space()
+            interface.display_battle_interface(bot_pokemon_bars, bot_pokemon.name, player_pokemon_bars, player_pokemon.name)
+            input("...")
             pass
 
 def settings(): # to edit or create all things
