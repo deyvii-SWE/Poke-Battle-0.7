@@ -3,7 +3,7 @@ from src.Interface import Interface
 from src.Storage import Storage
 from src.Player import Player
 from src.Pokemon import Pokemon
-from src.enums.Messages import Messages
+from src.enums.ExceptionsMessage import Messages
 
 
 from pathlib import Path
@@ -35,10 +35,81 @@ def play_game():
     pass
 
 def versus():
-    # in the versus mode we gonna have a temp player class that will recieve
-    # three pokemons (the player can choose), the enemie will be a PC and
-    # will get 3 random pokemons, and like that the game will works
-    pass
+    while True:
+        if not player.isloaded():
+            space()
+            interface.display_message("This mode requires a player profile. If you haven't created one yet, we recommend playing the Main Mode first to collect more Pokémon. You can still enter Versus Mode with just one Pokémon, but be warned: the battles will be much more challenging!")
+
+            space()
+            interface.display_option_menu(['1. Load player', '2. Exit'], "You need a player profile!")
+
+            try:
+                option = int(get_option(2))
+
+                if option <= 0:
+                    raise ValueError
+            except ValueError:
+                interface.display_message(Messages.INVALID.value)
+                continue
+
+            if option == 2: # exit
+                break
+
+            match option:
+                case 1: # load
+                    # get all player datas
+                    player_datas = storage.get_datas_in_folder(f"player")
+
+                    # filter them and get just the name
+                    for data in player_datas:
+                        player_datas[player_datas.index(data)] = str(data).split("\\")[-1]
+
+                    actual_page = 0
+                    player_pages = list(player_datas[i:i+10] for i in range(0, len(player_datas), 10))
+
+                    while True: # loop for the page interface (True for visible only)
+                        space()
+                        interface.display_page_interface(actual_page, len(player_pages)-1, player_pages[actual_page] if len(player_pages) > 0 else "")
+                        page_option = str(input(" +- Option: ")).strip().lower()
+                        
+                        match page_option:
+                            case "next": # next page
+                                if actual_page < len(player_pages)-1:
+                                    actual_page += 1
+                                else:
+                                    interface.display_message(Messages.INVALID_PAGE.value)
+                            case "prev": # previous page
+                                if actual_page > 0:
+                                    actual_page -= 1
+                                else:
+                                    interface.display_message(Messages.INVALID_PAGE.value)
+                            case "s":
+                                try:
+                                    # get the index
+                                    index = int(get_option(len(player_pages[actual_page]), "player number"))
+
+                                    # verify if the index is valid
+                                    if index > len(player_pages[actual_page]) - 1:
+                                        raise ValueError
+                                    
+                                except ValueError:
+                                    interface.display_message(Messages.INVALID.value)
+                                    continue 
+
+                                # get the full data and delete
+                                player_data = storage.get_player_data(player_pages[actual_page][index])
+                                player.load_player(player_data)
+                                break
+                            case "x": # exit
+                                break
+                            case _: # else
+                                interface.display_message(Messages.INVAL.value)
+                case _: # else
+                    interface.display_message(Messages.INVALID.value)
+                    continue
+
+        space()
+        interface.display_message("Welcome to Versus Mode! Use your main player to battle against the bot. Your consecutive victories will be recorded, so give it your best shot!")
 
 def settings(): # to edit or create all things
     def capture_infos(sub_option, settings_category, options_list, allow_none_type = False):
@@ -162,7 +233,8 @@ def settings(): # to edit or create all things
                         'level': 0,
                         'exp': 0,
                         'pokemons': [player_pokemon], # here we sets the pokemon data
-                        'runs': 0
+                        'runs': 0,
+                        'arcade': 0
                     }
 
                     # save the player data
