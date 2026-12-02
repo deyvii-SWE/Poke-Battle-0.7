@@ -204,8 +204,27 @@ def versus():
             space()
             # show battle interface
             interface.display_battle_interface(bot_pokemon_bars, bot_pokemon.name, player_pokemon_bars, player_pokemon.name)
-            input("...")
-            pass
+
+            try:
+                option = int(get_option(4))
+
+                if option <= 0:
+                    raise ValueError
+            except ValueError:
+                interface.display_message(Messages.INVALID.value)
+                break
+
+            match option:
+                case 1:
+                    pass
+                case 2:
+                    pass
+                case 3:
+                    pass
+                case 4:
+                    pass
+                case _:
+                    pass
 
 def settings(): # to edit or create all things
     def capture_infos(sub_option, settings_category, options_list, allow_none_type = False):
