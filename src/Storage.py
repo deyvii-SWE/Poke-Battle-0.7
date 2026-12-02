@@ -263,6 +263,10 @@ class Storage:
         #         'type': 'type',
         #         'sex': 'sex',
         #         'evolution': 'pokemon_evo_name',
+        #         'attributes': [
+        #               'defense': 0 increase the life
+        #               'speed': 0 pokemons with higher speed attacks first
+        #          ],
         #         'moves': {}
         # }
 
@@ -279,6 +283,7 @@ class Storage:
         #   'type': 'type',
         #   'damage': 'dmg',
         #   'effect': 'effect (confuse for example)',
+        #   'effect_duration': (integer if the move have an effect else None)
         #   'sp': 7 (sp needed to land the move)
         # }
 

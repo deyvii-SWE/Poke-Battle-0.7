@@ -11,15 +11,21 @@ class Pokemon:
         self.sex = sex
         self.evolution = evolution
         self.moves = moves
+        self.loaded_moves = []
 
     def healing(self, heal):
-        self.actula_hp += heal
+        if self.actual_hp < self.max_hp:
+            self.actula_hp += heal
 
     def generate_sp(self, sp):
-        self.actual_sp += sp
+        if self.actual_sp < self.max_sp:
+            self.actual_sp += sp
 
     def take_damage(self, dmg):
-        self.actula_hp -= dmg
+        self.actual_hp -= dmg
+        if self.actual_hp < 0:
+            self.actual_hp = 0
+            self.stats = False
 
     def reduce_sp(self, sp):
         self.actual_sp -= sp
@@ -34,3 +40,18 @@ class Pokemon:
         self.sex = data['sex']
         self.evolution = data['evolution']
         self.moves = data['moves']
+
+    def load_move(self, move):
+        self.loaded_moves.append(move)
+
+    def get_data(self):
+        return {
+            'hp': self.max_hp,
+            'sp': self.max_sp,
+            'stats': self.stats,
+            'name': self.name,
+            'type': self.type,
+            'sex': self.sex,
+            'evolution': self.evolution,
+            'moves': self.moves
+        }
