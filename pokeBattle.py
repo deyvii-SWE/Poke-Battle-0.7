@@ -49,8 +49,6 @@ def versus():
         for data in pokemon_datas:
             pokemon_datas[pokemon_datas.index(data)] = str(data).split("\\")[-1]
 
-        print(pokemon_datas)
-
         # main list
         pokemons = []
         # temporary
@@ -64,31 +62,36 @@ def versus():
                 # add to both lists
                 temp_list.append(temp_choice)
 
-        print(temp_list)
 
+        # empty list
         pokemons = []
         for pokemon in temp_list:
             try:
-                print(pokemon)
+                # try to get the data
                 pokemon_data = storage.get_pokemon_data(pokemon)
 
+                # verify the result
                 if pokemon_data is None:
                     raise FileNotFoundError
             except FileNotFoundError:
                 interface.display_message(Messages.FILE_NOT_FOUND.value)
                 break
 
+            # append the pokemon to the list
             pokemons.append(pokemon_data)
 
+        # in case if the except trigger
         if len(pokemons) < 3:
             raise FileNotFoundError
 
+        # return it
         return pokemons
 
 
-    while True:
+    while True: # Versus mode
         if not player.isloaded(): # load profile
             space()
+            # warning
             interface.display_message("This mode requires a player profile. If you haven't created one yet, we recommend playing the Main Mode first to collect more Pokémon. You can still enter Versus Mode with just one Pokémon, but be warned: the battles will be much more challenging!")
 
             space()
@@ -147,7 +150,7 @@ def versus():
                                     interface.display_message(Messages.INVALID.value)
                                     continue 
 
-                                # get the full data and delete
+                                # get the full data and load
                                 player_data = storage.get_player_data(player_pages[actual_page][index])
                                 player.load_player(player_data)
                                 break
@@ -160,39 +163,46 @@ def versus():
                     continue
 
         space()
+        # welcome message
         interface.display_message("Welcome to Versus Mode! Use your main player to battle against the bot. Your consecutive victories will be recorded, so give it your best shot!")
 
         try:
+            # get 3 random pokemons (not repeated)
             bot_pokemons = get_random_pokemon_datas()
-        except:
+        except: # exception mainly for FileNotFoundError
             interface.display_message(Messages.EXCEPTION.value)
             break
 
+        # instance classes
         bot_pokemon = Pokemon()
         player_pokemon = Pokemon()
+        # Set actual pokemon
         actual_bot_pokemon = 0
         actual_player_pokemon = 0
         while True: # battle starts
+            # verify if the pokemon index is right
             if actual_bot_pokemon > len(bot_pokemons) or actual_player_pokemon > len(player.pokemons):
                 interface.display_message(Messages.MORE_POKEMONS_THEN_EXCPECTED.value)
                 break
 
-            print(bot_pokemons)
-            print(bot_pokemons[actual_bot_pokemon])
+            # load infos
             bot_pokemon.load_infos(bot_pokemons[actual_bot_pokemon])
             player_pokemon.load_infos(player.pokemons[actual_player_pokemon])
 
+            # bot pokemon bars infos
             bot_pokemon_bars = [
                 ("Health", bot_pokemon.max_hp, bot_pokemon.actual_hp),
                 ("SP", bot_pokemon.max_sp, bot_pokemon.actual_sp)
             ]
 
+            # player pokemon bars infos
             player_pokemon_bars = [
                 ("Health", player_pokemon.max_hp, player_pokemon.actual_hp),
                 ("SP", player_pokemon.max_sp, player_pokemon.actual_sp),
             ]
 
             space()
+            # show battle interface
             interface.display_battle_interface(bot_pokemon_bars, bot_pokemon.name, player_pokemon_bars, player_pokemon.name)
             input("...")
             pass
