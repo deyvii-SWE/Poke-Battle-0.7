@@ -3,28 +3,28 @@ class Interface:
         self.interface_size = 44
 
     # display functions
-    def display_head_interface(self):
-        print("+" + "-"*self.interface_size + "+")
-        print(f"| {'Poke Battle':^{self.interface_size-2}} |")
-        print("+" + "-"*self.interface_size + "+")
+    def display_head_interface(self, increase_size_by = 0):
+        print("+" + "-"*(self.interface_size+increase_size_by) + "+")
+        print(f"| {'Poke Battle':^{(self.interface_size+increase_size_by)-2}} |")
+        print("+" + "-"*(self.interface_size+increase_size_by) + "+")
 
     # i made it more flexible
-    def display_option_menu(self, options, title = ""):
-        self.display_head_interface()
+    def display_option_menu(self, options, title = "", increase_size_by = 0):
+        self.display_head_interface(increase_size_by)
 
         # in case that we have an title
         if title != "":
-            print(f"| {f'{title}':^{self.interface_size-2}} |")
-            print("+" + "-"*self.interface_size + "+")
+            print(f"| {f'{title}':^{(self.interface_size+increase_size_by)-2}} |")
+            print("+" + "-"*(self.interface_size+increase_size_by) + "+")
 
-        print("| " + " "*(self.interface_size-2) + " |")
+        print("| " + " "*((self.interface_size+increase_size_by)-2) + " |")
 
         # show all options
         for option in options:
-            print(f"| {f'{option}':<{self.interface_size-2}} |")
+            print(f"| {f'{option}':<{(self.interface_size+increase_size_by)-2}} |")
         
-        print("| " + " "*(self.interface_size-2) + " |")
-        print("+" + "-"*self.interface_size + "+")
+        print("| " + " "*((self.interface_size+increase_size_by)-2) + " |")
+        print("+" + "-"*(self.interface_size+increase_size_by) + "+")
         print()
 
     def display_message(self, text):
@@ -104,7 +104,7 @@ class Interface:
             filled, empty = calc_filled_empty(max_value, actual_value, bar_width)
 
             top.append(" +" + "-"*(bar_width+2) + "+")
-            titles.append(f" | {f'{name} | {max_value}/{actual_value}':^{bar_width}} |")
+            titles.append(f" | {f'{name} | {actual_value}/{max_value}':^{bar_width}} |")
             values.append(" | " + "/" * filled + " " * empty + " |")
             bottom.append(" +" + "-"*(bar_width+2) + "+")
 
