@@ -31,6 +31,120 @@ def get_option(max_option = 2, text = "Option", allow_none_type = False):
     else:
         raise ValueError
 
+def battle(bot_pokemons, player):
+    # Set actual pokemon
+    actual_bot_pokemon = 0
+    actual_player_pokemon = 0
+
+    # instance classes
+    bot_pokemon = Pokemon()
+    player_pokemon = Pokemon()
+
+    # load infos
+    bot_pokemon.load_infos(bot_pokemons[actual_bot_pokemon])
+    player_pokemon.load_infos(player.pokemons[actual_player_pokemon])
+
+    # load moves
+    for move in player_pokemon.moves:
+        move_loaded = storage.get_move_data(f"{move}.json")
+
+        if move_loaded is not None:
+            player_pokemon.load_move(move_loaded)
+
+    while True: # battle starts
+        # verify if the pokemon index is right
+        if actual_bot_pokemon > len(bot_pokemons) or actual_player_pokemon > len(player.pokemons):
+            interface.display_message(Messages.MORE_POKEMONS_THEN_EXCPECTED.value)
+            break
+
+        # bot pokemon bars infos
+        bot_pokemon_bars = [
+            ("Health", bot_pokemon.max_hp, bot_pokemon.actual_hp),
+            ("SP", bot_pokemon.max_sp, bot_pokemon.actual_sp)
+        ]
+
+        # player pokemon bars infos
+        player_pokemon_bars = [
+            ("Health", player_pokemon.max_hp, player_pokemon.actual_hp),
+            ("SP", player_pokemon.max_sp, player_pokemon.actual_sp),
+        ]
+
+        space()
+        # show battle interface
+        interface.display_battle_interface(bot_pokemon_bars, bot_pokemon.name, player_pokemon_bars, player_pokemon.name)
+
+        try:
+            option = int(get_option(4))
+
+            if option <= 0:
+                raise ValueError
+        except ValueError:
+            interface.display_message(Messages.INVALID.value)
+            continue
+
+        match option:
+            case 1: # Moves
+                space()
+                interface.display_bars(player_pokemon_bars, player_pokemon.name)
+                interface.display_option_menu(list(f"{player_pokemon.moves.index(move)}. {move}" for move in player_pokemon.moves), f"{player_pokemon.name} moves!", 12)
+
+
+                try:
+                    option = int(get_option(len(player_pokemon.moves)))
+
+                    if option < 0:
+                        raise ValueError
+                except ValueError:
+                    interface.display_message(Messages.INVALID.value)
+                    continue
+
+                move_selected = player_pokemon.loaded_moves[option]
+
+                match move_selected['category']:
+                    case "attacks": # attacks
+
+                        # every attack regens sp
+                        player_pokemon.generate_sp(move_selected['sp']*-1)
+
+                        # damage
+                        bot_pokemon.take_damage(move_selected['damage'])
+
+                        # next step is think about the effect how it gonna works
+                    case "defenses":
+                        pass
+                    case "healings":
+                        pass
+                    case "powers":
+                        pass
+                    case _: # else
+                        interface.display_message(Messages.INVALID.value)
+            case 2: # Items
+                pass
+            case 3: # More
+                pass
+            case 4: # Run
+                pass
+            case _: # else
+                interface.display_message(Messages.INVALID.value)
+                break
+
+        if not player_pokemon.stats:
+            print(player.pokemons.index(player_pokemon))
+
+        if not bot_pokemon.stats:
+            space()
+            interface.display_message(f"!!! {bot_pokemon.name} has been defeated. !!!")
+
+            # verify if have more pokemons
+            if actual_bot_pokemon < len(bot_pokemons)-1:
+                actual_bot_pokemon += 1
+                # get next pokemon
+                bot_pokemon.load_infos(bot_pokemons[actual_bot_pokemon])
+            else: # if all pokemons has been defeated
+                space()
+                interface.display_message("!!! The opponent has been defeated !!!")
+                break
+
 # options
 def play_game():
     pass
@@ -176,55 +290,9 @@ def versus():
         # instance classes
         bot_pokemon = Pokemon()
         player_pokemon = Pokemon()
-        # Set actual pokemon
-        actual_bot_pokemon = 0
-        actual_player_pokemon = 0
-        while True: # battle starts
-            # verify if the pokemon index is right
-            if actual_bot_pokemon > len(bot_pokemons) or actual_player_pokemon > len(player.pokemons):
-                interface.display_message(Messages.MORE_POKEMONS_THEN_EXCPECTED.value)
-                break
-
-            # load infos
-            bot_pokemon.load_infos(bot_pokemons[actual_bot_pokemon])
-            player_pokemon.load_infos(player.pokemons[actual_player_pokemon])
-
-            # bot pokemon bars infos
-            bot_pokemon_bars = [
-                ("Health", bot_pokemon.max_hp, bot_pokemon.actual_hp),
-                ("SP", bot_pokemon.max_sp, bot_pokemon.actual_sp)
-            ]
-
-            # player pokemon bars infos
-            player_pokemon_bars = [
-                ("Health", player_pokemon.max_hp, player_pokemon.actual_hp),
-                ("SP", player_pokemon.max_sp, player_pokemon.actual_sp),
-            ]
-
-            space()
-            # show battle interface
-            interface.display_battle_interface(bot_pokemon_bars, bot_pokemon.name, player_pokemon_bars, player_pokemon.name)
-
-            try:
-                option = int(get_option(4))
-
-                if option <= 0:
-                    raise ValueError
-            except ValueError:
-                interface.display_message(Messages.INVALID.value)
-                break
-
-            match option:
-                case 1:
-                    pass
-                case 2:
-                    pass
-                case 3:
-                    pass
-                case 4:
-                    pass
-                case _:
-                    pass
+        
+        battle(bot_pokemons, player)
+        
 
 def settings(): # to edit or create all things
     def capture_infos(sub_option, settings_category, options_list, allow_none_type = False):
@@ -1010,6 +1078,8 @@ pokemon = Pokemon()
 storage.create_folders()
 storage.massive_move_generation()
 storage.massive_pokemon_generation()
+
+print(-3*-1)
 
 while True:
     space()
