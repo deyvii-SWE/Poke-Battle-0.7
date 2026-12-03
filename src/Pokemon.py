@@ -12,10 +12,11 @@ class Pokemon:
         self.evolution = evolution
         self.moves = moves
         self.loaded_moves = []
+        self.effects = []
 
     def healing(self, heal):
         if self.actual_hp < self.max_hp:
-            self.actula_hp += heal
+            self.actual_hp += heal
 
     def generate_sp(self, sp):
         if self.actual_sp < self.max_sp:
@@ -44,14 +45,11 @@ class Pokemon:
     def load_move(self, move):
         self.loaded_moves.append(move)
 
-    def get_data(self):
-        return {
-            'hp': self.max_hp,
-            'sp': self.max_sp,
-            'stats': self.stats,
-            'name': self.name,
-            'type': self.type,
-            'sex': self.sex,
-            'evolution': self.evolution,
-            'moves': self.moves
-        }
+    def add_effect(self, effect):
+        self.effects.append(effect)
+
+    def remove_effect(self, effect):
+        self.effects.remove(effect)
+
+    def clear_effects(self):
+        self.effects = []
