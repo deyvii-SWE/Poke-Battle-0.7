@@ -185,6 +185,7 @@ def battle(bot_pokemons, player):
                         pass
                     case _: # else
                         interface.display_message(Messages.INVALID.value)
+                        continue
             case 2: # Items
                 pass
             case 3: # More
@@ -195,6 +196,29 @@ def battle(bot_pokemons, player):
                 interface.display_message(Messages.INVALID.value)
                 break
 
+        skip_turn_effects = ["stun", "paralyze"]
+
+        if turn: # player to bot turn
+            # verify if any effect are in the pokemon effects list
+            if any(effect in bot_pokemon.effects for effect in skip_turn_effects):
+                # search which one is to delete
+                for effect in skip_turn_effects:
+                    if effect in bot_pokemon.effects:
+                        bot_pokemon.effects.remove(effect)
+            else: # if not pass the turn
+                turn = not turn
+                print(turn)
+        else: # bot to player turn
+            # verify if any effect are in the pokemon effects list
+            if any(effect in player_pokemon.effects for effect in skip_turn_effects):
+                # search which one is to delete
+                for effect in skip_turn_effects:
+                    if effect in player_pokemon.effects:
+                        player_pokemon.effects.remove(effect)
+            else: # if not pass the turn
+                turn = not turn
+
+        # verify defeated pokemons
         player_pokemon, actual_player_pokemon = pokemon_defeated(player_pokemon, player.pokemons, actual_player_pokemon)
         bot_pokemon, actual_bot_pokemon = pokemon_defeated(bot_pokemon, bot_pokemons, actual_bot_pokemon)
 
