@@ -125,7 +125,7 @@ def battle(bot_pokemons, player):
             case 1: # Moves
                 space()
                 interface.display_bars(player_pokemon_bars, player_pokemon.name)
-                interface.display_option_menu(list(f"{player_pokemon.loaded_moves.index(move)}. {move['name']} | DMG: {move['damage']}(+{"5" if player_pokemon.type == move['type'] and move['category'] == 'attacks' else "0"}) | SP: {"+" if move['category'] == 'attacks' else "-"}{move['sp'] * -1 if move['category'] == 'attacks' else 1}" for move in player_pokemon.loaded_moves), f"{player_pokemon.name} moves!", 12)
+                interface.display_option_menu(list(f"{player_pokemon.loaded_moves.index(move)}. {move['name']} | DMG: {move['damage']}(+{"5" if player_pokemon.type == move['type'] and move['category'] == 'attacks' else "0"}) | SP: {"+" if move['category'] == 'attacks' else "-"}{move['sp'] * -1 if move['category'] == 'attacks' else move['sp']}" for move in player_pokemon.loaded_moves), f"{player_pokemon.name} moves!", 12)
 
 
                 try:
@@ -147,10 +147,21 @@ def battle(bot_pokemons, player):
                         space()
                         # damage
                         player_pokemon, bot_pokemon = apply_damage(player_pokemon, bot_pokemon, move_selected)
-                    case "defenses":
-                        pass
-                    case "healings":
-                        pass
+                    case "defenses": # defenses
+                        if move_selected['effect'] not in player_pokemon.effects: # effects CANT be duplicated
+                            interface.display_message(f"{player_pokemon.name} applied {move_selected['effect']} in himself!")
+                            player_pokemon.effects.append(move_selected['effect'])
+                    case "healings": # healings
+                        # gets the heal value
+                        heal_value = int(move_selected['effect'].split("_")[-1])
+                        # loses SP even if the life is on the max value
+                        player_pokemon.reduce_sp(move_selected['sp'])
+
+                        # verify it the hp is already on the max
+                        if player_pokemon.actual_hp < player_pokemon.max_hp:
+                            # warning
+                            interface.display_message(f"{player_pokemon.name} healed himself gaining +{heal_value} of HP!")
+                            player_pokemon.healing(heal_value) # heals
                     case "powers":
                         pass
                     case _: # else
