@@ -7,7 +7,7 @@ from src.enums.ExceptionsMessage import Messages
 
 
 from pathlib import Path
-from random import choice
+from random import choice, randint
 
 # In the distance three towers shines. They are calling you, from the deep darkness, from the highest in the heaven and from far away in the horizons
 # ["1. Let me be consumed by the darkness", "2. I want to walk through the heavens", "3. Behind the sun are hidden my secrets"]
@@ -32,6 +32,45 @@ def get_option(max_option = 2, text = "Option", allow_none_type = False):
         raise ValueError
 
 def battle(bot_pokemons, player):
+    def apply_damage(attacker, oponent, attack):
+        # show info that the effect will be applied
+        if attack['effect'] is not None and attack['effect'] not in oponent.effects:
+            interface.display_message(f"{attacker.name} applies {attack['effect']} in {oponent.name}")
+            oponent.effects.append(attack['effect'])
+
+        # if the attack is from the same type as the pokemon add +5 to the damage
+        damage = attack['damage']
+        if attack['type'] == attacker.type:
+            damage += 5
+
+        # damage
+        # confuse effect
+        if 'confuse' in attacker.effects:
+            if randint(0, 100) == 30:
+                interface.display_message(f"{attacker.name} are confuse! He attacked himself!")
+                attacker.take_damage(damage)
+        else:
+            if 'shield' in oponent.effects: # shield efffect
+                interface.display_message(f"{oponent.name} had shield! That attack dont affect the pokemon")
+            elif 'reduce_damage' in oponent.effects:
+                interface.display_message(f"{oponent.name} rise his element! The damage is reduce")
+                oponent.take_damage(damage - 10)
+            elif 'evasion' in oponent.effects:
+                interface.display_message(f"{oponent.name} rise his focus and evade the attack!")
+            elif 'block_status' in oponent.effects:
+                if randint(0, 100) == 45:
+                    interface.display_message(f"{oponent.name} blocked the attack!")
+                else:
+                    oponent.take_damage(damage)
+            elif 'reflect' in oponent.effects:
+                interface.display_message(f"{oponent.effects} skins are like thorns! You feel it back")
+                oponent.take_damage(damage / 2)
+                attacker.take_damage(damage / 2)
+            else: # normal attack
+                oponent.take_damage(damage)
+
+        return attacker, oponent
+
     # Set actual pokemon
     actual_bot_pokemon = 0
     actual_player_pokemon = 0
@@ -86,7 +125,7 @@ def battle(bot_pokemons, player):
             case 1: # Moves
                 space()
                 interface.display_bars(player_pokemon_bars, player_pokemon.name)
-                interface.display_option_menu(list(f"{player_pokemon.moves.index(move)}. {move}" for move in player_pokemon.moves), f"{player_pokemon.name} moves!", 12)
+                interface.display_option_menu(list(f"{player_pokemon.loaded_moves.index(move)}. {move['name']} | DMG: {move['damage']}(+{"5" if player_pokemon.type == move['type'] and move['category'] == 'attacks' else "0"}) | SP: {"+" if move['category'] == 'attacks' else "-"}{move['sp'] * -1 if move['category'] == 'attacks' else 1}" for move in player_pokemon.loaded_moves), f"{player_pokemon.name} moves!", 12)
 
 
                 try:
@@ -102,14 +141,12 @@ def battle(bot_pokemons, player):
 
                 match move_selected['category']:
                     case "attacks": # attacks
-
-                        # every attack regens sp
+                        # every NORMAL attack regens sp
                         player_pokemon.generate_sp(move_selected['sp']*-1)
 
+                        space()
                         # damage
-                        bot_pokemon.take_damage(move_selected['damage'])
-
-                        # next step is think about the effect how it gonna works
+                        player_pokemon, bot_pokemon = apply_damage(player_pokemon, bot_pokemon, move_selected)
                     case "defenses":
                         pass
                     case "healings":
@@ -131,9 +168,9 @@ def battle(bot_pokemons, player):
         if not player_pokemon.stats:
             print(player.pokemons.index(player_pokemon))
 
-        if not bot_pokemon.stats:
+        if not bot_pokemon.stats: # probably transform it into a function could be better
             space()
-            interface.display_message(f"!!! {bot_pokemon.name} has been defeated. !!!")
+            interface.display_message(f"!!! {bot_pokemon.name} has been defeated. !!!") # need to create a enum for this commun messages
 
             # verify if have more pokemons
             if actual_bot_pokemon < len(bot_pokemons)-1:
@@ -143,6 +180,8 @@ def battle(bot_pokemons, player):
             else: # if all pokemons has been defeated
                 space()
                 interface.display_message("!!! The opponent has been defeated !!!")
+
+                # after the battle be ready add the arcade counter increase
                 break
 
 # options
