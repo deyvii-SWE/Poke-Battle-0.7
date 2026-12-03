@@ -71,6 +71,23 @@ def battle(bot_pokemons, player):
 
         return attacker, oponent
 
+    def pokemon_defeated(pokemon, pokemons_list, actual):
+        if not pokemon.stats: # probably transform it into a function could be better
+            space()
+            interface.display_message(f"!!! {pokemon.name} has been defeated. !!!") # need to create a enum for this commun messages
+
+            # verify if have more pokemons
+            if actual < len(pokemons_list)-1:
+                actual += 1
+                # get next pokemon
+                pokemon.load_infos(pokemons_list[actual])
+            else: # if all pokemons has been defeated
+                space()
+                interface.display_message("!!! The opponent has been defeated !!!")
+
+        return pokemon, actual
+
+
     # Set actual pokemon
     actual_bot_pokemon = 0
     actual_player_pokemon = 0
@@ -91,6 +108,8 @@ def battle(bot_pokemons, player):
             player_pokemon.load_move(move_loaded)
 
     while True: # battle starts
+        turn = True
+
         # verify if the pokemon index is right
         if actual_bot_pokemon > len(bot_pokemons) or actual_player_pokemon > len(player.pokemons):
             interface.display_message(Messages.MORE_POKEMONS_THEN_EXCPECTED.value)
@@ -176,24 +195,8 @@ def battle(bot_pokemons, player):
                 interface.display_message(Messages.INVALID.value)
                 break
 
-        if not player_pokemon.stats:
-            print(player.pokemons.index(player_pokemon))
-
-        if not bot_pokemon.stats: # probably transform it into a function could be better
-            space()
-            interface.display_message(f"!!! {bot_pokemon.name} has been defeated. !!!") # need to create a enum for this commun messages
-
-            # verify if have more pokemons
-            if actual_bot_pokemon < len(bot_pokemons)-1:
-                actual_bot_pokemon += 1
-                # get next pokemon
-                bot_pokemon.load_infos(bot_pokemons[actual_bot_pokemon])
-            else: # if all pokemons has been defeated
-                space()
-                interface.display_message("!!! The opponent has been defeated !!!")
-
-                # after the battle be ready add the arcade counter increase
-                break
+        player_pokemon, actual_player_pokemon = pokemon_defeated(player_pokemon, player.pokemons, actual_player_pokemon)
+        bot_pokemon, actual_bot_pokemon = pokemon_defeated(bot_pokemon, bot_pokemons, actual_bot_pokemon)
 
 # options
 def play_game():
@@ -337,10 +340,6 @@ def versus():
             interface.display_message(Messages.EXCEPTION.value)
             break
 
-        # instance classes
-        bot_pokemon = Pokemon()
-        player_pokemon = Pokemon()
-        
         battle(bot_pokemons, player)
         
 
