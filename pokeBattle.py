@@ -43,6 +43,10 @@ def battle(bot_pokemons, player):
         if attack['type'] == attacker.type:
             damage += 5
 
+        if randint(0, 10) >= attacker.attack:
+            damage = damage * 2
+            interface.display_message(f"{attacker.name} landed a critical!!!")
+
         # damage
         # confuse effect
         if 'confuse' in attacker.effects:
@@ -55,7 +59,7 @@ def battle(bot_pokemons, player):
                 oponent.effects.remove("shield")
             elif 'reduce_damage' in oponent.effects:
                 interface.display_message(f"{oponent.name} rise his element! The damage is reduce")
-                oponent.take_damage(damage - 10)
+                oponent.take_damage(damage - (10 + oponent.defense))
                 oponent.effects.remove("reduce_damage")
             elif 'evasion' in oponent.effects:
                 interface.display_message(f"{oponent.name} rise his focus and evade the attack!")
@@ -65,14 +69,14 @@ def battle(bot_pokemons, player):
                     interface.display_message(f"{oponent.name} blocked the attack!")
                     oponent.effects.remove("block_status")
                 else:
-                    oponent.take_damage(damage)
+                    oponent.take_damage(damage - oponent.defense)
             elif 'reflect' in oponent.effects:
                 interface.display_message(f"{oponent.effects} skins are like thorns! You feel it back")
-                oponent.take_damage(damage / 2)
-                attacker.take_damage(damage / 2)
+                oponent.take_damage((damage / 2) - oponent.defense)
+                attacker.take_damage((damage / 2) - attacker.defense)
                 oponent.effects.remove("reflect")
             else: # normal attack
-                oponent.take_damage(damage)
+                oponent.take_damage(damage - oponent.defense)
 
         return attacker, oponent
 
@@ -117,8 +121,14 @@ def battle(bot_pokemons, player):
             if move_loaded is not None:
                 bot_pokemon.load_move(move_loaded)
 
-    turn = True
+    if bot_pokemon.speed > player_pokemon.speed:
+        turn = False
+    else:
+        turn = True
+
     while True: # battle starts
+
+        skip_turn_effects = ["stun", "paralyze"]
 
         if not turn: # bot attack
             move_selected = choice(bot_pokemon.loaded_moves)
@@ -157,98 +167,104 @@ def battle(bot_pokemons, player):
                 case _: # else
                     interface.display_message(Messages.INVALID.value)
                     continue
-
-
-        # verify if the pokemon index is right
-        if actual_bot_pokemon > len(bot_pokemons) or actual_player_pokemon > len(player.pokemons):
-            interface.display_message(Messages.MORE_POKEMONS_THEN_EXCPECTED.value)
-            break
-
-        # bot pokemon bars infos
-        bot_pokemon_bars = [
-            ("Health", bot_pokemon.max_hp, bot_pokemon.actual_hp),
-            ("SP", bot_pokemon.max_sp, bot_pokemon.actual_sp)
-        ]
-
-        # player pokemon bars infos
-        player_pokemon_bars = [
-            ("Health", player_pokemon.max_hp, player_pokemon.actual_hp),
-            ("SP", player_pokemon.max_sp, player_pokemon.actual_sp),
-        ]
-
-        space()
-        # show battle interface
-        interface.display_battle_interface(bot_pokemon_bars, bot_pokemon.name, player_pokemon_bars, player_pokemon.name)
-
-        try:
-            option = int(get_option(4))
-
-            if option <= 0:
-                raise ValueError
-        except ValueError:
-            interface.display_message(Messages.INVALID.value)
-            continue
-
-        match option:
-            case 1: # Moves
-                space()
-                interface.display_bars(player_pokemon_bars, player_pokemon.name)
-                interface.display_option_menu(list(f"{player_pokemon.loaded_moves.index(move)}. {move['name']} | DMG: {move['damage']}(+{"5" if player_pokemon.type == move['type'] and move['category'] == 'attacks' else "0"}) | SP: {"+" if move['category'] == 'attacks' else "-"}{move['sp'] * -1 if move['category'] == 'attacks' else move['sp']}" for move in player_pokemon.loaded_moves), f"{player_pokemon.name} moves!", 12)
-
-
-                try:
-                    option = int(get_option(len(player_pokemon.moves)))
-
-                    if option < 0:
-                        raise ValueError
-                except ValueError:
-                    interface.display_message(Messages.INVALID.value)
-                    continue
-
-                move_selected = player_pokemon.loaded_moves[option]
-
-                space()
-                interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!!")
-
-                match move_selected['category']:
-                    case "attacks": # attacks
-                        # every NORMAL attack regens sp
-                        player_pokemon.generate_sp(move_selected['sp']*-1)
-
-                        space()
-                        # damage
-                        player_pokemon, bot_pokemon = apply_damage(player_pokemon, bot_pokemon, move_selected)
-                    case "defenses": # defenses
-                        if move_selected['effect'] not in player_pokemon.effects: # effects CANT be duplicated
-                            interface.display_message(f"{player_pokemon.name} applied {move_selected['effect']} in himself!")
-                            player_pokemon.effects.append(move_selected['effect'])
-                    case "healings": # healings
-                        # gets the heal value
-                        heal_value = int(move_selected['effect'].split("_")[-1])
-                        # loses SP even if the life is on the max value
-                        player_pokemon.reduce_sp(move_selected['sp'])
-
-                        # verify it the hp is already on the max
-                        if player_pokemon.actual_hp < player_pokemon.max_hp:
-                            # warning
-                            interface.display_message(f"{player_pokemon.name} healed himself gaining +{heal_value} of HP!")
-                            player_pokemon.healing(heal_value) # heals
-                    case "powers":
-                        pass
-                    case _: # else
-                        interface.display_message(Messages.INVALID.value)
-                        continue
-            case 2: # Items
-                pass
-            case 3: # More
-                pass
-            case 4: # Run
-                pass
-            case _: # else
-                interface.display_message(Messages.INVALID.value)
+        else:
+            # verify if the pokemon index is right
+            if actual_bot_pokemon > len(bot_pokemons) or actual_player_pokemon > len(player.pokemons):
+                interface.display_message(Messages.MORE_POKEMONS_THEN_EXCPECTED.value)
                 break
 
-        skip_turn_effects = ["stun", "paralyze"]
+            # bot pokemon bars infos
+            bot_pokemon_bars = [
+                ("Health", bot_pokemon.max_hp, bot_pokemon.actual_hp),
+                ("SP", bot_pokemon.max_sp, bot_pokemon.actual_sp)
+            ]
+
+            # player pokemon bars infos
+            player_pokemon_bars = [
+                ("Health", player_pokemon.max_hp, player_pokemon.actual_hp),
+                ("SP", player_pokemon.max_sp, player_pokemon.actual_sp),
+            ]
+
+            space()
+            # show battle interface
+            interface.display_battle_interface(bot_pokemon_bars, bot_pokemon.name, player_pokemon_bars, player_pokemon.name)
+
+            try:
+                option = int(get_option(4))
+
+                if option <= 0:
+                    raise ValueError
+            except ValueError:
+                interface.display_message(Messages.INVALID.value)
+                continue
+
+            match option:
+                case 1: # Moves
+                    space()
+                    interface.display_bars(player_pokemon_bars, player_pokemon.name)
+                    interface.display_option_menu(list(f"{player_pokemon.loaded_moves.index(move)}. {move['name']} | DMG: {move['damage']}(+{"5" if player_pokemon.type == move['type'] and move['category'] == 'attacks' else "0"}) | SP: {"+" if move['category'] == 'attacks' else "-"}{move['sp'] * -1 if move['category'] == 'attacks' else move['sp']}" for move in player_pokemon.loaded_moves), f"{player_pokemon.name} moves!", 12)
+
+
+                    try:
+                        option = int(get_option(len(player_pokemon.moves)))
+
+                        if option < 0:
+                            raise ValueError
+                    except ValueError:
+                        interface.display_message(Messages.INVALID.value)
+                        continue
+
+                    move_selected = player_pokemon.loaded_moves[option]
+
+                    space()
+                    interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!!")
+
+                    match move_selected['category']:
+                        case "attacks": # attacks
+                            # every NORMAL attack regens sp
+                            player_pokemon.generate_sp(move_selected['sp']*-1)
+
+                            space()
+                            # damage
+                            player_pokemon, bot_pokemon = apply_damage(player_pokemon, bot_pokemon, move_selected)
+                        case "defenses": # defenses
+                            if move_selected['effect'] not in player_pokemon.effects: # effects CANT be duplicated
+                                interface.display_message(f"{player_pokemon.name} applied {move_selected['effect']} in himself!")
+                                player_pokemon.effects.append(move_selected['effect'])
+                        case "healings": # healings
+                            # gets the heal value
+                            heal_value = int(move_selected['effect'].split("_")[-1])
+                            # loses SP even if the life is on the max value
+                            player_pokemon.reduce_sp(move_selected['sp'])
+
+                            # verify it the hp is already on the max
+                            if player_pokemon.actual_hp < player_pokemon.max_hp:
+                                # warning
+                                interface.display_message(f"{player_pokemon.name} healed himself gaining +{heal_value} of HP!")
+                                player_pokemon.healing(heal_value) # heals
+                        case "powers":
+                            if 'reduce' in move_selected['effect']:
+                                interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!!")
+                                interface.display_message(f"{player_pokemon.name} {move_selected['effect']} from {bot_pokemon.name}!!!")
+
+                                bot_pokemon.effects.append(move_selected['effect'])
+                            elif move_selected['effect'] not in player_pokemon.effects:
+                                interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!!")
+                                interface.display_message(f"{player_pokemon.name} {move_selected['effect']}!!!")
+
+                                player_pokemon.effects.append(move_selected['effect'])
+                        case _: # else
+                            interface.display_message(Messages.INVALID.value)
+                            continue
+                case 2: # Items
+                    pass
+                case 3: # More
+                    pass
+                case 4: # Run
+                    pass
+                case _: # else
+                    interface.display_message(Messages.INVALID.value)
+                    break
 
         if turn: # player to bot turn
             # verify if any effect are in the pokemon effects list
@@ -259,7 +275,6 @@ def battle(bot_pokemons, player):
                         bot_pokemon.effects.remove(effect)
             else: # if not pass the turn
                 turn = not turn
-                print(turn)
         else: # bot to player turn
             # verify if any effect are in the pokemon effects list
             if any(effect in player_pokemon.effects for effect in skip_turn_effects):
