@@ -1230,3 +1230,5 @@ while True:
         case _: # else
             interface.display_message(Messages.INVALID.value)
     
+# in the next day we need to update the pokemon and data structure to support the power effects
+# and adjust the damage and decide which attack will regen or not SP in game
