@@ -52,20 +52,25 @@ def battle(bot_pokemons, player):
         else:
             if 'shield' in oponent.effects: # shield efffect
                 interface.display_message(f"{oponent.name} had shield! That attack dont affect the pokemon")
+                oponent.effects.remove("shield")
             elif 'reduce_damage' in oponent.effects:
                 interface.display_message(f"{oponent.name} rise his element! The damage is reduce")
                 oponent.take_damage(damage - 10)
+                oponent.effects.remove("reduce_damage")
             elif 'evasion' in oponent.effects:
                 interface.display_message(f"{oponent.name} rise his focus and evade the attack!")
+                oponent.effects.remove("evasion")
             elif 'block_status' in oponent.effects:
                 if randint(0, 100) == 45:
                     interface.display_message(f"{oponent.name} blocked the attack!")
+                    oponent.effects.remove("block_status")
                 else:
                     oponent.take_damage(damage)
             elif 'reflect' in oponent.effects:
                 interface.display_message(f"{oponent.effects} skins are like thorns! You feel it back")
                 oponent.take_damage(damage / 2)
                 attacker.take_damage(damage / 2)
+                oponent.effects.remove("reflect")
             else: # normal attack
                 oponent.take_damage(damage)
 
@@ -87,7 +92,6 @@ def battle(bot_pokemons, player):
 
         return pokemon, actual
 
-
     # Set actual pokemon
     actual_bot_pokemon = 0
     actual_player_pokemon = 0
@@ -107,8 +111,53 @@ def battle(bot_pokemons, player):
         if move_loaded is not None:
             player_pokemon.load_move(move_loaded)
 
+    for move in bot_pokemon.moves:
+            move_loaded = storage.get_move_data(f"{move}.json")
+    
+            if move_loaded is not None:
+                bot_pokemon.load_move(move_loaded)
+
+    turn = True
     while True: # battle starts
-        turn = True
+
+        if not turn: # bot attack
+            move_selected = choice(bot_pokemon.loaded_moves)
+
+            space()
+            interface.display_message(f"{bot_pokemon.name} used {move_selected['name']}!!!")
+
+            match move_selected['category']:
+                case "attacks": # attacks
+                    # every NORMAL attack regens sp
+                    bot_pokemon.generate_sp(move_selected['sp']*-1)
+                    space()
+
+                    # damage
+                    bot_pokemon, player_pokemon = apply_damage(bot_pokemon, player_pokemon, move_selected)
+
+                case "defenses": # defenses
+                    if move_selected['effect'] not in bot_pokemon.effects: # effects CANT be duplicated
+                        interface.display_message(f"{bot_pokemon.name} applied {move_selected['effect']} in himself!")
+                        bot_pokemon.effects.append(move_selected['effect'])
+
+                case "healings": # healings
+                    # gets the heal value
+                    heal_value = int(move_selected['effect'].split("_")[-1])
+                    # loses SP even if the life is on the max value
+                    bot_pokemon.reduce_sp(move_selected['sp'])
+                    # verify it the hp is already on the max
+                    if bot_pokemon.actual_hp < bot_pokemon.max_hp:
+                        # warning
+                        interface.display_message(f"{bot_pokemon.name} healed himself gaining +{heal_value} of HP!")
+                        bot_pokemon.healing(heal_value) # heals
+
+                case "powers":
+                    pass
+
+                case _: # else
+                    interface.display_message(Messages.INVALID.value)
+                    continue
+
 
         # verify if the pokemon index is right
         if actual_bot_pokemon > len(bot_pokemons) or actual_player_pokemon > len(player.pokemons):
@@ -157,6 +206,9 @@ def battle(bot_pokemons, player):
                     continue
 
                 move_selected = player_pokemon.loaded_moves[option]
+
+                space()
+                interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!!")
 
                 match move_selected['category']:
                     case "attacks": # attacks
