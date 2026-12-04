@@ -263,9 +263,10 @@ class Storage:
         #         'type': 'type',
         #         'sex': 'sex',
         #         'evolution': 'pokemon_evo_name',
-        #         'attributes': [
-        #               'defense': 0 increase the life
-        #               'speed': 0 pokemons with higher speed attacks first
+        #         'attributes': [ attributes will rise with power by DEFAULT they will be 0
+        #               'defense': 0 increase the demage resistence 
+        #               'speed': 0 pokemons with higher speed attacks first # this one can have a initial value
+        #               'attack': 0 increase a little bit the damage (we could do like the value of the attack times 2, like if the atribute is 1 in the final will sum 2)
         #          ],
         #         'moves': {}
         # }
