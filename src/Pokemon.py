@@ -13,6 +13,9 @@ class Pokemon:
         self.moves = moves
         self.loaded_moves = []
         self.effects = []
+        self.speed = 0
+        self.defense = 0
+        self.attack = 0
 
     def healing(self, heal):
         if self.actual_hp < self.max_hp:
@@ -41,6 +44,9 @@ class Pokemon:
         self.sex = data['sex']
         self.evolution = data['evolution']
         self.moves = data['moves']
+        self.speed = data['attributes']['speed'] # max 10
+        self.defense = data['attributes']['defense'] # max 10
+        self.attack = data['attributes']['attack'] # max 10
 
     def load_move(self, move):
         self.loaded_moves.append(move)
