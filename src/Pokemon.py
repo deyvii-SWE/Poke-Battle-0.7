@@ -16,23 +16,62 @@ class Pokemon:
         self.speed = 0
         self.defense = 0
         self.attack = 0
+        self.extra_def = 0
+        self.extra_spd = 0
+        self.extra_atk = 0
+        self.speed_blitz = True
+
+    def get_defense(self):
+        return self.defense + self.extra_def
+
+    def get_attack(self):
+        return self.attack + self.extra_atk
+
+    def get_speed(self):
+        return self.speed + self.extra_spd
+
+    def try_speed_blitz(self, chance, interface):
+        # if total speed be more then 7 speed blitz is avaliable
+        # speed blitz means that the pokemon can attack two times
+        if self.speed + self.extra_spd >= 7:
+            # the pokemon cant attack like 3, 4, 5 times JUST 2, thats why we need it
+            if self.speed_blitz:
+                # chance of speed blitz
+                if chance <= self.speed + self.extra_spd:
+                    # speed blitz
+                    self.speed_blitz = False
+                    interface.display_message(f"{self.name} speed is amazing! SPEED BLITZ!")
+                    return True
+            else: # keep going
+                self.speed_blitz = True
+        return False
+
+    def rise_extra_spd(self, value):
+        self.extra_spd += value
+
+    def rise_extra_def(self, value):
+        self.extra_def += value
+
+    def rise_extra_spd(self, value):
+        self.extra_spd += value
 
     def healing(self, heal):
         if self.actual_hp < self.max_hp:
             self.actual_hp += heal
 
     def generate_sp(self, sp):
-        if self.actual_sp < self.max_sp:
+        if self.actual_sp + self.max_sp and sp > 0:
+            self.actual_sp += sp
+        elif self.actual_sp + sp >= self.max_sp:
+            self.actual_sp = self.max_sp
+        else:
             self.actual_sp += sp
 
     def take_damage(self, dmg):
         self.actual_hp -= dmg
-        if self.actual_hp < 0:
+        if self.actual_hp <= 0:
             self.actual_hp = 0
             self.stats = False
-
-    def reduce_sp(self, sp):
-        self.actual_sp -= sp
 
     def load_infos(self, data):
         self.max_hp = data['hp']
@@ -47,6 +86,8 @@ class Pokemon:
         self.speed = data['attributes']['speed'] # max 10
         self.defense = data['attributes']['defense'] # max 10
         self.attack = data['attributes']['attack'] # max 10
+        self.effects = []
+        self.stats = True
 
     def load_move(self, move):
         self.loaded_moves.append(move)
