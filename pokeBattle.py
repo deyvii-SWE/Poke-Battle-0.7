@@ -5,9 +5,10 @@ from src.Player import Player
 from src.Pokemon import Pokemon
 from src.enums.ExceptionsMessage import Messages
 
-
 from pathlib import Path
 from random import choice, randint
+
+import copy
 
 # In the distance three towers shines. They are calling you, from the deep darkness, from the highest in the heaven and from far away in the horizons
 # ["1. Let me be consumed by the darkness", "2. I want to walk through the heavens", "3. Behind the sun are hidden my secrets"]
@@ -34,16 +35,16 @@ def get_option(max_option = 2, text = "Option", allow_none_type = False):
 def battle(bot_pokemons, player):
     def apply_damage(attacker, oponent, attack):
         # show info that the effect will be applied
-        if attack['effect'] is not None and attack['effect'] not in oponent.effects:
+        if attack['effect'] is not None and attack not in oponent.effects:
             interface.display_message(f"{attacker.name} applies {attack['effect']} in {oponent.name}")
-            oponent.effects.append(attack['effect'])
+            oponent.effects.append(copy.deepcopy(attack))
 
         # if the attack is from the same type as the pokemon add +5 to the damage
         damage = attack['damage']
         if attack['type'] == attacker.type:
             damage += 5
 
-        if randint(0, 10) >= attacker.attack:
+        if randint(0, 11) <= attacker.get_attack():
             damage = damage * 2
             interface.display_message(f"{attacker.name} landed a critical!!!")
 
@@ -81,20 +82,43 @@ def battle(bot_pokemons, player):
         return attacker, oponent
 
     def pokemon_defeated(pokemon, pokemons_list, actual):
-        if not pokemon.stats: # probably transform it into a function could be better
+        if not pokemon.stats:
             space()
-            interface.display_message(f"!!! {pokemon.name} has been defeated. !!!") # need to create a enum for this commun messages
+            interface.display_message(f"!!! {pokemon.name} has been defeated. !!!")
 
             # verify if have more pokemons
             if actual < len(pokemons_list)-1:
                 actual += 1
                 # get next pokemon
                 pokemon.load_infos(pokemons_list[actual])
+                for move in pokemon.moves:
+                    pokemon.load_move(storage.get_move_data(f"{move}.json"))
             else: # if all pokemons has been defeated
                 space()
                 interface.display_message("!!! The opponent has been defeated !!!")
 
         return pokemon, actual
+
+    def pass_effect_duration(pokemon):
+        # go through all the effects
+        for effect in pokemon.effects:
+            # effects working
+            if effect['effect'] == 'burn':
+                interface.display_message(f"{pokemon.name} is burning!!")
+                pokemon.take_damage(5)
+            elif effect['effect'] == 'poison':
+                interface.display_message(f"{pokemon.name} is poisoned!!")
+                pokemon.take_damage(3)
+            elif effect['effect'] == 'heal':
+                interface.display_message(f"{pokemon.name} is healing!!")
+                pokemon.healing(5)
+
+            # effect duration
+            if effect['effect_duration'] <= 0:
+                interface.display_message(f"{effect['name']} from {pokemon.name} ended!!")
+                pokemon.effects.remove(effect)
+            else:
+                effect['effect_duration'] -= 1
 
     # Set actual pokemon
     actual_bot_pokemon = 0
@@ -127,42 +151,64 @@ def battle(bot_pokemons, player):
         turn = True
 
     while True: # battle starts
-
-        skip_turn_effects = ["stun", "paralyze"]
-
         if not turn: # bot attack
             move_selected = choice(bot_pokemon.loaded_moves)
 
             space()
             interface.display_message(f"{bot_pokemon.name} used {move_selected['name']}!!!")
 
+            # ARRANGE IT LATER
+            # verify if the move type is normal and is from category attack, because this setting dont need sp
+            if move_selected['type'] == 'normal' and move_selected['category'] == 'attacks':
+                pass
+            else: # else verify if the player have sp enough
+                if bot_pokemon.actual_sp < (move_selected['sp'] * -1):
+                    continue
+
             match move_selected['category']:
                 case "attacks": # attacks
                     # every NORMAL attack regens sp
-                    bot_pokemon.generate_sp(move_selected['sp']*-1)
-                    space()
+                    player_pokemon.generate_sp(move_selected['sp'])
 
                     # damage
                     bot_pokemon, player_pokemon = apply_damage(bot_pokemon, player_pokemon, move_selected)
-
-                case "defenses": # defenses
-                    if move_selected['effect'] not in bot_pokemon.effects: # effects CANT be duplicated
-                        interface.display_message(f"{bot_pokemon.name} applied {move_selected['effect']} in himself!")
-                        bot_pokemon.effects.append(move_selected['effect'])
-
                 case "healings": # healings
-                    # gets the heal value
-                    heal_value = int(move_selected['effect'].split("_")[-1])
-                    # loses SP even if the life is on the max value
-                    bot_pokemon.reduce_sp(move_selected['sp'])
+                    bot_pokemon.generate_sp(move_selected['sp'])
+                                                
+                    interface.display_message(f"{bot_pokemon.name} used {move_selected['name']}!!")
+                    interface.display_message(f"Effect: {move_selected['effect']}!!")
+                                                
                     # verify it the hp is already on the max
                     if bot_pokemon.actual_hp < bot_pokemon.max_hp:
                         # warning
-                        interface.display_message(f"{bot_pokemon.name} healed himself gaining +{heal_value} of HP!")
-                        bot_pokemon.healing(heal_value) # heals
+                        interface.display_message(f"{bot_pokemon.name} healed himself gaining +{move_selected['damage']} of HP!")
+                        bot_pokemon.healing(move_selected['damage']) # heals
+                    else:
+                        interface.display_message(f"{bot_pokemon.name} is already full of HP!")
 
                 case "powers":
-                    pass
+                    bot_pokemon.generate_sp(move_selected['sp'])
+                    
+                    # verify if the move have effects
+                    if move_selected['effect'] is not None:
+                        # effect logic
+                        if move_selected['effect'] == 'damage_reduction':
+                            bot_pokemon.rise_extra_def(2)
+                        elif move_selected['effect'] == 'defense_up':
+                            bot_pokemon.rise_extra_def(4)
+                        elif move_selected['effect'] == 'evasion_up':
+                            bot_pokemon.rise_extra_spd(2)
+                        elif move_selected['effect'] == 'speed_up':
+                            bot_pokemon.rise_extra_spd(5)
+
+                        # warning
+                        interface.display_message(f"Effect: {move_selected['effect']}!!")
+
+                        # logic to dont hit himself
+                        if move_selected['effect'] == 'confuse' or move_selected['effect'] == 'paralyze' or move_selected['effect'] == 'burn' or move_selected['effect'] == 'poison':
+                            player_pokemon.effects.append(copy.deepcopy(move_selected))
+                        else:
+                            bot_pokemon.effects.append(copy.deepcopy(move_selected))
 
                 case _: # else
                     interface.display_message(Messages.INVALID.value)
@@ -219,40 +265,60 @@ def battle(bot_pokemons, player):
                     space()
                     interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!!")
 
+                    # ARRANGE IT LATER
+                    # verify if the move type is normal and is from category attack, because this setting dont need sp
+                    if move_selected['type'] == 'normal' and move_selected['category'] == 'attacks':
+                        pass
+                    else: # else verify if the player have sp enough
+                        if player_pokemon.actual_sp < (move_selected['sp'] * -1):
+                            interface.display_message(f"{player_pokemon.name} SP is not enough!!!")
+                            continue
+
                     match move_selected['category']:
                         case "attacks": # attacks
                             # every NORMAL attack regens sp
-                            player_pokemon.generate_sp(move_selected['sp']*-1)
+                            player_pokemon.generate_sp(move_selected['sp'])
 
                             space()
                             # damage
                             player_pokemon, bot_pokemon = apply_damage(player_pokemon, bot_pokemon, move_selected)
-                        case "defenses": # defenses
-                            if move_selected['effect'] not in player_pokemon.effects: # effects CANT be duplicated
-                                interface.display_message(f"{player_pokemon.name} applied {move_selected['effect']} in himself!")
-                                player_pokemon.effects.append(move_selected['effect'])
                         case "healings": # healings
-                            # gets the heal value
-                            heal_value = int(move_selected['effect'].split("_")[-1])
-                            # loses SP even if the life is on the max value
-                            player_pokemon.reduce_sp(move_selected['sp'])
+                            player_pokemon.generate_sp(move_selected['sp'])
+                            
+                            interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!")
+                            interface.display_message(f"Effect: {move_selected['effect']}!!")
+                            
 
                             # verify it the hp is already on the max
                             if player_pokemon.actual_hp < player_pokemon.max_hp:
                                 # warning
-                                interface.display_message(f"{player_pokemon.name} healed himself gaining +{heal_value} of HP!")
-                                player_pokemon.healing(heal_value) # heals
-                        case "powers":
-                            if 'reduce' in move_selected['effect']:
-                                interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!!")
-                                interface.display_message(f"{player_pokemon.name} {move_selected['effect']} from {bot_pokemon.name}!!!")
+                                interface.display_message(f"{player_pokemon.name} healed himself gaining +{move_selected['damage']} of HP!")
+                                player_pokemon.healing(move_selected['damage']) # heals
+                            else:
+                                interface.display_message(f"{player_pokemon.name} is already full of HP!")
+                        case "powers": # powers
+                            player_pokemon.generate_sp(move_selected['sp'])
 
-                                bot_pokemon.effects.append(move_selected['effect'])
-                            elif move_selected['effect'] not in player_pokemon.effects:
-                                interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!!")
-                                interface.display_message(f"{player_pokemon.name} {move_selected['effect']}!!!")
+                            # verify if the move have effects
+                            if move_selected['effect'] is not None:
+                                # effect logic
+                                if move_selected['effect'] == 'damage_reduction':
+                                    player_pokemon.rise_extra_def(2)
+                                elif move_selected['effect'] == 'defense_up':
+                                    player_pokemon.rise_extra_def(4)
+                                elif move_selected['effect'] == 'evasion_up':
+                                    player_pokemon.rise_extra_spd(2)
+                                elif move_selected['effect'] == 'speed_up':
+                                    player_pokemon.rise_extra_spd(5)
 
-                                player_pokemon.effects.append(move_selected['effect'])
+                                # warning
+                                interface.display_message(f"Effect: {move_selected['effect']}!!")
+
+                                # logic to dont hit himself
+                                if move_selected['effect'] == 'confuse' or move_selected['effect'] == 'paralyze' or move_selected['effect'] == 'burn' or move_selected['effect'] == 'poison':
+                                    bot_pokemon.effects.append(copy.deepcopy(move_selected))
+                                else:
+                                    player_pokemon.effects.append(copy.deepcopy(move_selected))
                         case _: # else
                             interface.display_message(Messages.INVALID.value)
                             continue
@@ -266,24 +332,23 @@ def battle(bot_pokemons, player):
                     interface.display_message(Messages.INVALID.value)
                     break
 
+        
+
         if turn: # player to bot turn
-            # verify if any effect are in the pokemon effects list
-            if any(effect in bot_pokemon.effects for effect in skip_turn_effects):
-                # search which one is to delete
-                for effect in skip_turn_effects:
-                    if effect in bot_pokemon.effects:
-                        bot_pokemon.effects.remove(effect)
-            else: # if not pass the turn
-                turn = not turn
+            # speed blitz
+            if not player_pokemon.try_speed_blitz(randint(0, 11), interface):
+                # paralyze effect
+                if not any(effect['effect'] == 'paralyze' for effect in bot_pokemon.effects):
+                    turn = not turn
         else: # bot to player turn
-            # verify if any effect are in the pokemon effects list
-            if any(effect in player_pokemon.effects for effect in skip_turn_effects):
-                # search which one is to delete
-                for effect in skip_turn_effects:
-                    if effect in player_pokemon.effects:
-                        player_pokemon.effects.remove(effect)
-            else: # if not pass the turn
-                turn = not turn
+            # speed blitz
+            if not bot_pokemon.try_speed_blitz(randint(0, 11), interface):
+                # paralyze effect
+                if not any(effect['effect'] == 'paralyze' for effect in player_pokemon.effects):
+                    turn = not turn
+
+        pass_effect_duration(player_pokemon)
+        pass_effect_duration(bot_pokemon)
 
         # verify defeated pokemons
         player_pokemon, actual_player_pokemon = pokemon_defeated(player_pokemon, player.pokemons, actual_player_pokemon)
@@ -548,7 +613,9 @@ def settings(): # to edit or create all things
 
                     if options is not None:
                         player_pokemon = options[0]
+                        print(options[0])
                         player_pokemon = storage.get_pokemon_data(player_pokemon)
+                        print(player_pokemon)
 
                     # sets the player data
                     player_data = {
@@ -1206,6 +1273,7 @@ def settings(): # to edit or create all things
             case _: # Else
                 interface.display_message(Messages.INVALID.value)
                 continue
+
 # just space
 def space():
     print("\n"*40)
@@ -1218,8 +1286,6 @@ pokemon = Pokemon()
 storage.create_folders()
 storage.massive_move_generation()
 storage.massive_pokemon_generation()
-
-print(-3*-1)
 
 while True:
     space()
@@ -1245,5 +1311,3 @@ while True:
         case _: # else
             interface.display_message(Messages.INVALID.value)
     
-# in the next day we need to update the pokemon and data structure to support the power effects
-# and adjust the damage and decide which attack will regen or not SP in game
