@@ -14,6 +14,9 @@ import copy
 # ["1. Let me be consumed by the darkness", "2. I want to walk through the heavens", "3. Behind the sun are hidden my secrets"]
 
 # get option function
+def test():
+    print("testing")
+
 def get_option(max_option = 2, text = "Option", allow_none_type = False):
     option = str(input(f" +- {text}: "))
 
@@ -1310,4 +1313,3 @@ while True:
             settings()
         case _: # else
             interface.display_message(Messages.INVALID.value)
-    
