@@ -13,10 +13,6 @@ import copy
 # In the distance three towers shines. They are calling you, from the deep darkness, from the highest in the heaven and from far away in the horizons
 # ["1. Let me be consumed by the darkness", "2. I want to walk through the heavens", "3. Behind the sun are hidden my secrets"]
 
-# get option function
-def test():
-    print("testing")
-
 def get_option(max_option = 2, text = "Option", allow_none_type = False):
     option = str(input(f" +- {text}: "))
 
@@ -171,7 +167,7 @@ def battle(bot_pokemons, player):
             match move_selected['category']:
                 case "attacks": # attacks
                     # every NORMAL attack regens sp
-                    player_pokemon.generate_sp(move_selected['sp'])
+                    bot_pokemon.generate_sp(move_selected['sp'])
 
                     # damage
                     bot_pokemon, player_pokemon = apply_damage(bot_pokemon, player_pokemon, move_selected)
