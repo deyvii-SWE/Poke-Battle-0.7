@@ -144,10 +144,14 @@ def battle(bot_pokemons, player):
             if move_loaded is not None:
                 bot_pokemon.load_move(move_loaded)
 
+    interface.display_message(f"{player_pokemon.name} speed: {player_pokemon.speed} VS {bot_pokemon.name} speed: {bot_pokemon.speed}")
+
     if bot_pokemon.speed > player_pokemon.speed:
         turn = False
     else:
         turn = True
+
+    interface.display_message(f"{player_pokemon.name if player_pokemon.speed > bot_pokemon.speed else bot_pokemon.name} starts!")
 
     while True: # battle starts
         if not turn: # bot attack
