@@ -119,6 +119,11 @@ def battle(bot_pokemons, player):
             else:
                 effect['effect_duration'] -= 1
 
+    def allpokemons_isdefeated(pokemon_list):
+        if all(pokemon['stats'] == False for pokemon in pokemon_list):
+            return True
+        return False
+
     # Set actual pokemon
     actual_bot_pokemon = 0
     actual_player_pokemon = 0
@@ -251,7 +256,7 @@ def battle(bot_pokemons, player):
                 case 1: # Moves
                     space()
                     interface.display_bars(player_pokemon_bars, player_pokemon.name)
-                    interface.display_option_menu(list(f"{player_pokemon.loaded_moves.index(move)}. {move['name']} | DMG: {move['damage']}(+{"5" if player_pokemon.type == move['type'] and move['category'] == 'attacks' else "0"}) | SP: {"+" if move['category'] == 'attacks' else "-"}{move['sp'] * -1 if move['category'] == 'attacks' else move['sp']}" for move in player_pokemon.loaded_moves), f"{player_pokemon.name} moves!", 12)
+                    interface.display_option_menu(list(f"{player_pokemon.loaded_moves.index(move)}. {move['name']} | DMG: {move['damage']}(+{"5" if player_pokemon.type == move['type'] and move['category'] == 'attacks' else "0"}) | SP: {"+" if move['category'] == 'attacks' and move['type'] == 'normal' else ""}{move['sp']}" for move in player_pokemon.loaded_moves), f"{player_pokemon.name} moves!", 12)
 
 
                     try:
@@ -334,9 +339,7 @@ def battle(bot_pokemons, player):
                 case _: # else
                     interface.display_message(Messages.INVALID.value)
                     break
-
         
-
         if turn: # player to bot turn
             # speed blitz
             if not player_pokemon.try_speed_blitz(randint(0, 11), interface):
@@ -356,6 +359,18 @@ def battle(bot_pokemons, player):
         # verify defeated pokemons
         player_pokemon, actual_player_pokemon = pokemon_defeated(player_pokemon, player.pokemons, actual_player_pokemon)
         bot_pokemon, actual_bot_pokemon = pokemon_defeated(bot_pokemon, bot_pokemons, actual_bot_pokemon)
+
+        # if player wins
+        if allpokemons_isdefeated(bot_pokemons):
+            space()
+            interface.display_message(f"{player.name} wins!!!")
+            # for now we gonna finish the game
+            break
+
+        if allpokemons_isdefeated(player.pokemons):
+            space()
+            interface.display_message(f"opponent wins!!!")
+            break # here we gonna just end
 
 # options
 def play_game():
@@ -500,6 +515,7 @@ def versus():
             break
 
         battle(bot_pokemons, player)
+        break
         
 
 def settings(): # to edit or create all things
