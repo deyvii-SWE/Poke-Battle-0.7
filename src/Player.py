@@ -6,6 +6,8 @@ class Player:
         self.pokemons = []
         self.items = []
         self.runs = 0
+        self.arcade = 0
+        self.exp_limit = 500
 
     def load_player(self, data):
         self.name = data['name']
@@ -15,6 +17,7 @@ class Player:
         # self.items = data['items']
         self.runs = data['runs']
         self.arcade = data['arcade']
+        self.exp_limit = self.level * 500
 
     def isloaded(self):
         return self.name != ""
@@ -28,6 +31,11 @@ class Player:
 
     def increase_exp(self, exp):
         self.exp += exp
+
+        if self.exp >= self.exp_limit:
+            self.level += 1
+            self.exp = self.exp - self.exp_limit
+            self.exp_limit = self.level * 500
 
     def increase_level(self):
         self.level += 1
