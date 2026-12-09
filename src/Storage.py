@@ -1419,7 +1419,9 @@ class Storage:
         if path.exists():
             with open(path, "w", encoding="utf-8") as file:
                 json.dump(player_data, file, indent=4, ensure_ascii=False)
-                
+        else:
+            raise FileNotFoundError
+        
     # verification functions
     def verify_pokemon(self, pokemon_name):
         path = Path(f"src/data/pokemons/{pokemon_name}.json")
