@@ -13,6 +13,57 @@ import copy
 # In the distance three towers shines. They are calling you, from the deep darkness, from the highest in the heaven and from far away in the horizons
 # ["1. Let me be consumed by the darkness", "2. I want to walk through the heavens", "3. Behind the sun are hidden my secrets"]
 
+def get_random_pokemon_datas():
+        # get all pokemons
+        pokemon_datas = storage.get_datas_in_folder("pokemons")
+
+        # removes the moves folder
+        for data in pokemon_datas:
+            if ".json" not in str(data):
+                pokemon_datas.remove(data)
+
+        # filter to get the names only
+        for data in pokemon_datas:
+            pokemon_datas[pokemon_datas.index(data)] = str(data).split("\\")[-1]
+
+        # main list
+        pokemons = []
+        # temporary
+        temp_list = []
+        for i in range(3):
+            # gets a random pokemon
+            temp_choice = choice(pokemon_datas)
+
+            # verify if the pokemon is repeated
+            if temp_choice not in temp_list:
+                # add to both lists
+                temp_list.append(temp_choice)
+
+
+        # empty list
+        pokemons = []
+        for pokemon in temp_list:
+            try:
+                # try to get the data
+                pokemon_data = storage.get_pokemon_data(pokemon)
+
+                # verify the result
+                if pokemon_data is None:
+                    raise FileNotFoundError
+            except FileNotFoundError:
+                interface.display_message(Messages.FILE_NOT_FOUND.value)
+                break
+
+            # append the pokemon to the list
+            pokemons.append(pokemon_data)
+
+        # in case if the except trigger
+        if len(pokemons) < 3:
+            raise FileNotFoundError
+
+        # return it
+        return pokemons
+
 def get_option(max_option = 2, text = "Option", allow_none_type = False):
     option = str(input(f" +- {text}: "))
 
@@ -85,6 +136,8 @@ def battle(bot_pokemons, player):
             space()
             interface.display_message(f"!!! {pokemon.name} has been defeated. !!!")
 
+            pokemons_list[actual] = pokemon.get_data()
+
             # verify if have more pokemons
             if actual < len(pokemons_list)-1:
                 actual += 1
@@ -96,7 +149,7 @@ def battle(bot_pokemons, player):
                 space()
                 interface.display_message("!!! The opponent has been defeated !!!")
 
-        return pokemon, actual
+        return pokemon, pokemons_list, actual
 
     def pass_effect_duration(pokemon):
         # go through all the effects
@@ -120,7 +173,7 @@ def battle(bot_pokemons, player):
                 effect['effect_duration'] -= 1
 
     def allpokemons_isdefeated(pokemon_list):
-        if all(pokemon['stats'] == False for pokemon in pokemon_list):
+        if all(poke['stats'] == False for poke in pokemon_list):
             return True
         return False
 
@@ -357,78 +410,34 @@ def battle(bot_pokemons, player):
         pass_effect_duration(bot_pokemon)
 
         # verify defeated pokemons
-        player_pokemon, actual_player_pokemon = pokemon_defeated(player_pokemon, player.pokemons, actual_player_pokemon)
-        bot_pokemon, actual_bot_pokemon = pokemon_defeated(bot_pokemon, bot_pokemons, actual_bot_pokemon)
+        player_pokemon, player.pokemons, actual_player_pokemon = pokemon_defeated(player_pokemon, player.pokemons, actual_player_pokemon)
+        bot_pokemon, bot_pokemons, actual_bot_pokemon = pokemon_defeated(bot_pokemon, bot_pokemons, actual_bot_pokemon)
 
         # if player wins
         if allpokemons_isdefeated(bot_pokemons):
             space()
             interface.display_message(f"{player.name} wins!!!")
-            # for now we gonna finish the game
-            break
+
+            if player.increase_exp(randint(player.level * 10, player.level * 100)):
+                space()
+                interface.display_message(f"{player.name} IS LEVEL {player.level}!!!")
+
+            for pokemon in player.pokemons:
+                if not pokemon["stats"]:
+                    pokemon["stats"] = True
+
+            return True
 
         if allpokemons_isdefeated(player.pokemons):
             space()
             interface.display_message(f"opponent wins!!!")
-            break # here we gonna just end
+            return False # here we gonna just end
 
 # options
 def play_game():
     pass
 
 def versus():
-    def get_random_pokemon_datas():
-        # get all pokemons
-        pokemon_datas = storage.get_datas_in_folder("pokemons")
-
-        # removes the moves folder
-        for data in pokemon_datas:
-            if ".json" not in str(data):
-                pokemon_datas.remove(data)
-
-        # filter to get the names only
-        for data in pokemon_datas:
-            pokemon_datas[pokemon_datas.index(data)] = str(data).split("\\")[-1]
-
-        # main list
-        pokemons = []
-        # temporary
-        temp_list = []
-        for i in range(3):
-            # gets a random pokemon
-            temp_choice = choice(pokemon_datas)
-
-            # verify if the pokemon is repeated
-            if temp_choice not in temp_list:
-                # add to both lists
-                temp_list.append(temp_choice)
-
-
-        # empty list
-        pokemons = []
-        for pokemon in temp_list:
-            try:
-                # try to get the data
-                pokemon_data = storage.get_pokemon_data(pokemon)
-
-                # verify the result
-                if pokemon_data is None:
-                    raise FileNotFoundError
-            except FileNotFoundError:
-                interface.display_message(Messages.FILE_NOT_FOUND.value)
-                break
-
-            # append the pokemon to the list
-            pokemons.append(pokemon_data)
-
-        # in case if the except trigger
-        if len(pokemons) < 3:
-            raise FileNotFoundError
-
-        # return it
-        return pokemons
-
-
     while True: # Versus mode
         if not player.isloaded(): # load profile
             space()
@@ -514,7 +523,17 @@ def versus():
             interface.display_message(Messages.EXCEPTION.value)
             break
 
-        battle(bot_pokemons, player)
+        consecutive_wins = 0
+        while True:
+            if battle(bot_pokemons, player):
+                consecutive_wins += 1
+
+                if player.arcade < consecutive_wins:
+                    player.arcade = consecutive_wins
+                    storage.edit_player_data(player.name, player.level, player.exp, player.pokemons, player.runs, player.arcade)
+            else:
+                break
+
         break
         
 
