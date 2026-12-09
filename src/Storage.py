@@ -1403,6 +1403,23 @@ class Storage:
                 json.dump(move_data, file, indent=4, ensure_ascii=False)
         else:
             self.generate_pokemon_data(move_data)
+    
+    def edit_player_data(self, name, level, exp, pokemons, runs, arcade):
+        path = Path(f"src/data/player/{name}.json")
+
+        player_data = {
+            'name': name,
+            'level': level,
+            'exp': exp,
+            'pokemons': pokemons,
+            'runs': runs,
+            'arcade': arcade
+        }
+
+        if path.exists():
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump(player_data, file, indent=4, ensure_ascii=False)
+                
     # verification functions
     def verify_pokemon(self, pokemon_name):
         path = Path(f"src/data/pokemons/{pokemon_name}.json")
