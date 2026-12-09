@@ -90,6 +90,23 @@ class Pokemon:
         self.effects = []
         self.stats = True
 
+    def get_data(self):
+        return {
+            "hp": self.max_hp,
+            "sp": self.max_sp,
+            "stats": self.stats,
+            "name": self.name,
+            "type": self.type,
+            "sex": self.sex,
+            "evolution": self.evolution,
+            "attributes": {
+                "defense": self.defense,
+                "speed": self.speed,
+                "attack": self.attack,
+            },
+            "moves": self.moves,
+        }
+
     def load_move(self, move):
         self.loaded_moves.append(move)
 
