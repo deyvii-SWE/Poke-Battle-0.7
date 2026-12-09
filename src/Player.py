@@ -36,10 +36,8 @@ class Player:
             self.level += 1
             self.exp = self.exp - self.exp_limit
             self.exp_limit = self.level * 500
-
-    def increase_level(self):
-        self.level += 1
-        self.exp = 0
+            return True
+        return False
 
     def add_pokemon(self, pokemon_data):
         self.pokemons.append(pokemon_data)
