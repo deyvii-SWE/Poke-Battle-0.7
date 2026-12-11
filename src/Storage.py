@@ -1350,6 +1350,9 @@ class Storage:
         base_path = Path("src/data/pokemons/moves")
         folders_in = list(base_path.iterdir())
 
+        if ".json" not in move_name:
+            move_name = f"{move_name}.json"
+
         # search inside all attacks, defenses, healings and powers moves dirs
         for folder in folders_in:
             for files in list(Path(folder).iterdir()):
