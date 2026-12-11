@@ -67,8 +67,6 @@ class Pokemon:
         else:
             self.actual_sp += sp
 
-        
-
     def take_damage(self, dmg):
         self.actual_hp -= dmg
         if self.actual_hp <= 0:
@@ -89,6 +87,7 @@ class Pokemon:
         self.defense = data['attributes']['defense'] # max 10
         self.attack = data['attributes']['attack'] # max 10
         self.effects = []
+        self.loaded_moves = []
         self.stats = True
 
     def get_data(self):
