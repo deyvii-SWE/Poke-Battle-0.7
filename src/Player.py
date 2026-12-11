@@ -8,6 +8,7 @@ class Player:
         self.runs = 0
         self.arcade = 0
         self.exp_limit = 500
+        self.new_pokemon = False
 
     def load_player(self, data):
         self.name = data['name']
@@ -36,6 +37,10 @@ class Player:
             self.level += 1
             self.exp = self.exp - self.exp_limit
             self.exp_limit = self.level * 500
+
+            if self.level % 5 == 0:
+                self.new_pokemon = True
+
             return True
         return False
 
