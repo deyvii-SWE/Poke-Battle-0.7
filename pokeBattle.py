@@ -131,7 +131,7 @@ def battle(bot_pokemons, player):
 
         return attacker, oponent
 
-    def pokemon_defeated(pokemon, pokemons_list, actual):
+    def pokemon_defeated(pokemon, pokemons_list, actual, opponent = False):
         if not pokemon.stats:
             space()
             interface.display_message(f"!!! {pokemon.name} has been defeated. !!!")
@@ -143,11 +143,12 @@ def battle(bot_pokemons, player):
                 actual += 1
                 # get next pokemon
                 pokemon.load_infos(pokemons_list[actual])
+                pokemon.loaded_moves = []
                 for move in pokemon.moves:
                     pokemon.load_move(storage.get_move_data(f"{move}.json"))
             else: # if all pokemons has been defeated
                 space()
-                interface.display_message("!!! The opponent has been defeated !!!")
+                interface.display_message(f"!!! The {"player" if opponent else "opponent"} has been defeated !!!")
 
         return pokemon, pokemons_list, actual
 
@@ -410,7 +411,7 @@ def battle(bot_pokemons, player):
         pass_effect_duration(bot_pokemon)
 
         # verify defeated pokemons
-        player_pokemon, player.pokemons, actual_player_pokemon = pokemon_defeated(player_pokemon, player.pokemons, actual_player_pokemon)
+        player_pokemon, player.pokemons, actual_player_pokemon = pokemon_defeated(player_pokemon, player.pokemons, actual_player_pokemon, True)
         bot_pokemon, bot_pokemons, actual_bot_pokemon = pokemon_defeated(bot_pokemon, bot_pokemons, actual_bot_pokemon)
 
         # if player wins
@@ -422,6 +423,28 @@ def battle(bot_pokemons, player):
                 space()
                 interface.display_message(f"{player.name} IS LEVEL {player.level}!!!")
 
+                if player.new_pokemon:
+                    random_pokemons = get_random_pokemon_datas()
+
+                    space()
+                    interface.display_option_menu((f"{i}. {random_pokemons[i-1]['name']}" for i in range(len(random_pokemons))), "choose your pokemon!!!")
+
+                    try:
+                        option = int(get_option(2))
+
+                        if option < 0:
+                            raise ValueError
+                    except ValueError:
+                        interface.display_message(Messages.INVALID.value)
+                        continue
+
+                    player.pokemons.append(random_pokemons[option-1])
+
+                    space()
+                    interface.display_message(f"{random_pokemons[option-1]['name']} was selected!!!")
+
+                    player.new_pokemon = False
+
             for pokemon in player.pokemons:
                 if not pokemon["stats"]:
                     pokemon["stats"] = True
@@ -431,6 +454,11 @@ def battle(bot_pokemons, player):
         if allpokemons_isdefeated(player.pokemons):
             space()
             interface.display_message(f"opponent wins!!!")
+
+            for pokemon in player.pokemons:
+                if not pokemon["stats"]:
+                    pokemon["stats"] = True
+
             return False # here we gonna just end
 
 # options
@@ -516,15 +544,17 @@ def versus():
         # welcome message
         interface.display_message("Welcome to Versus Mode! Use your main player to battle against the bot. Your consecutive victories will be recorded, so give it your best shot!")
 
-        try:
-            # get 3 random pokemons (not repeated)
-            bot_pokemons = get_random_pokemon_datas()
-        except: # exception mainly for FileNotFoundError
-            interface.display_message(Messages.EXCEPTION.value)
-            break
-
         consecutive_wins = 0
         while True:
+            try:
+                # get 3 random pokemons (not repeated)
+                bot_pokemons = get_random_pokemon_datas()
+            except: # exception mainly for FileNotFoundError
+                interface.display_message(Messages.EXCEPTION.value)
+                break
+
+            storage.edit_player_data(player.name, player.level, player.exp, player.pokemons, player.runs, player.arcade)
+
             if battle(bot_pokemons, player):
                 consecutive_wins += 1
 
@@ -533,7 +563,6 @@ def versus():
                     storage.edit_player_data(player.name, player.level, player.exp, player.pokemons, player.runs, player.arcade)
             else:
                 break
-
         break
         
 
@@ -1302,7 +1331,7 @@ def settings(): # to edit or create all things
                             case "x": # exit
                                 break
                             case _: # else
-                                interface.display_message(Messages.INVAL.value)
+                                interface.display_message(Messages.INVALID.value)
                 else:
                     interface.display_message(Messages.INVALID.value)
                     continue
