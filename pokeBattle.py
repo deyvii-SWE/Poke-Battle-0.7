@@ -82,7 +82,7 @@ def get_option(max_option = 2, text = "Option", allow_none_type = False):
     else:
         raise ValueError
 
-def battle(bot_pokemons, player):
+def battle(bot_pokemons, player, versus_mode = False):
     def apply_damage(attacker, oponent, attack):
         # show info that the effect will be applied
         if attack['effect'] is not None and attack not in oponent.effects:
@@ -385,11 +385,64 @@ def battle(bot_pokemons, player):
                             interface.display_message(Messages.INVALID.value)
                             continue
                 case 2: # Items
-                    pass
+                    space()
+                    interface.display_message("This option is unavaliable for now!!!")
+                    continue
                 case 3: # More
-                    pass
+                    space()
+                    interface.display_option_menu(["1. Change pokemon", f"2. Capture {"(locked)" if versus_mode else ""}", "3. Exit"])
+
+                    try:
+                        option = int(get_option(3))
+
+                        if option <= 0:
+                            raise ValueError
+                    except ValueError:
+                        space()
+                        interface.display_message(Messages.INVALID.value)
+                        continue
+
+                    if option == 3:
+                        continue
+
+                    match option:
+                        case 1: # change pokemon
+                            space()
+                            interface.display_option_menu((f"{i}. {player.pokemons[i]['name']} | stats: {player.pokemons[i]['stats']} | active: {"True" if player.pokemons[i]['name'] == player_pokemon.name else "False"}" for i in range(0, len(player.pokemons))))
+
+                            try:
+                                option = int(get_option(len(player.pokemons)-1))
+
+                                if option < 0:
+                                    raise ValueError
+                            except ValueError:
+                                space()
+                                interface.display_message(Messages.INVALID.value)
+                                continue
+
+                            if player.pokemons[option]['stats']:
+                                interface.display_message(f"{player_pokemon.name} was resplaced by {player.pokemons[option]['name']}")
+
+                                actual_player_pokemon = option
+                                player_pokemon.load_infos(player.pokemons[option])
+
+                                for move in player.pokemons[option]['moves']:
+                                    player_pokemon.load_move(storage.get_move_data(move))
+                        case 1: # capture pokemon
+                            if not versus_mode:
+                                pass
+                        case _:
+                            interface.display_message(Messages.INVALID.value)
+                            continue
                 case 4: # Run
-                    pass
+                    space()
+                    interface.display_message(f"{player_pokemon.name} are trying to escape!!!")
+
+                    if randint(0, 11) <= player_pokemon.speed:
+                        interface.display_message(f"{player_pokemon.name} was fast enough!!!")
+                        return False
+                    else:
+                        interface.display_message(f"{player_pokemon.name} get caught!!!")
                 case _: # else
                     interface.display_message(Messages.INVALID.value)
                     break
@@ -419,7 +472,7 @@ def battle(bot_pokemons, player):
             space()
             interface.display_message(f"{player.name} wins!!!")
 
-            if player.increase_exp(randint(player.level * 10, player.level * 100)):
+            if player.increase_exp(randint(player.level * 10, player.level * 250)):
                 space()
                 interface.display_message(f"{player.name} IS LEVEL {player.level}!!!")
 
@@ -555,13 +608,14 @@ def versus():
 
             storage.edit_player_data(player.name, player.level, player.exp, player.pokemons, player.runs, player.arcade)
 
-            if battle(bot_pokemons, player):
+            if battle(bot_pokemons, player, True):
                 consecutive_wins += 1
 
                 if player.arcade < consecutive_wins:
                     player.arcade = consecutive_wins
                     storage.edit_player_data(player.name, player.level, player.exp, player.pokemons, player.runs, player.arcade)
             else:
+                storage.edit_player_data(player.name, player.level, player.exp, player.pokemons, player.runs, player.arcade)
                 break
         break
         
