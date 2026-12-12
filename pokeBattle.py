@@ -431,6 +431,10 @@ def battle(bot_pokemons, player, versus_mode = False):
                         case 1: # capture pokemon
                             if not versus_mode:
                                 pass
+                            else:
+                                space()
+                                interface.display_message("In versus mode you cant capture pokemons!!!")
+                                continue
                         case _:
                             interface.display_message(Messages.INVALID.value)
                             continue
