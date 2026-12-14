@@ -84,6 +84,17 @@ def get_option(max_option = 2, text = "Option", allow_none_type = False):
 
 def battle(bot_pokemons, player, versus_mode = False):
     def apply_damage(attacker, oponent, attack):
+        # effective list
+        effective = {
+            "fire": "nature",
+            "nature": "eletric",
+            "electric": "water",
+            "water": "rock",
+            "rock": "fire",
+            "dark": "psychic",
+            "fighter": "dark"
+        }
+
         # show info that the effect will be applied
         if attack['effect'] is not None and attack not in oponent.effects:
             interface.display_message(f"{attacker.name} applies {attack['effect']} in {oponent.name}")
@@ -93,6 +104,13 @@ def battle(bot_pokemons, player, versus_mode = False):
         damage = attack['damage']
         if attack['type'] == attacker.type:
             damage += 5
+
+            if effective.get(attack['type']) == oponent.type:
+                interface.display_message(f"{attack['name']} it's super effective!!")
+                damage += 10
+            elif effective.get(oponent.type) == attack['type']:
+                interface.display_message(f"{attack['name']} it's not Very Effective.")
+                damage -= 10
 
         if randint(0, 11) <= attacker.get_attack():
             damage = damage * 2
