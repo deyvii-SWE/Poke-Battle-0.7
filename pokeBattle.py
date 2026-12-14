@@ -105,49 +105,56 @@ def battle(bot_pokemons, player, versus_mode = False):
         if attack['type'] == attacker.type:
             damage += 5
 
-            if effective.get(attack['type']) == oponent.type:
-                interface.display_message(f"{attack['name']} it's super effective!!")
-                damage += 10
-            elif effective.get(oponent.type) == attack['type']:
-                interface.display_message(f"{attack['name']} it's not Very Effective.")
-                damage -= 10
+        if effective.get(attack['type']) == oponent.type:
+            interface.display_message(f"{attack['name']} it's super effective!!")
+            damage += 10
+        elif effective.get(oponent.type) == attack['type']:
+            interface.display_message(f"{attack['name']} it's not Very Effective.")
+            damage -= 10
 
         if randint(0, 11) <= attacker.get_attack():
             damage = damage * 2
             interface.display_message(f"{attacker.name} landed a critical!!!")
 
+        attaker_effects = [attacks['effect'] for attacks in attacker.effects]
+        oponent_effects = [attacks['effect'] for attacks in oponent.effects]
+
         # damage
         # confuse effect
-        if 'confuse' in attacker.effects:
+        if 'confuse' in attaker_effects:
             if randint(0, 100) == 30:
                 interface.display_message(f"{attacker.name} are confuse! He attacked himself!")
                 attacker.take_damage(damage)
+                return
         else:
-            if 'shield' in oponent.effects: # shield efffect
-                interface.display_message(f"{oponent.name} had shield! That attack dont affect the pokemon")
-                oponent.effects.remove("shield")
-            elif 'reduce_damage' in oponent.effects:
-                interface.display_message(f"{oponent.name} rise his element! The damage is reduce")
-                oponent.take_damage(damage - (10 + oponent.defense))
-                oponent.effects.remove("reduce_damage")
-            elif 'evasion' in oponent.effects:
-                interface.display_message(f"{oponent.name} rise his focus and evade the attack!")
-                oponent.effects.remove("evasion")
-            elif 'block_status' in oponent.effects:
-                if randint(0, 100) == 45:
+            if 'evasion_up' in oponent_effects:
+                if randint(0, 100) == 35+(oponent.speed + oponent.extra_spd):
+                    interface.display_message(f"{oponent.name} rise his focus and evade the attack!")
+                    return
+                
+            if 'defense_up' in oponent_effects:
+                if randint(0, 100) == 35+(oponent.defense + oponent.extra_def):
                     interface.display_message(f"{oponent.name} blocked the attack!")
-                    oponent.effects.remove("block_status")
-                else:
-                    oponent.take_damage(damage - oponent.defense)
-            elif 'reflect' in oponent.effects:
-                interface.display_message(f"{oponent.effects} skins are like thorns! You feel it back")
+                    return
+                
+            if 'reflect' in oponent_effects:
+                interface.display_message(f"{oponent.name} skins are like thorns! You feel it back")
                 oponent.take_damage((damage / 2) - oponent.defense)
                 attacker.take_damage((damage / 2) - attacker.defense)
-                oponent.effects.remove("reflect")
+                return
+
+            if 'damage_reduction' in oponent_effects:
+                interface.display_message(f"{oponent.name} rise his element! The damage is reduced!")
+                oponent.take_damage(damage - (5 + oponent.defense))
+                return
+
+            if 'damage_reduction' in oponent_effects:
+                interface.display_message(f"{oponent.name} rise his element! The damage is reduced!")
+                oponent.take_damage(damage - (5 + oponent.defense))
+                return
             else: # normal attack
                 oponent.take_damage(damage - oponent.defense)
-
-        return attacker, oponent
+                return
 
     def pokemon_defeated(pokemon, pokemons_list, actual, opponent = False):
         if not pokemon.stats:
@@ -251,7 +258,7 @@ def battle(bot_pokemons, player, versus_mode = False):
                     bot_pokemon.generate_sp(move_selected['sp'])
 
                     # damage
-                    bot_pokemon, player_pokemon = apply_damage(bot_pokemon, player_pokemon, move_selected)
+                    apply_damage(bot_pokemon, player_pokemon, move_selected)
                 case "healings": # healings
                     bot_pokemon.generate_sp(move_selected['sp'])
                                                 
@@ -361,7 +368,7 @@ def battle(bot_pokemons, player, versus_mode = False):
 
                             space()
                             # damage
-                            player_pokemon, bot_pokemon = apply_damage(player_pokemon, bot_pokemon, move_selected)
+                            apply_damage(player_pokemon, bot_pokemon, move_selected)
                         case "healings": # healings
                             player_pokemon.generate_sp(move_selected['sp'])
                             
