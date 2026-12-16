@@ -60,8 +60,8 @@ class Pokemon:
             self.actual_hp = self.max_hp if self.actual_hp + heal >= self.max_hp else self.actual_hp + heal
 
     def generate_sp(self, sp):
-        if self.actual_sp < self.max_sp:
-            self.actual_sp += self.max_sp if self.actual_sp + sp >= self.max_sp else self.actual_sp + sp
+        if self.actual_sp <= self.max_sp:
+            self.actual_sp = self.max_sp if self.actual_sp + sp >= self.max_sp else self.actual_sp + sp
 
     def take_damage(self, dmg):
         self.actual_hp -= dmg
