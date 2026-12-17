@@ -37,7 +37,6 @@ class Storage:
     # get data
     def get_pokemon_data(self, pokemon_name):
         for pokemon in pmd.POKEMONS:
-            print(pmd.POKEMONS)
             if pokemon['name'] == pokemon_name:
                 return pokemon
         return None
