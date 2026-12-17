@@ -482,7 +482,7 @@ def battle(bot_pokemons, player, versus_mode = False):
             space()
             interface.display_message(f"{player.name} wins!!!")
 
-            if player.increase_exp(randint(player.level * 10, player.level * 250)):
+            if player.increase_exp(randint(player.level * 10, player.level * 500)):
                 space()
                 interface.display_message(f"{player.name} IS LEVEL {player.level}!!!")
 
@@ -629,7 +629,6 @@ def versus():
                 break
         break
         
-
 def settings(): # to edit or create all things
     def capture_infos(sub_option, settings_category, options_list, allow_none_type = False):
         if sub_option == 1: # view
@@ -852,13 +851,8 @@ while True:
         case _: # else
             interface.display_message(Messages.INVALID.value)
 
-# Nothing is working anymore, because of the massive data changes, we need to work on it
-# Probably some functions like manipulation pokemon and movements will be locked now, in this way we can keep with the integrit of the system
-# Changes into options and menus will be needed
-# 
-# MAIN OBJECTIVE IS
-#
-# - get the versus mode working back
-#
-# SIDES OBJECTIVES (STILL NEEDED)
-# - Test everything
+# the versus mode is working well now, just need to test the battle one more time, and take a
+# deep look into the effects, thats improtant.
+
+# next step, we need to create the dialogs now, mabe we gonna do it adding a file with the dialogs
+# for a translate its better for now
