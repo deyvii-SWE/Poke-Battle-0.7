@@ -680,12 +680,6 @@ def settings(): # to edit or create all things
             else:
                 return name, option
 
-    # compares the old and the new value
-    def compare(old_value, new_value):
-        if new_value != "" and old_value != new_value:
-            return new_value
-        return old_value
-
     while True:
         space()
         interface.display_option_menu(['1. Players', '2. Exit'], "Settings")
@@ -701,7 +695,7 @@ def settings(): # to edit or create all things
             interface.display_message(Messages.INVALID.value)
             continue
 
-        if option == 5:
+        if option == 2:
             break
 
         space()
