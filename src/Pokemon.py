@@ -46,8 +46,8 @@ class Pokemon:
                 self.speed_blitz = True
         return False
 
-    def rise_extra_spd(self, value):
-        self.extra_spd += value
+    def rise_extra_atk(self, value):
+        self.extra_atk += value
 
     def rise_extra_def(self, value):
         self.extra_def += value
