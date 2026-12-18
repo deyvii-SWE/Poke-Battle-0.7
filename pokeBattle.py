@@ -20,7 +20,16 @@ def get_random_pokemon_datas():
         # filter to get the names only
         pokemon_names = [data['name'] for data in pokemon_datas]
 
-        temp_list = sample(pokemon_names, 3)
+        while True:
+            temp_list = sample(pokemon_names, 3)
+
+            for name in temp_list:
+                data = storage.get_pokemon_data(name)
+
+                if data['rarity'] == 'Divinity' or data['rarity'] == 'Boss':
+                    continue
+
+            break
 
         # main list
         pokemons = []
@@ -36,7 +45,6 @@ def get_random_pokemon_datas():
 
         # in case if the except trigger
         if len(pokemons) < 3:
-            print("Less")
             raise FileNotFoundError
 
         # return it
@@ -268,6 +276,8 @@ def battle(bot_pokemons, player, versus_mode = False):
                             bot_pokemon.rise_extra_spd(2)
                         elif move_selected['effect'] == 'speed_up':
                             bot_pokemon.rise_extra_spd(5)
+                        elif move_selected['effects'] == 'attack_up':
+                            bot_pokemon.rise_extra_atk(5) 
 
                         # warning
                         interface.display_message(f"Effect: {move_selected['effect']}!!")
@@ -461,13 +471,13 @@ def battle(bot_pokemons, player, versus_mode = False):
         
         if turn: # player to bot turn
             # speed blitz
-            if not player_pokemon.try_speed_blitz(randint(0, 11), interface):
+            if not player_pokemon.try_speed_blitz(randint(0, 31), interface):
                 # paralyze effect
                 if not any(effect['effect'] == 'paralyze' for effect in bot_pokemon.effects):
                     turn = not turn
         else: # bot to player turn
             # speed blitz
-            if not bot_pokemon.try_speed_blitz(randint(0, 11), interface):
+            if not bot_pokemon.try_speed_blitz(randint(0, 31), interface):
                 # paralyze effect
                 if not any(effect['effect'] == 'paralyze' for effect in player_pokemon.effects):
                     turn = not turn
