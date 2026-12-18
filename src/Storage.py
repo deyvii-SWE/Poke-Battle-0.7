@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-import src.pokemon_moves_data as pmd
+import PokeDataSet as pmd
 import os
 import json
 
