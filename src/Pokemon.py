@@ -13,6 +13,7 @@ class Pokemon:
         self.moves = moves
         self.loaded_moves = []
         self.effects = []
+        self.rarity = 'Normal'
         self.speed = 0
         self.defense = 0
         self.attack = 0
@@ -79,6 +80,7 @@ class Pokemon:
         self.sex = data['sex']
         self.evolution = data['evolution']
         self.moves = data['moves']
+        self.rarity = data['rarity']
         self.speed = data['attributes']['speed'] # max 10
         self.defense = data['attributes']['defense'] # max 10
         self.attack = data['attributes']['attack'] # max 10
