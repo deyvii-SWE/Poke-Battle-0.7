@@ -378,6 +378,8 @@ def battle(bot_pokemons, player, versus_mode = False):
                                     player_pokemon.rise_extra_spd(2)
                                 elif move_selected['effect'] == 'speed_up':
                                     player_pokemon.rise_extra_spd(5)
+                                elif move_selected['effect'] == 'attack_up':
+                                    player_pokemon.rise_extra_atk(5)
 
                                 # warning
                                 interface.display_message(f"Effect: {move_selected['effect']}!!")
@@ -854,5 +856,39 @@ while True:
 # the versus mode is working well now, just need to test the battle one more time, and take a
 # deep look into the effects, thats improtant.
 
-# next step, we need to create the dialogs now, mabe we gonna do it adding a file with the dialogs
+# next step, we need to create the dialogs now, maybe we gonna do it adding a file with the dialogs
 # for a translate its better for now
+
+# main play logic
+
+# The player will choose between 4 paths
+# 
+# THE 4 PATHS:
+#
+# 1. Time
+# 2. Darkness
+# 3. Space
+# 4. Knowledge
+#
+# Every 10 levels a boss from the path type will appears, the player will can capture this pokemon
+# with the pokeballs that you found on the way, or just defeat it, the path will have 30 levels in the total
+# in the last level the main boss will appears the bosses will be:
+#
+# 1. FOR TIME:  Celebi (Frist), Absol (Second), Dialga (Main) 
+# 2. FOR DARKNESS:  Yveltal (First),  Darkrai (Second), Giratina (Main)
+# 3. FOR SPACE: Deoxys (First), Necrozma (Second), Palkia (Main)
+# 4. FOR KNOWLEDGE: Metagross (First), Uxie (Second), Arceus (Main)
+#
+# The chances of capture will scale with the level, here the chances
+#
+# Normal: 35% (Scale with the pokeball type)
+# Elites: 30% (Scale with the pokeball type)
+# Mini Bosses 25% (Scale with the pokeball type)
+# Boss 1: 20% debuff: pokemon attack (Scale with the pokeball type)
+# Boss 2: 15% debuff: pokemon speed (Scale with the pokeball Type)
+# Boss 3: 10% debuff: pokemon defense (Scale with the pokeball type)
+#
+# Rare pokemons chances of appears for now will be this ones
+#
+# Mew: 5%
+# Rayquaza: 2%
