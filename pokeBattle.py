@@ -538,7 +538,7 @@ def battle(bot_pokemons, player, versus_mode = False):
 
 # options
 def play_game():
-    pass
+    interface.display_message("This mode isnt avaliable yet!!!")
 
 def versus():
     while True: # Versus mode
