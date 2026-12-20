@@ -3,191 +3,327 @@
         "1": [
             {
                 "speaker": "Narrator",
-                "text": "In the distance, a big catedral belongs there, with a cold and calm wind that follows the rythm of your hearth beat..."
+                "text": "Far beyond the withered fields, a cathedral stands beneath a pale and motionless sky."
             },
             {
                 "speaker": "Narrator",
-                "text": "But you feels your flesh getting colder enough to freeze your body, this is fear..."
+                "text": "A cold wind brushes against your skin. It carries no scent, no warmth... only silence."
             },
             {
                 "speaker": "Narrator",
-                "text": "And a voice echo on your mind..."
+                "text": "Your heart quickens. Your limbs grow heavy, as though the world itself wishes you to turn back."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "Then, a voice stirs within your mind."
             },
             {
                 "speaker": "???",
-                "text": "You dont belong here passager..."
+                "text": "You do not belong here, traveler."
             }
         ],
         "5": [
             {
                 "speaker": "Narrator",
-                "text": "You are making it. You are getting closer! Keep going! Now!"
+                "text": "The cathedral remains distant, yet its presence grows heavier with every step."
+            },
+            {
+                "speaker": "???",
+                "text": "Still you wander... How curious."
+            },
+            {
+                "speaker": "???",
+                "text": "Tell me, traveler... what could possibly await you here that is worth such suffering?"
             }
         ],
         "10": [
             {
                 "speaker": "Narrator",
-                "text": "You are in front of the catedral. The wind blows from there, and on the same way..."
+                "text": "At last, you stand before the cathedral."
             },
             {
                 "speaker": "Narrator",
-                "text": "Your body cramble..."
+                "text": "The wind flows from within its walls, though no doors remain open."
             },
             {
                 "speaker": "Narrator",
-                "text": "A little insect comes out from the altar, and stares at you..."
+                "text": "Your body trembles. Something ancient stirs beneath the stone."
             },
             {
                 "speaker": "Narrator",
-                "text": "And again the voice talk to you..."
+                "text": "From beneath the altar, a small creature emerges. Its wings shimmer with an unfamiliar light."
             },
             {
                 "speaker": "???",
-                "text": "To prove that you deserves my attention, defeat my first guardian..."
+                "text": "You have come this far. Very well."
+            },
+            {
+                "speaker": "???",
+                "text": "If you seek an audience with me, first prove yourself worthy of my guardian."
             },
             {
                 "speaker": "Narrator",
-                "text": "The Celebi looks at you, the time freeze, and here the battle begins."
+                "text": "Celebi gazes upon you."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "The wind falls silent. The world ceases to move."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "And so, the first trial begins."
             }
         ],
         "11": [
             {
                 "speaker": "Narrator",
-                "text": "Celebi's defeated. And your body freeze one more time..."
+                "text": "Celebi falls. Its light fades into the stillness."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "Once more, your body grows cold. Yet this time, you do not tremble."
             },
             {
                 "speaker": "???",
-                "text": "You did it.. Come closer and i will bless you..."
+                "text": "You have endured the first trial."
+            },
+            {
+                "speaker": "???",
+                "text": "Come closer, traveler. There is still much for you to witness."
             },
             {
                 "speaker": "Narrator",
-                "text": "The time keeps freezed and the catedral around you starts to crumble..."
+                "text": "The cathedral begins to crumble. Its ancient pillars collapse without a sound."
             },
             {
                 "speaker": "Narrator",
-                "text": "And all starts to desapear, even the world.. And in a white space a new path rise in the middle"
+                "text": "Stone, sky, and distant horizons dissolve into nothingness."
             },
             {
                 "speaker": "Narrator",
-                "text": "With old pillars and aged trees you focus in your journey..."
+                "text": "When the light fades, a new path lies before you."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "Ancient pillars rise among withered trees. Their roots twist through the remains of a forgotten age."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "You press onward. There is no turning back now."
             }
         ],
         "15": [
             {
                 "speaker": "Narrator",
-                "text": "Passing throught this disgusting spoiled fleshes, ashes and bones, you finally in the distance see a house..."
+                "text": "The path is littered with ashes, bones, and things best left unnamed."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "The stench of decay follows you, yet the wind carries no sign of life."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "Then, beyond the ruins, you notice a house."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "Its windows are dark. Its walls remain standing, though nothing about it feels alive."
             }
         ],
         "20": [
             {
                 "speaker": "Narrator",
-                "text": "Nearby from this house, you can smell something like a dog, when a pair of red eyes stares at you from the dark..."
+                "text": "As you approach the house, a low growl rises from the darkness."
             },
             {
                 "speaker": "Narrator",
-                "text": "He get in the light slowly watching every single movement on this house. Hes fangs are out and hes teeths is showing..."
+                "text": "Two crimson eyes emerge from the shadows."
             },
             {
                 "speaker": "Narrator",
-                "text": "On the same time that he seems agressive, hes so calm. And you feel a tickle in your brain..."
+                "text": "A creature steps into the pale light. Its fangs are bared, yet its gaze remains strangely composed."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "It watches the house, then turns its eyes toward you."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "For a moment, you feel something brush against your thoughts. A warning... or perhaps a memory."
             },
             {
                 "speaker": "???",
-                "text": "One last guard, and you finally can stares me. Face to face."
+                "text": "One guardian remains between you and the truth."
+            },
+            {
+                "speaker": "???",
+                "text": "Do not mistake this for an invitation."
             },
             {
                 "speaker": "Narrator",
-                "text": "The Absol looks at you, change the your pose and the battle begins"
+                "text": "Absol lowers its head. The air grows heavy."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "The second trial begins."
             }
         ],
         "21": [
             {
                 "speaker": "Narrator",
-                "text": "After the battle all the house turns into ruins..."
+                "text": "Absol falls. The house stands in silence for a brief moment."
             },
             {
                 "speaker": "Narrator",
-                "text": "One more time the times freezes, but you not..."
+                "text": "Then its walls begin to collapse, as though they had been waiting centuries for this moment."
             },
             {
                 "speaker": "Narrator",
-                "text": "You feels that somebody is staring directly to you..."
+                "text": "Time freezes once more. Yet you remain untouched."
             },
             {
                 "speaker": "Narrator",
-                "text": "You blink... And the place changed, a big florest with a Tanzania color and white woods."
+                "text": "You feel a gaze upon you. Something watches from beyond the reach of your senses."
             },
             {
                 "speaker": "Narrator",
-                "text": "Even with the time freezed everything here seems move, the wind blows on the trees and on the final of the path. Hes there..."
+                "text": "You blink."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "The house is gone. Before you stretches a vast forest, its pale trees reaching toward a sky of muted colors."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "Though time stands still, the branches sway and the leaves whisper."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "At the end of the path, a silhouette awaits."
             },
             {
                 "speaker": "???",
-                "text": "Im waiting for you..."
+                "text": "I have waited a long time for you."
             }
         ],
         "30": [
             {
                 "speaker": "???",
-                "text": "I was waiting for you..."
+                "text": "So... you have finally arrived."
             },
             {
                 "speaker": "???",
-                "text": "You looks very strong, all the way that you did to come here is a prove of your strenght.."
+                "text": "You have crossed forgotten lands, endured the trials of my guardians, and left ruin in your wake."
             },
             {
                 "speaker": "???",
-                "text": "I know, you are here for my power. And have nothing that i can do to stop your crazy plan..."
+                "text": "Tell me, traveler... do you still remember why you began this journey?"
             },
             {
                 "speaker": "???",
-                "text": "Me, The Elden Lord from the Time.. Choosed and created by the first pokemon God, Arceus..."
+                "text": "I know what you seek. The power held within my being."
             },
             {
                 "speaker": "???",
-                "text": "I, Dialga, will stop you here and now..."
+                "text": "You believe it will mend what has been broken. That it will restore what time has taken from you."
+            },
+            {
+                "speaker": "???",
+                "text": "But some things are not meant to be undone."
+            },
+            {
+                "speaker": "???",
+                "text": "I am Dialga, Lord of Time. Chosen by Arceus to guard the passage of all things."
             },
             {
                 "speaker": "Dialga",
-                "text": "Prepare yourself traveler!"
+                "text": "I shall not allow you to bring ruin upon all that remains."
+            },
+            {
+                "speaker": "Dialga",
+                "text": "Forgive me, traveler. Your journey ends here."
             }
         ],
         "31": [
             {
                 "speaker": "Dialga",
-                "text": "STOP IT!!!"
+                "text": "ENOUGH!"
             },
             {
                 "speaker": "Dialga",
-                "text": "YOU CANT DO IT!!!"
+                "text": "You cannot be allowed to do this!"
             },
             {
                 "speaker": "Dialga",
-                "text": "You gonna ruin everything, every single life in the earth and universe.."
+                "text": "Do you not see what your desire has wrought?"
             },
             {
                 "speaker": "Dialga",
-                "text": "If you get my power and choose the wrong side... You gonna kill everyone that one day believed in you.."
+                "text": "Every life you have taken, every soul you have trampled... all for the sake of a future that may never come."
+            },
+            {
+                "speaker": "Dialga",
+                "text": "If you wield my power with such grief in your heart, you will tear apart the very world you seek to mend."
             },
             {
                 "speaker": "You",
-                "text": "I... Already did it..."
-            },
-            {
-                "speaker": "Dialga",
-                "text": "You dont belong here... Passager..."
-            },
-            {
-                "speaker": "Narrator",
-                "text": "Dialga starts to venish, lefting behind the gem that he was holding in his chest..."
-            },
-            {
-                "speaker": "Narrator",
-                "text": "And a phrase returns to your head, and now it makes sense..."
+                "text": "I..."
             },
             {
                 "speaker": "You",
-                "text": "I never belonged here.. Sorry..."
+                "text": "I have already gone too far."
+            },
+            {
+                "speaker": "Dialga",
+                "text": "Then why do you still reach for it?"
+            },
+            {
+                "speaker": "You",
+                "text": "Because... I cannot bear for it all to have been for nothing."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "For a brief moment, Dialga remains still. Its gaze softens, though its resolve does not."
+            },
+            {
+                "speaker": "Dialga",
+                "text": "I see..."
+            },
+            {
+                "speaker": "Dialga",
+                "text": "Then perhaps you have already lost more than I could ever take from you."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "A final tremor passes through the forest. The light within Dialga's body begins to fade."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "Its form dissolves into fragments of blue light, leaving behind the gem once held within its chest."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "The forest remains silent. Time begins to flow once more, yet nothing feels as it did before."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "You have defeated another guardian. You have claimed another piece of the power you seek."
+            },
+            {
+                "speaker": "Narrator",
+                "text": "But as you hold the gem, the weight of your journey settles upon you."
+            },
+            {
+                "speaker": "You",
+                "text": "I did all of this..."
+            },
+            {
+                "speaker": "You",
+                "text": "And yet, nothing has changed."
+            },
+            {
+                "speaker": "You",
+                "text": "How many more must suffer before I can finally call this worth it?"
             }
         ]
     },
