@@ -76,7 +76,7 @@ class Storage:
             os.remove(path)
 
     # edit data
-    def edit_player_data(self, name, level, exp, pokemons, runs, arcade):
+    def edit_player_data(self, name, level, exp, pokemons, runs, arcade, paths_finished):
         path = Path(f"src/data/player/{name}.json")
 
         player_data = {
@@ -85,7 +85,8 @@ class Storage:
             'exp': exp,
             'pokemons': pokemons,
             'runs': runs,
-            'arcade': arcade
+            'arcade': arcade,
+            'paths_finished': paths_finished
         }
 
         if path.exists():
