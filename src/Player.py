@@ -9,6 +9,7 @@ class Player:
         self.arcade = 0
         self.exp_limit = 500
         self.new_pokemon = False
+        self.paths_finished = 0
 
     def load_player(self, data):
         self.name = data['name']
@@ -19,6 +20,7 @@ class Player:
         self.runs = data['runs']
         self.arcade = data['arcade']
         self.exp_limit = self.level * 500
+        self.paths_finished = data['paths_finished']
 
     def isloaded(self):
         return self.name != ""
