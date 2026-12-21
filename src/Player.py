@@ -58,3 +58,6 @@ class Player:
 
                 if item[name] <= 0:
                     self.items.remove(item)
+
+    def delete_all_items(self):
+        self.items.clear()
