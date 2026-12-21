@@ -1660,3 +1660,34 @@ POKEMONS = [{'hp': 105,
   'rarity': 'Divinity'}]
 
 MOVES = ATTACKS + HEALINGS + POWERS
+
+ITEMS = [{
+      "pokeball": {
+        "name": "Pokeball",
+        "description": "Used to capture wild Pokemon."
+      },
+      "revive": {
+          "name": "Revive",
+          "description": "Revives a fainted Pokemon."
+      },
+      "small_hp_potion": {
+          "name": "Small HP Potion",
+          "description": "Restores a small amount of HP."
+      },
+      "med_hp_potion": {
+          "name": "Medium HP Potion",
+          "description": "Restores a moderate amount of HP."
+      },
+      "big_hp_potion": {
+          "name": "Big HP Potion",
+          "description": "Restores a large amount of HP."
+      },
+      "sp_berry": {
+          "name": "SP Berry",
+          "description": "Restores a small amount of SP."
+      },
+      "sp_candy": {
+          "name": "SP Candy",
+          "description": "Restores a large amount of SP."
+      }
+}]
