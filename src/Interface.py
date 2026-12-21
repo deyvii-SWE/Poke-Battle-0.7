@@ -27,7 +27,7 @@ class Interface:
         print("+" + "-"*(self.interface_size+increase_size_by) + "+")
         print()
 
-    def display_message(self, text):
+    def display_message(self, text, title = None):
         # divide text function
         def divide_text_in_lines(text):
             # creating variables
@@ -62,7 +62,14 @@ class Interface:
             return text_divided
 
         text_divided = divide_text_in_lines(text)
+
         self.display_head_interface()
+
+        if title is not None:
+            print(f"| {title:^{self.interface_size-2}} |")
+            print("+" + "-"*self.interface_size + "+")
+
+
         print("| " + " "*(self.interface_size-2) + " |")
 
         for line in text_divided:
