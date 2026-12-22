@@ -92,11 +92,12 @@ class Pokemon:
         return {
             "hp": self.max_hp,
             "sp": self.max_sp,
-            "stats": self.stats,
+            "stats": True,
             "name": self.name,
             "type": self.type,
             "sex": self.sex,
             "evolution": self.evolution,
+            "rarity": self.rarity,
             "attributes": {
                 "defense": self.defense,
                 "speed": self.speed,
