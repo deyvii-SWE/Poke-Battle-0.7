@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-import src.PokeDataSet as pmd
+import src.PokeDataSet as pds
 import os
 import json
 
@@ -37,7 +37,7 @@ class Storage:
 
     # get data
     def get_pokemon_data(self, pokemon_name):
-        for pokemon in pmd.POKEMONS:
+        for pokemon in pds.POKEMONS:
             if pokemon['name'] == pokemon_name:
                 return pokemon
         return None
@@ -54,9 +54,11 @@ class Storage:
         try:
             match list_name:
                 case "moves":
-                    return pmd.MOVES
+                    return pds.MOVES
                 case "pokemons":
-                    return pmd.POKEMONS
+                    return pds.POKEMONS
+                case "items":
+                    return pds.ITEMS
                 case "player":
                     path = Path("src/data/player")
                     return list(path.iterdir())
@@ -64,7 +66,7 @@ class Storage:
             print(e)
 
     def get_move_data(self, move_name):
-        for move in pmd.MOVES:
+        for move in pds.MOVES:
             if move['name'] == move_name:
                 return move
         return None
@@ -97,7 +99,7 @@ class Storage:
         
     # verification functions
     def verify_pokemon(self, pokemon_name):
-        for pokemon in pmd.POKEMONS:
+        for pokemon in pds.POKEMONS:
             if pokemon['name'] == pokemon_name:
                 return True
         return False
