@@ -49,6 +49,11 @@ class Player:
         self.pokemons.append(pokemon_data)
 
     def add_item(self, item, quantity):
+        for player_items in self.items:
+            if item in player_items:
+                player_items[item] += quantity
+                return
+
         self.items.append({item:quantity})
 
     def use_item(self, item):
