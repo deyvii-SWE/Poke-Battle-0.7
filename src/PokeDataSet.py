@@ -473,14 +473,14 @@ ATTACKS = [{'category': 'attacks',
   'sp': -8},
  {'category': 'attacks',
   'name': 'Shadow Force',
-  'type': 'ghost',
+  'type': 'dark',
   'damage': 48,
   'effect': 'accuracy_down',
   'effect_duration': 1,
   'sp': -11},
  {'category': 'attacks',
   'name': 'Phantom Claw',
-  'type': 'ghost',
+  'type': 'dark',
   'damage': 41,
   'effect': 'paralyze',
   'effect_duration': 1,
@@ -1042,7 +1042,7 @@ POWERS = [{'category': 'powers',
   'sp': -8},
  {'category': 'powers',
   'name': 'Abyssal Guard',
-  'type': 'ghost',
+  'type': 'dark',
   'damage': 0,
   'effect': 'damage_reduction',
   'effect_duration': 3,
@@ -1572,7 +1572,7 @@ POKEMONS = [{'hp': 105,
   'sp': 76,
   'stats': True,
   'name': 'Giratina',
-  'type': 'ghost',
+  'type': 'dark',
   'sex': 'genderless',
   'evolution': None,
   'attributes': {'defense': 31, 'speed': 25, 'attack': 29},
@@ -1663,31 +1663,31 @@ MOVES = ATTACKS + HEALINGS + POWERS
 
 ITEMS = [{
       "pokeball": {
-        "name": "Pokeball",
+        "name": "pokeball",
         "description": "Used to capture wild Pokemon."
       },
       "revive": {
-          "name": "Revive",
+          "name": "revive",
           "description": "Revives a fainted Pokemon."
       },
       "small_hp_potion": {
-          "name": "Small HP Potion",
+          "name": "small_hp_potion",
           "description": "Restores a small amount of HP."
       },
       "med_hp_potion": {
-          "name": "Medium HP Potion",
+          "name": "med_hp_potion",
           "description": "Restores a moderate amount of HP."
       },
       "big_hp_potion": {
-          "name": "Big HP Potion",
+          "name": "big_hp_potion",
           "description": "Restores a large amount of HP."
       },
       "sp_berry": {
-          "name": "SP Berry",
+          "name": "sp_berry",
           "description": "Restores a small amount of SP."
       },
       "sp_candy": {
-          "name": "SP Candy",
+          "name": "sp_candy",
           "description": "Restores a large amount of SP."
       }
 }]
