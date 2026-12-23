@@ -4,6 +4,7 @@ class Player:
         self.level = 0
         self.exp = 0
         self.pokemons = []
+        self.pokemons_inBattle = []
         self.items = []
         self.runs = 0
         self.arcade = 0
@@ -48,6 +49,9 @@ class Player:
     def add_pokemon(self, pokemon_data):
         self.pokemons.append(pokemon_data)
 
+    def add_pokemon_inBattle(self, pokemon):
+        self.pokemons_inBattle.append(pokemon)
+
     def add_item(self, item, quantity):
         for player_items in self.items:
             if item in player_items:
@@ -64,5 +68,11 @@ class Player:
                 if item[name] <= 0:
                     self.items.remove(item)
 
+    def remove_pokemon_inBattle(self, pokemon):
+        self.pokemons_inBattle.remove(pokemon)
+
     def delete_all_items(self):
         self.items.clear()
+
+    def delete_all_pokemons_inBattle(self):
+        self.pokemons_inBattle.clear()
