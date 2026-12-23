@@ -72,9 +72,19 @@ class Pokemon:
 
     def load_infos(self, data):
         self.max_hp = data['hp']
-        self.actual_hp = self.max_hp
+
+        try:
+            self.actual_hp = data['actual_hp']
+        except KeyError:
+            self.actual_hp = self.max_hp
+
         self.max_sp = data['sp']
-        self.actual_sp = self.max_sp
+
+        try:
+            self.actual_sp = data['actual_sp']
+        except KeyError:
+            self.actual_sp = self.max_sp
+
         self.name = data['name']
         self.type = data['type']
         self.sex = data['sex']
@@ -92,7 +102,7 @@ class Pokemon:
         return {
             "hp": self.max_hp,
             "sp": self.max_sp,
-            "stats": True,
+            "stats": self.stats,
             "name": self.name,
             "type": self.type,
             "sex": self.sex,
@@ -105,6 +115,26 @@ class Pokemon:
             },
             "moves": self.moves,
         }
+
+    def get_data_with_actual(self):
+            return {
+                "hp": self.max_hp,
+                "sp": self.max_sp,
+                "actual_hp": self.actual_hp,
+                "actual_sp": self.actual_sp,
+                "stats": self.stats,
+                "name": self.name,
+                "type": self.type,
+                "sex": self.sex,
+                "evolution": self.evolution,
+                "rarity": self.rarity,
+                "attributes": {
+                    "defense": self.defense,
+                    "speed": self.speed,
+                    "attack": self.attack,
+                },
+                "moves": self.moves,
+            }
 
     def load_move(self, move):
         self.loaded_moves.append(move)
