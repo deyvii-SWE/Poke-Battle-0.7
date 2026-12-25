@@ -1,12 +1,14 @@
 from enum import Enum
 
 class Messages(Enum):
-    EXCEPTION = "Some error has ocurred in the process..."
+    EXCEPTION = "An error occurred during the process..."
     INVALID = "Invalid option..."
-    EMPTY_FOLDER = "The folder are empty..."
-    INVALID_PAGE = "The page dont exist or is empty..."
+    EMPTY_FOLDER = "The folder is empty..."
+    INVALID_PAGE = "The page does not exist or is empty..."
     FILE_DELETED = "The file has been deleted..."
-    FILE_NOT_FOUND = "File was not found..."
-    MORE_POKEMONS_THEN_EXCPECTED = "Some error ocurred, and the pokemon choosed is invalid... (Sorry, but the battle needs to stop)"
-    EMPTY_POKEMON = "Some error ocurred with the pokemon!"
-    POKEMON_ALREADY_SELECTED = "Pokemon already was selected!"
+    FILE_NOT_FOUND = "The file was not found..."
+    MORE_POKEMONS_THAN_EXPECTED = "An unexpected Pokémon was selected. The battle must stop."
+    EMPTY_POKEMON = "An error occurred while loading the Pokémon!"
+    POKEMON_ALREADY_SELECTED = "This Pokémon has already been selected!"
+    CHAPTER_NOT_AVAILABLE = "This chapter is not available yet!"
+    NOT_ENOUGH_SP = "Not enough SP!"
