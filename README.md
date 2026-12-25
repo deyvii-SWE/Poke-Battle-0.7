@@ -1,4 +1,4 @@
-# 🎴 Poke-Battle 7.0
+# 🎴 Poke-Battle 0.7
 
 A Pokémon-inspired terminal RPG built with Python, featuring turn-based combat, exploration, Pokémon collection, progression, and roguelite elements.
 
