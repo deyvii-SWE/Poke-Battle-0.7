@@ -1,6 +1,6 @@
 
 class Pokemon:
-    def __init__(self, hp=0, sp=0, name='Unamed', type_='Natural', sex='Undefined', evolution=None, moves=[]):
+    def __init__(self, hp=0, sp=0, name='Unamed', type_='Natural', sex='Undefined', evolution=None, moves=None):
         self.max_hp = hp
         self.actual_hp = self.max_hp
         self.max_sp = sp
@@ -10,7 +10,7 @@ class Pokemon:
         self.type = type_
         self.sex = sex
         self.evolution = evolution
-        self.moves = moves
+        self.moves = moves if moves is not None else []
         self.loaded_moves = []
         self.effects = []
         self.rarity = 'Normal'
@@ -57,34 +57,25 @@ class Pokemon:
         self.extra_spd += value
 
     def healing(self, heal):
-        if self.actual_hp < self.max_hp:
-            self.actual_hp = self.max_hp if self.actual_hp + heal >= self.max_hp else self.actual_hp + heal
+        self.actual_hp = min(self.actual_hp + heal, self.max_hp)
 
     def generate_sp(self, sp):
-        if self.actual_sp <= self.max_sp:
-            self.actual_sp = self.max_sp if self.actual_sp + sp >= self.max_sp else self.actual_sp + sp
+        self.actual_sp = min(self.actual_sp + sp, self.max_sp)
 
     def take_damage(self, dmg):
+        dmg = max(0, dmg)
+
         self.actual_hp -= dmg
+        
         if self.actual_hp <= 0:
             self.actual_hp = 0
             self.stats = False
 
     def load_infos(self, data):
         self.max_hp = data['hp']
-
-        try:
-            self.actual_hp = data['actual_hp']
-        except KeyError:
-            self.actual_hp = self.max_hp
-
+        self.actual_hp = data.get('actual_hp', self.max_hp)
         self.max_sp = data['sp']
-
-        try:
-            self.actual_sp = data['actual_sp']
-        except KeyError:
-            self.actual_sp = self.max_sp
-
+        self.actual_sp = data.get('actual_sp', self.max_sp)
         self.name = data['name']
         self.type = data['type']
         self.sex = data['sex']
@@ -117,24 +108,14 @@ class Pokemon:
         }
 
     def get_data_with_actual(self):
-            return {
-                "hp": self.max_hp,
-                "sp": self.max_sp,
-                "actual_hp": self.actual_hp,
-                "actual_sp": self.actual_sp,
-                "stats": self.stats,
-                "name": self.name,
-                "type": self.type,
-                "sex": self.sex,
-                "evolution": self.evolution,
-                "rarity": self.rarity,
-                "attributes": {
-                    "defense": self.defense,
-                    "speed": self.speed,
-                    "attack": self.attack,
-                },
-                "moves": self.moves,
-            }
+        data = self.get_data()
+    
+        data.update({
+            "actual_hp": self.actual_hp,
+            "actual_sp": self.actual_sp
+        })
+    
+        return data
 
     def load_move(self, move):
         self.loaded_moves.append(move)
