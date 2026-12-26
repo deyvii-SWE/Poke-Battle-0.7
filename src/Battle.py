@@ -652,6 +652,8 @@ def battle(bot_pokemons, player, storage, interface, versus_mode = False, exp_mu
             for pokemon in player.pokemons:
                 if not pokemon["stats"]:
                     pokemon["stats"] = True
+                    pokemon["actual_hp"] = pokemon["hp"]
+                    pokemon["actual_sp"] = pokemon["sp"]
 
             player.delete_all_pokemons_inBattle()
             return True

@@ -5,9 +5,24 @@ import src.PokeDataSet as pds
 import json
 import copy
 
+import os
+import sys
+
 class Storage:
-    DATA_DIR = Path("src/data")
-    PLAYER_DIR = DATA_DIR / "player"
+    def __init__(self):
+        self.DATA_DIR = Path(__file__).resolve().parent / "data"
+
+        if getattr(sys, "frozen", False):
+            if sys.platform == "win32":
+                USER_DATA_DIR = Path(os.getenv("APPDATA", Path.home())) / "Poke-Battle"
+            else:
+                USER_DATA_DIR = Path(
+                    os.getenv("XDG_DATA_HOME", Path.home() / ".local" / "share")
+                ) / "poke-battle"
+
+            self.PLAYER_DIR = USER_DATA_DIR / "player"
+        else:
+            self.PLAYER_DIR = self.DATA_DIR / "player"
 
     # player will work as a save
     def generate_player_data(self, player):

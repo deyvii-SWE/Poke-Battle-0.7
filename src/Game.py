@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from src.Utils import (
     space,
     get_option,
@@ -69,10 +71,18 @@ def play_game(player, storage, interface):
 
         # set the dialogues variable
         dialogues = None
+        
+        dialogues_path = (
+            Path(__file__).resolve().parent
+            / "data"
+            / "dialogues"
+            / "en.json"
+        )
+
 
         # load all dialogues
         try:
-            with open("src/data/dialogues/en.json", "r", encoding="utf-8") as file:
+            with open(dialogues_path, "r", encoding="utf-8") as file:
                 dialogues = json.load(file) # loads the raw dialogues
 
             # get the messages from the path selected
