@@ -97,6 +97,8 @@ def play_game(player, storage, interface):
             interface.display_message(Messages.CHAPTER_NOT_AVALIABLE.value)
             continue
 
+        player.delete_all_items()
+
         # add the initial items
         player.add_item("pokeball", 5)
         player.add_item("revive", 1)
