@@ -48,32 +48,36 @@ def apply_damage(attacker, oponent, attack, interface):
 
     # damage
     # confuse effect
-    if 'confuse' in attacker_effects:
-        if randint(0, 100) == 30:
-            interface.display_message(f"{attacker.name} are confuse! He attacked himself!")
-            attacker.take_damage(damage)
+    if 'confuse' in attacker_effects and try_self_hit(attacker, damage, interface):
+        return
+    
+    if 'evasion_up' in oponent_effects:
+        if randint(0, 100) == 35+(oponent.speed + oponent.extra_spd):
+            interface.display_message(f"{oponent.name} rise his focus and evade the attack!")
             return
-    else:
-        if 'evasion_up' in oponent_effects:
-            if randint(0, 100) == 35+(oponent.speed + oponent.extra_spd):
-                interface.display_message(f"{oponent.name} rise his focus and evade the attack!")
-                return
-        if 'defense_up' in oponent_effects:
-            if randint(0, 100) == 35+(oponent.defense + oponent.extra_def):
-                interface.display_message(f"{oponent.name} blocked the attack!")
-                return
-        if 'reflect' in oponent_effects:
-            interface.display_message(f"{oponent.name} skins are like thorns! You feel it back")
-            oponent.take_damage((damage / 2) - oponent.defense)
-            attacker.take_damage((damage / 2) - attacker.defense)
+    if 'defense_up' in oponent_effects:
+        if randint(0, 100) == 35+(oponent.defense + oponent.extra_def):
+            interface.display_message(f"{oponent.name} blocked the attack!")
             return
-        if 'damage_reduction' in oponent_effects:
-            interface.display_message(f"{oponent.name} rise his element! The damage is reduced!")
-            oponent.take_damage(damage - (5 + oponent.defense))
-            return
-        else: # normal attack
-            oponent.take_damage(damage - oponent.defense)
-            return
+    if 'reflect' in oponent_effects:
+        interface.display_message(f"{oponent.name} skins are like thorns! You feel it back")
+        oponent.take_damage((damage / 2) - oponent.defense)
+        attacker.take_damage((damage / 2) - attacker.defense)
+        return
+    if 'damage_reduction' in oponent_effects:
+        interface.display_message(f"{oponent.name} rise his element! The damage is reduced!")
+        oponent.take_damage(damage - (5 + oponent.defense))
+        return
+    else: # normal attack
+        oponent.take_damage(damage - oponent.defense)
+        return
+
+def try_self_hit(attacker, damage, interface):
+    if randint(0, 100) == 30:
+        interface.display_message(f"{attacker.name} are confuse! He attacked himself!")
+        attacker.take_damage(damage)
+        return True
+    return False
 
 def pokemon_defeated(pokemon, pokemons_list, actual, storage, interface, opponent = False):
         if not pokemon.stats: # if status is False
@@ -284,6 +288,263 @@ def load_pokemon(pokemon, pokemon_data, storage):
     pokemon.load_infos(pokemon_data)
     load_pokemon_moves(pokemon, storage)
 
+def bot_turn(bot_pokemon, player_pokemon, interface):
+    avaliable_moves = [
+        move for move in bot_pokemon.loaded_moves
+        if can_use_move(bot_pokemon, move)
+    ]
+
+    if not avaliable_moves:
+        return False
+
+    move_selected = choice(avaliable_moves)
+
+    space()
+    interface.display_message(f"{bot_pokemon.name} used {move_selected['name']}!!!")
+
+    if not execute_move(
+        bot_pokemon,
+        player_pokemon,
+        move_selected,
+        interface
+    ):
+        return False
+    return True
+
+def player_turn(player, player_pokemon, bot_pokemon, versus_mode, interface, storage):    
+    # bot pokemon bars infos
+    bot_pokemon_bars = [
+        ("Health", bot_pokemon.max_hp, bot_pokemon.actual_hp),
+        ("SP", bot_pokemon.max_sp, bot_pokemon.actual_sp)
+    ]
+    
+    # player pokemon bars infos
+    player_pokemon_bars = [
+        ("Health", player_pokemon.max_hp, player_pokemon.actual_hp),
+        ("SP", player_pokemon.max_sp, player_pokemon.actual_sp),
+    ]
+    
+    space()
+    # show battle interface
+    interface.display_battle_interface(bot_pokemon_bars, bot_pokemon.name, player_pokemon_bars, player_pokemon.name)
+    
+    try:
+        option = get_option(max_option=4, min_option=1)
+    except ValueError:
+        interface.display_message(Messages.INVALID.value)
+        return "retry"
+    
+    match option:
+        case 1: # Moves
+            # interface
+            space()
+            interface.display_bars(player_pokemon_bars, player_pokemon.name)
+            interface.display_option_menu(list(f"{player_pokemon.loaded_moves.index(move)}. {move['name']} | DMG: {move['damage']}(+{"5" if player_pokemon.type == move['type'] and move['category'] == 'attacks' else "0"}) | SP: {"+" if move['category'] == 'attacks' and move['type'] == 'normal' else ""}{move['sp']}" for move in player_pokemon.loaded_moves), f"{player_pokemon.name} moves!", 12)
+    
+            try:
+                option = get_option(max_option=len(player_pokemon.loaded_moves) - 1)
+                move_selected = player_pokemon.loaded_moves[option]
+            except ValueError:
+                interface.display_message(Messages.INVALID.value)
+                return "retry"
+    
+            space()
+            interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!!")
+
+            if not can_use_move(player_pokemon, move_selected):
+                interface.display_message(Messages.NOT_ENOUGH_SP.value)
+                return "retry"
+    
+            space()
+    
+            if not execute_move(
+                player_pokemon,
+                bot_pokemon,
+                move_selected,
+                interface
+            ):
+                return "retry"
+        case 2: # Items
+            if versus_mode: # items are not avaliable in versus mode
+                space()
+                interface.display_message("This option is not avaliable in this mode!")
+                return "retry"
+            else:
+                space()
+                interface.display_bars(player_pokemon_bars, player_pokemon.name)
+    
+                item_list = format_player_items(player.items)
+    
+                # verify if the item is more then 0
+                if len(item_list) > 0:
+                    interface.display_option_menu(item_list, "items")
+                else:
+                    space()
+                    interface.display_message(Messages.EXCEPTION.value)
+                    return "retry"
+    
+                try:
+                    option = get_option(max_option=len(player.items) - 1)
+                except ValueError:
+                    space()
+                    interface.display_message(Messages.INVALID.value)
+                    return "retry"
+    
+                # get selected item
+                item_name, quantity = get_player_item(player.items, option)
+    
+                space()
+                interface.display_message(f"{player.name} used {item_name}!!!")
+    
+                match item_name:
+                    case 'pokeball':
+                        # The capture chance is calculated by the actual HP divided to the max HP to get his porcentage
+                        # It times 50, and in the other side, we get 100 - 20 to get 75, at least 50 - 75 we get 25
+                        # The chance will grows with the porcentage of the HP, if the pokemon have 100 of max HP
+                        # And have 50 of actual HP it is 0,5, we gonna get this value and multiply by 50
+                        # So we get 25, and now just need to finish the calc, 100-25-25 its 50% of chance to capture
+                        #
+                        # FORM: 75 - [(Actual HP / Max HP) * 50]
+                        #
+                        # base chance
+                        base_capture_chance = 75
+                        # the chance grows with lower life
+                        capture_chance_by_actual_life = (bot_pokemon.actual_hp/bot_pokemon.max_hp)*50
+                        # final calc of capture chance
+                        capture_chance = base_capture_chance - capture_chance_by_actual_life
+    
+                        space()
+                        interface.display_message(f"{player.name} is trying to capture {bot_pokemon.name}!!!")
+                        interface.display_message(f"Chance: {capture_chance:.1f}%")
+    
+                        # random value
+                        random_value = randint(0, 100)
+    
+                        # compares to the capture chance
+                        if random_value < capture_chance: # captured
+                            space()
+                            interface.display_message(f"{bot_pokemon.name} captured!!")
+    
+                            bot_pokemon.stats = False
+    
+                            player.add_pokemon(bot_pokemon.get_data())
+                            storage.edit_player_data(player)
+                        else: # broke free
+                            space()
+                            interface.display_message(f"{bot_pokemon.name} broke free!")
+                            pass
+                    case 'revive':
+                        player_pokemons_defeated = []
+                        for pokemons in player.pokemons_inBattle:
+                            if not pokemons['stats']:
+                                player_pokemons_defeated.append(pokemons)
+    
+                        if not player_pokemons_defeated:
+                            interface.display_message("There are no defeated Pokémon to revive!")
+                            return "retry"
+    
+                        space()
+                        interface.display_option_menu((f"{player_pokemons_defeated.index(pokemon_defeated)}. {pokemon_defeated['name']}" for pokemon_defeated in player_pokemons_defeated), "Choose a pokemon to revive!", 10)
+    
+                        try:
+                            pokemon_option = get_option(max_option=len(player_pokemons_defeated) - 1)
+                        except ValueError:
+                            space()
+                            interface.display_message(Messages.INVALID.value)
+                            return "retry"
+    
+                        revived_pokemon = player_pokemons_defeated[pokemon_option]
+    
+                        revived_pokemon['stats'] = True
+                        revived_pokemon['actual_hp'] = revived_pokemon['hp']
+                        revived_pokemon['actual_sp'] = revived_pokemon['sp']
+                    case 'small_hp_potion': # heals 15 of hp
+                        interface.display_message(f"{player.name}'s {player_pokemon.name} is healing 15 of HP!!!")
+                        player_pokemon.healing(15)
+                    case 'med_hp_potion': # heals 30 of hp
+                        interface.display_message(f"{player.name}'s {player_pokemon.name} is healing 30 of HP!!!")
+                        player_pokemon.healing(30)
+                    case 'big_hp_potion': # heals 50 hp
+                        interface.display_message(f"{player.name}'s {player_pokemon.name} is healing 50 of HP!!!")
+                        player_pokemon.healing(50)
+                    case 'sp_berry': # heals 20 of sp
+                        interface.display_message(f"{player.name}'s {player_pokemon.name} is gaining 20 of SP!!!")
+                        player_pokemon.generate_sp(20)
+                    case 'sp_candy': # heals 40 of sp
+                        interface.display_message(f"{player.name}'s {player_pokemon.name} is gaining 40 of SP!!!")
+                        player_pokemon.generate_sp(40)
+                    case _: # exception
+                        space()
+                        interface.display_message(Messages.EXCEPTION.value)
+                        return "retry"
+    
+                player.use_item(player.items[option])
+    
+                if item_name != 'pokeball':
+                    return "retry" # bonus round
+                
+                return "used"
+        case 3: # More
+            space()
+            interface.display_option_menu(["1. Change pokemon", "2. Exit"])
+    
+            try:
+                option = get_option(min_option=1)
+            except ValueError:
+                space()
+                interface.display_message(Messages.INVALID.value)
+                return "retry"
+    
+            if option == 2:
+                return "retry"
+    
+            match option:
+                case 1: # change pokemon
+                    space()
+                    interface.display_option_menu((f"{i}. {player.pokemons_inBattle[i]['name']} | stats: {player.pokemons_inBattle[i]['stats']} | active: {"True" if player.pokemons_inBattle[i]['name'] == player_pokemon.name else "False"}" for i in range(0, len(player.pokemons_inBattle))), increase_size_by=10)
+    
+                    try:
+                        option = get_option(max_option=len(player.pokemons_inBattle)-1)
+                    except ValueError:
+                        space()
+                        interface.display_message(Messages.INVALID.value)
+                        return "retry"
+    
+                    if player.pokemons_inBattle[option]['stats']:
+                        interface.display_message(f"{player_pokemon.name} was resplaced by {player.pokemons_inBattle[option]['name']}")
+    
+                        for pokemon in player.pokemons_inBattle:
+                            if pokemon['name'] == player_pokemon.name:
+                                player.pokemons_inBattle[player.pokemons_inBattle.index(pokemon)] = player_pokemon.get_data_with_actual()
+
+                        player_pokemon.loaded_moves = []            
+
+                        load_pokemon(
+                            player_pokemon,
+                            player.pokemons_inBattle[option],
+                            storage
+                        )
+                    else:
+                        space()
+                        interface.display_message("This pokemon is defeated, please select other...")
+                        return "retry"
+                case _:
+                    interface.display_message(Messages.INVALID.value)
+                    return "retry"
+        case 4: # Run
+            space()
+            interface.display_message(f"{player_pokemon.name} are trying to escape!!!")
+    
+            if randint(0, 30) <= player_pokemon.speed: # escape chance
+                interface.display_message(f"{player_pokemon.name} was fast enough!!!")
+                return "escaped" # okay
+            else:
+                interface.display_message(f"{player_pokemon.name} get caught!!!")
+        case _: # else
+            interface.display_message(Messages.INVALID.value)
+            return "retry" 
+    return "used"
+
 def battle(bot_pokemons, player, storage, interface, versus_mode = False, exp_multiply = 1):
     select_pokemons(player, interface)
     
@@ -319,26 +580,7 @@ def battle(bot_pokemons, player, storage, interface, versus_mode = False, exp_mu
 
     while True: # battle starts
         if not turn: # bot attack
-            avaliable_moves = [
-                move for move in bot_pokemon.loaded_moves
-                if can_use_move(bot_pokemon, move)
-            ]
-
-            if not avaliable_moves:
-                turn = True
-                continue
-
-            move_selected = choice(avaliable_moves)
-
-            space()
-            interface.display_message(f"{bot_pokemon.name} used {move_selected['name']}!!!")
-
-            if not execute_move(
-                bot_pokemon,
-                player_pokemon,
-                move_selected,
-                interface
-            ):
+            if not bot_turn(bot_pokemon, player_pokemon, interface):
                 continue
         else:
             # verify if the pokemon index is right
@@ -346,242 +588,19 @@ def battle(bot_pokemons, player, storage, interface, versus_mode = False, exp_mu
                 interface.display_message(Messages.MORE_POKEMONS_THAN_EXPECTED.value)
                 break
 
-            # bot pokemon bars infos
-            bot_pokemon_bars = [
-                ("Health", bot_pokemon.max_hp, bot_pokemon.actual_hp),
-                ("SP", bot_pokemon.max_sp, bot_pokemon.actual_sp)
-            ]
+            player_turn_results = player_turn(player, player_pokemon, bot_pokemon, versus_mode, interface, storage)
 
-            # player pokemon bars infos
-            player_pokemon_bars = [
-                ("Health", player_pokemon.max_hp, player_pokemon.actual_hp),
-                ("SP", player_pokemon.max_sp, player_pokemon.actual_sp),
-            ]
-
-            space()
-            # show battle interface
-            interface.display_battle_interface(bot_pokemon_bars, bot_pokemon.name, player_pokemon_bars, player_pokemon.name)
-
-            try:
-                option = get_option(max_option=4, min_option=1)
-            except ValueError:
-                interface.display_message(Messages.INVALID.value)
-                continue
-
-            match option:
-                case 1: # Moves
-                    # interface
+            match player_turn_results:
+                case "used":
+                    pass
+                case "retry":
+                    continue
+                case "escaped":
+                    break
+                case _:
                     space()
-                    interface.display_bars(player_pokemon_bars, player_pokemon.name)
-                    interface.display_option_menu(list(f"{player_pokemon.loaded_moves.index(move)}. {move['name']} | DMG: {move['damage']}(+{"5" if player_pokemon.type == move['type'] and move['category'] == 'attacks' else "0"}) | SP: {"+" if move['category'] == 'attacks' and move['type'] == 'normal' else ""}{move['sp']}" for move in player_pokemon.loaded_moves), f"{player_pokemon.name} moves!", 12)
-
-
-                    try:
-                        option = get_option(max_option=len(player_pokemon.loaded_moves) - 1)
-                        move_selected = player_pokemon.loaded_moves[option]
-                    except ValueError:
-                        interface.display_message(Messages.INVALID.value)
-                        continue
-
-
-                    space()
-                    interface.display_message(f"{player_pokemon.name} used {move_selected['name']}!!!")
-
-                    if not can_use_move(player_pokemon, move_selected):
-                        interface.display_message(Messages.NOT_ENOUGH_SP.value)
-                        continue
-
-                    space()
-
-                    if not execute_move(
-                        player_pokemon,
-                        bot_pokemon,
-                        move_selected,
-                        interface
-                    ):
-                        continue
-                case 2: # Items
-                    if versus_mode: # items are not avaliable in versus mode
-                        space()
-                        interface.display_message("This option is not avaliable in this mode!")
-                        continue
-                    else:
-                        space()
-                        interface.display_bars(player_pokemon_bars, player_pokemon.name)
-
-                        item_list = format_player_items(player.items)
-
-                        # verify if the item is more then 0
-                        if len(item_list) > 0:
-                            interface.display_option_menu(item_list, "items")
-                        else:
-                            space()
-                            interface.display_message(Messages.EXCEPTION.value)
-                            continue
-
-                        try:
-                            option = get_option(max_option=len(player.items) - 1)
-                        except ValueError:
-                            space()
-                            interface.display_message(Messages.INVALID.value)
-                            continue
-
-                        # get selected item
-                        item_name, quantity = get_player_item(player.items, option)
-
-                        space()
-                        interface.display_message(f"{player.name} used {item_name}!!!")
-
-                        match item_name:
-                            case 'pokeball':
-                                # The capture chance is calculated by the actual HP divided to the max HP to get his porcentage
-                                # It times 50, and in the other side, we get 100 - 20 to get 75, at least 50 - 75 we get 25
-                                # The chance will grows with the porcentage of the HP, if the pokemon have 100 of max HP
-                                # And have 50 of actual HP it is 0,5, we gonna get this value and multiply by 50
-                                # So we get 25, and now just need to finish the calc, 100-25-25 its 50% of chance to capture
-                                #
-                                # FORM: 75 - [(Actual HP / Max HP) * 50]
-                                #
-                                # base chance
-                                base_capture_chance = 75
-                                # the chance grows with lower life
-                                capture_chance_by_actual_life = (bot_pokemon.actual_hp/bot_pokemon.max_hp)*50
-                                # final calc of capture chance
-                                capture_chance = base_capture_chance - capture_chance_by_actual_life
-
-                                space()
-                                interface.display_message(f"{player.name} is trying to capture {bot_pokemon.name}!!!")
-                                interface.display_message(f"Chance: {capture_chance:.1f}%")
-
-                                # random value
-                                random_value = randint(0, 100)
-
-                                # compares to the capture chance
-                                if random_value < capture_chance: # captured
-                                    space()
-                                    interface.display_message(f"{bot_pokemon.name} captured!!")
-
-                                    bot_pokemon.stats = False
-
-                                    player.add_pokemon(bot_pokemon.get_data())
-                                    storage.edit_player_data(player)
-                                else: # broke free
-                                    space()
-                                    interface.display_message(f"{bot_pokemon.name} broke free!")
-                                    pass
-                            case 'revive':
-                                player_pokemons_defeated = []
-                                for pokemons in player.pokemons_inBattle:
-                                    if not pokemons['stats']:
-                                        player_pokemons_defeated.append(pokemons)
-
-                                if not player_pokemons_defeated:
-                                    interface.display_message("There are no defeated Pokémon to revive!")
-                                    continue
-
-                                space()
-                                interface.display_option_menu((f"{player_pokemons_defeated.index(pokemon_defeated)}. {pokemon_defeated['name']}" for pokemon_defeated in player_pokemons_defeated), "Choose a pokemon to revive!", 10)
-
-                                try:
-                                    pokemon_option = get_option(max_option=len(player_pokemons_defeated) - 1)
-                                except ValueError:
-                                    space()
-                                    interface.display_message(Messages.INVALID.value)
-                                    continue
-
-                                revived_pokemon = player_pokemons_defeated[pokemon_option]
-
-                                revived_pokemon['stats'] = True
-                                revived_pokemon['actual_hp'] = revived_pokemon['hp']
-                                revived_pokemon['actual_sp'] = revived_pokemon['sp']
-                            case 'small_hp_potion': # heals 15 of hp
-                                interface.display_message(f"{player.name}'s {player_pokemon.name} is healing 15 of HP!!!")
-                                player_pokemon.healing(15)
-                            case 'med_hp_potion': # heals 30 of hp
-                                interface.display_message(f"{player.name}'s {player_pokemon.name} is healing 30 of HP!!!")
-                                player_pokemon.healing(30)
-                            case 'big_hp_potion': # heals 50 hp
-                                interface.display_message(f"{player.name}'s {player_pokemon.name} is healing 50 of HP!!!")
-                                player_pokemon.healing(50)
-                            case 'sp_berry': # heals 20 of sp
-                                interface.display_message(f"{player.name}'s {player_pokemon.name} is gaining 20 of SP!!!")
-                                player_pokemon.generate_sp(20)
-                            case 'sp_candy': # heals 40 of sp
-                                interface.display_message(f"{player.name}'s {player_pokemon.name} is gaining 40 of SP!!!")
-                                player_pokemon.generate_sp(40)
-                            case _: # exception
-                                space()
-                                interface.display_message(Messages.EXCEPTION.value)
-                                continue
-
-                        player.use_item(player.items[option])
-
-                        if item_name != 'pokeball':
-                            continue # bonus round
-                case 3: # More
-                    space()
-                    interface.display_option_menu(["1. Change pokemon", "2. Exit"])
-
-                    try:
-                        option = get_option(min_option=1)
-                    except ValueError:
-                        space()
-                        interface.display_message(Messages.INVALID.value)
-                        continue
-
-                    if option == 2:
-                        continue
-
-                    match option:
-                        case 1: # change pokemon
-                            space()
-                            interface.display_option_menu((f"{i}. {player.pokemons_inBattle[i]['name']} | stats: {player.pokemons_inBattle[i]['stats']} | active: {"True" if player.pokemons_inBattle[i]['name'] == player_pokemon.name else "False"}" for i in range(0, len(player.pokemons_inBattle))), increase_size_by=10)
-
-                            try:
-                                option = get_option(max_option=len(player.pokemons_inBattle)-1)
-                            except ValueError:
-                                space()
-                                interface.display_message(Messages.INVALID.value)
-                                continue
-
-                            if player.pokemons_inBattle[option]['stats']:
-                                interface.display_message(f"{player_pokemon.name} was resplaced by {player.pokemons_inBattle[option]['name']}")
-
-                                player.pokemons_inBattle[option]['actual_hp'] = player.pokemons_inBattle[option]['hp']
-                                player.pokemons_inBattle[option]['actual_sp'] = player.pokemons_inBattle[option]['sp']
-
-                                for pokemon in player.pokemons_inBattle:
-                                    if pokemon['name'] == player_pokemon.name:
-                                        player.pokemons_inBattle[player.pokemons_inBattle.index(pokemon)] = player_pokemon.get_data_with_actual()
-
-                                actual_player_pokemon = option
-
-                                player_pokemon.loaded_moves = []            
-
-                                load_pokemon(
-                                    player_pokemon,
-                                    player.pokemons_inBattle[option],
-                                    storage
-                                )
-                            else:
-                                space()
-                                interface.display_message("This pokemon is defeated, please select other...")
-                                continue
-                        case _:
-                            interface.display_message(Messages.INVALID.value)
-                            continue
-                case 4: # Run
-                    space()
-                    interface.display_message(f"{player_pokemon.name} are trying to escape!!!")
-
-                    if randint(0, 30) <= player_pokemon.speed: # escape chance
-                        interface.display_message(f"{player_pokemon.name} was fast enough!!!")
-                        return False # okay
-                    else:
-                        interface.display_message(f"{player_pokemon.name} get caught!!!")
-                case _: # else
-                    interface.display_message(Messages.INVALID.value)
-                    break 
+                    interface.display_message(Messages.EXCEPTION.value)
+                    break
         
         if turn:
             if handle_turn_transition(player_pokemon, bot_pokemon, interface):
@@ -666,6 +685,8 @@ def battle(bot_pokemons, player, storage, interface, versus_mode = False, exp_mu
                 for pokemon in player.pokemons:
                     if not pokemon["stats"]:
                         pokemon["stats"] = True
+                        pokemon["actual_hp"] = pokemon["hp"]
+                        pokemon["actual_sp"] = pokemon["sp"]
 
                 return False
             else:
