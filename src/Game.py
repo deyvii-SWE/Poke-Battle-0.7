@@ -79,7 +79,6 @@ def play_game(player, storage, interface):
             / "en.json"
         )
 
-
         # load all dialogues
         try:
             with open(dialogues_path, "r", encoding="utf-8") as file:

@@ -173,7 +173,7 @@ def settings(storage, interface): # to edit or create all things
                             case "x": # exit
                                 break
                             case _: # else
-                                interface.display_message(Messages.INVAL.value)
+                                interface.display_message(Messages.INVALID.value)
             case _: # Else
                 interface.display_message(Messages.INVALID.value)
                 continue

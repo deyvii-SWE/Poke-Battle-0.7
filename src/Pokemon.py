@@ -87,7 +87,7 @@ class Pokemon:
         self.attack = data['attributes']['attack'] # max 10
         self.effects = []
         self.loaded_moves = []
-        self.stats = True
+        self.stats = data.get('stats', True) and self.actual_hp > 0
 
     def get_data(self):
         return {

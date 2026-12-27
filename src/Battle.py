@@ -515,7 +515,7 @@ def player_turn(player, player_pokemon, bot_pokemon, versus_mode, interface, sto
     
                         for pokemon in player.pokemons_inBattle:
                             if pokemon['name'] == player_pokemon.name:
-                                player.pokemons_inBattle[player.pokemons_inBattle.index(pokemon)] = player_pokemon.get_data_with_actual()
+                                pokemon.update(player_pokemon.get_data_with_actual())
 
                         player_pokemon.loaded_moves = []            
 
@@ -544,6 +544,13 @@ def player_turn(player, player_pokemon, bot_pokemon, versus_mode, interface, sto
             interface.display_message(Messages.INVALID.value)
             return "retry" 
     return "used"
+
+def restore_defeated(player):
+    for pokemon in player.pokemons:
+        if not pokemon['stats']:
+            pokemon["stats"] = True
+            pokemon["actual_hp"] = pokemon["hp"]
+            pokemon["actual_sp"] = pokemon["sp"]
 
 def battle(bot_pokemons, player, storage, interface, versus_mode = False, exp_multiply = 1):
     select_pokemons(player, interface)
@@ -668,11 +675,7 @@ def battle(bot_pokemons, player, storage, interface, versus_mode = False, exp_mu
 
                     player.new_pokemon = False
 
-            for pokemon in player.pokemons:
-                if not pokemon["stats"]:
-                    pokemon["stats"] = True
-                    pokemon["actual_hp"] = pokemon["hp"]
-                    pokemon["actual_sp"] = pokemon["sp"]
+            restore_defeated(player)
 
             player.delete_all_pokemons_inBattle()
             return True
@@ -682,11 +685,7 @@ def battle(bot_pokemons, player, storage, interface, versus_mode = False, exp_mu
                 space()
                 interface.display_message(f"opponent wins!!!")
 
-                for pokemon in player.pokemons:
-                    if not pokemon["stats"]:
-                        pokemon["stats"] = True
-                        pokemon["actual_hp"] = pokemon["hp"]
-                        pokemon["actual_sp"] = pokemon["sp"]
+                restore_defeated(player)
 
                 return False
             else:
