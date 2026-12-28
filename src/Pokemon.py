@@ -82,9 +82,9 @@ class Pokemon:
         self.evolution = data['evolution']
         self.moves = data['moves']
         self.rarity = data['rarity']
-        self.speed = data['attributes']['speed'] # max 10
-        self.defense = data['attributes']['defense'] # max 10
-        self.attack = data['attributes']['attack'] # max 10
+        self.speed = data['attributes']['speed'] # max 30
+        self.defense = data['attributes']['defense'] # max 30
+        self.attack = data['attributes']['attack'] # max 30
         self.effects = []
         self.loaded_moves = []
         self.stats = data.get('stats', True) and self.actual_hp > 0
